@@ -1,9 +1,9 @@
 ---
-name: make-ui-comparison-films
+name: ux-redesign-video-skill
 description: Create short before-and-after UI motion videos from screenshots or recordings for product design case studies, portfolio pages, and promotion or interview decks. Use when the user wants to animate a UI redesign, explain micro-interaction decisions with callouts, or turn a comparison slider into a silent product film.
 ---
 
-# Make UI comparison films
+# UX Redesign Video Skill
 
 1. Establish the intended audience, available before and after evidence, changes to show, and delivery format. Ask only for decisions that affect the cut or missing evidence that prevents an accurate comparison. Use a silent 16:9 H.264 MP4 when a portfolio and deck need one shared file and no other format was specified.
 2. Acquire and view both source states. Record exact asset provenance and note differences in sample data, window size, or scroll position. Use the supplied captures for the establishing and closing shots. When a user approves a visual correction, apply it consistently to the animated and closing states and disclose it in the handoff. Check that any must-show control is readable in the source and visible in the opening shot. Use a close-up when the full image renders the control too small.
