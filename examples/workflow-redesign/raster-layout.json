@@ -1,0 +1,23 @@
+{
+  "before": {
+    "cards": [
+      {"id":"trigger","title":"Release requested","x":424,"y":103,"w":272,"h":77,"radius":7},
+      {"id":"review","title":"Review release","action":"Configure","x":424,"y":235,"w":272,"h":90,"radius":7},
+      {"id":"ship","title":"Deploy release","action":"Edit","x":150,"y":410,"w":272,"h":90,"radius":7},
+      {"id":"revise","title":"Return to author","action":"Edit","x":698,"y":410,"w":272,"h":90,"radius":7}
+    ],
+    "routes": []
+  },
+  "after": {
+    "cards": [
+      {"id":"trigger","title":"Release requested","description":"Start when a release is submitted","x":387,"y":99,"w":346,"h":61,"radius":12},
+      {"id":"review","title":"Review release","description":"Check scope and release readiness","x":387,"y":206,"w":346,"h":61,"radius":12},
+      {"id":"ship","title":"Deploy release","description":"Send the release to production","x":113,"y":381,"w":346,"h":61,"radius":12},
+      {"id":"revise","title":"Return to author","description":"Request changes before deployment","x":661,"y":381,"w":346,"h":61,"radius":12}
+    ],
+    "routes": [
+      {"title":"Approved","w":92},
+      {"title":"Changes needed","w":126}
+    ]
+  }
+}
