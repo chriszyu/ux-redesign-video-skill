@@ -4,9 +4,6 @@ Turn two UI states into a short redesign video. Components morph in place, and e
 
 https://github.com/user-attachments/assets/cc1af5f6-be06-43f2-90d5-fb9a7bfba406
 
-
-[![Animated demo of a release approval workflow. Cards widen and get descriptions, followed by step numbers and path labels.](examples/workflow-redesign/demo.gif)](https://raw.githubusercontent.com/chriszyu/ux-redesign-video-skill/main/examples/workflow-redesign/workflow-redesign-svg.mp4)
-
 [Download the 1080p demo MP4](https://raw.githubusercontent.com/chriszyu/ux-redesign-video-skill/main/examples/workflow-redesign/workflow-redesign-svg.mp4) · [See the source assets and reproduction steps](examples/workflow-redesign/README.md)
 
 The demo uses a fictional release-approval workflow. The same redesign was rendered from editable SVGs and from flattened PNG screenshots.
