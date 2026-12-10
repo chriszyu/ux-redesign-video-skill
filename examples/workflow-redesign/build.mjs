@@ -1,7 +1,7 @@
 import { mkdir, readFile, realpath, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { duration, frameAt, appWidth, appHeight } from './scene.mjs';
+import { duration, appWidth, appHeight, stageStyles, renderAppSvg, cameraTransformAt } from './scene.mjs';
 
 const example = new URL('./', import.meta.url);
 const input = name => new URL('inputs/' + name, example);
@@ -14,13 +14,21 @@ const decode = value => value.replace(/&(amp|lt|gt|quot|#39);/g,
 );
 
 function readVector(svg) {
-  // The public inputs use authored data-role attributes for this reproducible example.
   if (!svg.includes(`viewBox="0 0 ${appWidth} ${appHeight}"`)) throw new Error('Unexpected SVG viewport');
   const cards = [...svg.matchAll(/<g data-card="([^"]+)">([\s\S]*?)<\/g>(?=<g data-card=|<g opacity="1">|<\/g><rect)/g)].map(([, id, body]) => {
     const value = role => decode(body.match(new RegExp(`<text [^>]*data-role="${role}"[^>]*>([^<]*)`))?.[1] || '');
     const surface = attributes(body.match(/<rect [^>]*data-role="surface"[^>]*>/)[0]);
-    return { id, x: +surface.x, y: +surface.y, w: +surface.width, h: +surface.height, radius: +surface.rx,
-      title: value('title'), action: value('action'), description: value('description') };
+    return {
+      id,
+      x: +surface.x,
+      y: +surface.y,
+      w: +surface.width,
+      h: +surface.height,
+      radius: +surface.rx,
+      title: value('title'),
+      action: value('action'),
+      description: value('description')
+    };
   });
   const routes = [...svg.matchAll(/<g data-route="[^"]+">(<rect [^>]*>)<text [^>]*>([^<]*)/g)]
     .map(([, rect, title]) => ({ title: decode(title), w: +attributes(rect).width }));
@@ -36,7 +44,6 @@ export async function loadModel(mode) {
     return { before, after };
   }
   if (mode === 'png') {
-    // This mapping was recovered from the two screenshots and is independent of the SVGs.
     for (const state of states) {
       const png = await readFile(input(state + '.png'));
       if (png.subarray(0, 8).toString('hex') !== '89504e470d0a1a0a' ||
@@ -52,66 +59,100 @@ export async function loadModel(mode) {
 export async function buildPreview(mode, output) {
   const model = await loadModel(mode);
   const scene = (await readFile(new URL('scene.mjs', example), 'utf8')).replace(/^export /gm, '');
+  const initialCam = cameraTransformAt(0);
   const html = `<!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Workflow redesign demo</title>
-<style>
-*{box-sizing:border-box}
-body{margin:0;padding:clamp(10px,2vw,24px);background:#eaece3;color:#17362e;font:16px Arial,sans-serif}
-main{max-width:min(1440px,calc((100svh - 94px)*16/9));margin:auto}
-#screen{aspect-ratio:16/9}svg{display:block;width:100%;height:auto}
-.controls{display:flex;align-items:center;gap:14px;padding:8px 16px;border:1px solid #cad2c4;border-radius:10px}
-button{min-width:76px;background:#fffefa;color:inherit;border:1px solid #9dae9f;border-radius:6px;padding:7px 10px;font:inherit}
-input{flex:1;min-width:0;accent-color:#305e4c}
-output{width:74px;text-align:right;font:13px monospace}
-</style>
-<main>
-<div id="screen">${frameAt(0,model)}</div>
-<div class="controls">
-<button type="button">Play</button>
-<input type="range" min="0" max="${duration}" step=".01" value="0" aria-label="Seek through the redesign">
-<output>0.00 s</output>
-</div>
-</main>
+<title>Relay workflow redesign (${mode})</title>
+<style>${stageStyles()}</style>
+<body class="preview">
+  <div class="stage" id="stage">
+    <div class="camera" id="camera" style="transform: translateY(${initialCam.shiftY}px) scale(${initialCam.scale})">
+      <div class="app-shadow"></div>
+      <div class="scene-host" id="sceneHost">${renderAppSvg(0, model, 'dark')}</div>
+    </div>
+  </div>
+  <div class="controls">
+    <button type="button" id="playBtn">Play</button>
+    <input type="range" id="scrubber" min="0" max="${duration}" step="0.01" value="0" aria-label="Seek through the redesign">
+    <output id="timeOut">0.00 s</output>
+    <button type="button" id="themeBtn">Light stage</button>
+  </div>
 <script>
 ${scene}
-const model = ${JSON.stringify(model).replace(/</g,'\\u003c')};
-const button = document.querySelector('button');
-const slider = document.querySelector('input');
-const output = document.querySelector('output');
-const screen = document.getElementById('screen');
-let time = 0;
-let request = null;
-let start = null;
+const model = ${JSON.stringify(model).replace(/</g, '\\u003c')};
+const params = new URLSearchParams(location.search);
+let currentTheme = params.get('theme') === 'light' ? 'light' : 'dark';
+let currentTime = Math.max(0, Math.min(duration, Number(params.get('t') || 0)));
+if (params.get('export') === '1') {
+  document.body.classList.remove('preview');
+  document.body.classList.add('export');
+}
+const camera = document.getElementById('camera');
+const sceneHost = document.getElementById('sceneHost');
+const playBtn = document.getElementById('playBtn');
+const scrubber = document.getElementById('scrubber');
+const timeOut = document.getElementById('timeOut');
+const themeBtn = document.getElementById('themeBtn');
+let rafId = null;
+let startMs = null;
+
+function fitPreviewCamera() {
+  if (document.body.classList.contains('export')) return 1;
+  const stage = document.getElementById('stage');
+  return stage.clientWidth / width;
+}
+
 function draw(seconds) {
-  time = Math.min(seconds, duration);
-  screen.innerHTML = frameAt(time, model);
-  slider.value = time;
-  output.value = time.toFixed(2) + ' s';
+  currentTime = Math.max(0, Math.min(duration, seconds));
+  const cam = cameraTransformAt(currentTime);
+  const k = fitPreviewCamera();
+  camera.style.transform = \`translateY(\${cam.shiftY * k}px) scale(\${cam.scale * k})\`;
+  sceneHost.innerHTML = renderAppSvg(currentTime, model, currentTheme);
+  scrubber.value = currentTime;
+  timeOut.value = currentTime.toFixed(2) + ' s';
 }
+
+window.__setTime = (seconds) => {
+  stop();
+  draw(Number(seconds));
+};
+
+window.__setTheme = (theme) => {
+  currentTheme = theme === 'light' ? 'light' : 'dark';
+  document.documentElement.setAttribute('data-theme', currentTheme);
+  themeBtn.textContent = currentTheme === 'dark' ? 'Light stage' : 'Dark stage';
+  draw(currentTime);
+};
+
 function stop() {
-  if (request !== null) cancelAnimationFrame(request);
-  request = start = null;
-  button.textContent = time === duration ? 'Replay' : 'Play';
+  if (rafId !== null) cancelAnimationFrame(rafId);
+  rafId = startMs = null;
+  playBtn.textContent = currentTime >= duration ? 'Replay' : 'Play';
 }
+
 function tick(now) {
-  if (start === null) start = now - time * 1000;
-  draw((now - start) / 1000);
-  if (time < duration) request = requestAnimationFrame(tick);
+  if (startMs === null) startMs = now - currentTime * 1000;
+  draw((now - startMs) / 1000);
+  if (currentTime < duration) rafId = requestAnimationFrame(tick);
   else stop();
 }
-button.addEventListener('click', () => {
-  if (request !== null) { stop(); return; }
-  if (time === duration) draw(0);
-  button.textContent = 'Pause';
-  request = requestAnimationFrame(tick);
+
+playBtn.addEventListener('click', () => {
+  if (rafId !== null) { stop(); return; }
+  if (currentTime >= duration) draw(0);
+  playBtn.textContent = 'Pause';
+  rafId = requestAnimationFrame(tick);
 });
-slider.addEventListener('input', () => { draw(Number(slider.value)); stop(); });
+
+scrubber.addEventListener('input', () => { stop(); draw(Number(scrubber.value)); });
+themeBtn.addEventListener('click', () => window.__setTheme(currentTheme === 'dark' ? 'light' : 'dark'));
+window.addEventListener('resize', () => draw(currentTime));
+window.__setTheme(currentTheme);
 </script>
 </html>`;
-  await mkdir(output, {recursive:true});
+  await mkdir(output, { recursive: true });
   await writeFile(resolve(output, `workflow-redesign-${mode}.html`), html);
 }
 

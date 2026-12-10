@@ -1,26 +1,112 @@
-import { mkdir } from 'node:fs/promises';
-import { createRequire } from 'node:module';
-import { resolve } from 'node:path';
-import { loadModel } from './build.mjs';
-import { duration, frameAt } from './scene.mjs';
+import { execFile, spawn } from 'node:child_process';
+import { mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join, resolve } from 'node:path';
+import { promisify } from 'node:util';
+import { pathToFileURL } from 'node:url';
+import { duration, width, height } from './scene.mjs';
 
-const require = createRequire(import.meta.url);
-const sharp = require(process.env.SHARP_MODULE || 'sharp');
-const [mode = 'svg', output = 'frames', width = '1920', frameRate = '30'] = process.argv.slice(2);
-const fps = Number(frameRate);
-const count = Math.round(duration * fps);
-const model = await loadModel(mode);
+const execFileAsync = promisify(execFile);
+const CHROME = process.env.CHROME_PATH || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
+const [htmlArg, mp4Arg = 'out/workflow-redesign.mp4', theme = 'dark', fpsArg = '60'] = process.argv.slice(2);
 
-await mkdir(output, {recursive: true});
-for (let start = 0; start < count; start += 4) {
-  const batch = [];
-  for (let frame = start; frame < Math.min(start + 4, count); frame++) {
-    const name = String(frame).padStart(5, '0') + '.jpg';
-    batch.push(sharp(Buffer.from(frameAt(frame / fps, model)))
-      .resize(Number(width))
-      .jpeg({quality: 93, chromaSubsampling: '4:4:4'})
-      .toFile(resolve(output, name)));
-  }
-  await Promise.all(batch);
+if (!htmlArg) {
+  console.error('Usage: node render.mjs <preview.html> [output.mp4] [dark|light] [fps]');
+  process.exit(1);
 }
-console.log(`Rendered ${count} ${mode} frames at ${fps} fps`);
+
+const htmlPath = resolve(htmlArg);
+const mp4Path = resolve(mp4Arg);
+const fps = Number(fpsArg);
+const totalFrames = Math.round(duration * fps);
+const workDir = await mkdtemp(join(tmpdir(), 'ux-redesign-render-'));
+const framesDir = join(workDir, 'frames');
+const profileDir = join(workDir, 'chrome');
+await mkdir(framesDir, { recursive: true });
+
+const port = 9222 + Math.floor(Math.random() * 1000);
+const chrome = spawn(CHROME, [
+  '--headless=new',
+  '--disable-gpu',
+  '--no-sandbox',
+  '--hide-scrollbars',
+  `--remote-debugging-port=${port}`,
+  `--user-data-dir=${profileDir}`,
+  `--window-size=${width},${height}`,
+  'about:blank'
+], { stdio: 'ignore' });
+
+async function waitForTarget() {
+  for (let i = 0; i < 60; i++) {
+    try {
+      const res = await fetch(`http://127.0.0.1:${port}/json/list`);
+      const targets = await res.json();
+      const page = targets.find(t => t.type === 'page') || targets[0];
+      if (page) return page.webSocketDebuggerUrl;
+    } catch {}
+    await new Promise(r => setTimeout(r, 100));
+  }
+  throw new Error('Timed out waiting for Chrome DevTools Protocol');
+}
+
+try {
+  const wsUrl = await waitForTarget();
+  const ws = new WebSocket(wsUrl);
+  await new Promise((resolveOpen, rejectOpen) => {
+    ws.addEventListener('open', resolveOpen, { once: true });
+    ws.addEventListener('error', rejectOpen, { once: true });
+  });
+
+  let nextId = 0;
+  const pending = new Map();
+  ws.addEventListener('message', event => {
+    const msg = JSON.parse(event.data);
+    if (msg.id && pending.has(msg.id)) {
+      const { res, rej } = pending.get(msg.id);
+      pending.delete(msg.id);
+      msg.error ? rej(new Error(JSON.stringify(msg.error))) : res(msg.result);
+    }
+  });
+  const call = (method, params = {}) => new Promise((res, rej) => {
+    const id = ++nextId;
+    pending.set(id, { res, rej });
+    ws.send(JSON.stringify({ id, method, params }));
+  });
+
+  await call('Page.enable');
+  await call('Runtime.enable');
+  await call('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 1, mobile: false });
+  await call('Page.navigate', { url: `${pathToFileURL(htmlPath).href}?export=1&theme=${theme}&t=0` });
+
+  for (let i = 0; i < 100; i++) {
+    const ready = await call('Runtime.evaluate', {
+      expression: "document.readyState === 'complete' && typeof window.__setTime === 'function'",
+      returnByValue: true
+    });
+    if (ready.result?.value) break;
+    await new Promise(r => setTimeout(r, 50));
+  }
+
+  for (let frame = 0; frame < totalFrames; frame++) {
+    const t = Math.min(duration, frame / fps);
+    await call('Runtime.evaluate', {
+      expression: `new Promise(r => { window.__setTime(${t.toFixed(6)}); requestAnimationFrame(() => requestAnimationFrame(r)); })`,
+      awaitPromise: true
+    });
+    const { data } = await call('Page.captureScreenshot', { format: 'png', fromSurface: true });
+    await writeFile(join(framesDir, `${String(frame).padStart(5, '0')}.png`), Buffer.from(data, 'base64'));
+  }
+
+  ws.close();
+  await execFileAsync('ffmpeg', [
+    '-y', '-framerate', String(fps),
+    '-i', join(framesDir, '%05d.png'),
+    '-c:v', 'libx264', '-crf', '16', '-preset', 'slow',
+    '-pix_fmt', 'yuv420p', '-movflags', '+faststart', '-an',
+    mp4Path
+  ]);
+  console.log(`Rendered ${totalFrames} frames @ ${fps}fps -> ${mp4Path}`);
+} finally {
+  chrome.kill();
+  await rm(workDir, { recursive: true, force: true });
+}
