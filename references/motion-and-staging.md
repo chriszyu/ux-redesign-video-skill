@@ -56,3 +56,13 @@ Drafting guides explain *the detail of each change* during motion and vanish com
 - **Animated alignment rails:** Draw vertical or horizontal dashed alignment spines (`stroke-dashoffset`) during the `0.35s` Cue before staggered badges or branch pills enter along that rail.
 - **Spacing & dimension ticks:** Show live compact dimension deltas (`272×90 → 346×61  R13`) alongside morphing cards and Ref 2–style end-capped gap ticks (e.g. `16`) where alignment spacing matters.
 - **Never include:** Static top slide titles (`"Workflow redesign"`), bottom explanatory paragraphs, or tautological labels (`"Step number"`, `"Path label"`).
+
+## Optional: Annotated Callout Mode
+
+Enable this mode **only** when the user explicitly requests text callouts or design rationale highlights (such as color, navigation, or IA callouts):
+
+- **Floating status pills (`× Problem` → `✓ Solved`):**
+  - **Light studio (`light`):** Problem state `#FDECEE` fill / `#F5B8C0` border / `#B42318` text; Solved state `#E8F8F0` fill / `#9AE6B4` border / `#15803D` text.
+  - **Dark studio (`dark`):** Problem state `rgba(224, 82, 82, 0.16)` fill / `rgba(245, 130, 140, 0.38)` border / `#FCA5A5` text; Solved state `rgba(34, 197, 94, 0.16)` fill / `rgba(110, 231, 183, 0.38)` border / `#86EFAC` text.
+- **Placement:** Position the status pill cleanly in the top studio margin above the active UI frame (never overlapping in-app headers or the top-left `W × H  t=...s` telemetry). Keep any secondary Blueprint leader callout tags compact (`2–5` words max, `1px` leader line + terminal dot).
+- **Strict beat lifecycle:** Enter at **Beat Cue**, flip cleanly mid-morph (`×` → `✓`), hold through **Beat Absorb**, and dissolve smoothly to `0%` before the next beat begins and before the final **After hold**.

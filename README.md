@@ -25,7 +25,7 @@ Static before-and-after slides force reviewers to play spot-the-difference. Defa
 
 - **Adaptive studio staging:** Automatically pairs light-mode UIs with a deep brand-tinted dark dot-grid studio (and dark-mode UIs with a crisp light studio), complete with `1px` bezels and multi-layer elevation shadows. You can also force `dark` or `light`.
 - **Sequential `Cue → Morph → Absorb` pacing:** Each distinct UX change unfolds in its own single-focus beat (`~2.5–3.3s` per beat: `0.35s` cueing, `1.25–1.55s` deliberate architectural glides, and calm settle time) so viewers can follow every detail.
-- **Blueprint drafting guides that dissolve cleanly:** Corner brackets, animated dashed alignment rails, Before-bounds ghost outlines, corner crosshairs, and spacing/dimension ticks (`272×90 → 346×61`, `16`) appear *only* while elements transform and melt to `0%` before the final hold—zero static headers or prose captions.
+- **Blueprint drafting guides that dissolve cleanly:** Corner brackets, animated dashed alignment rails, Before-bounds ghost outlines, corner crosshairs, and spacing/dimension ticks (`272×90 → 346×61`, `16`) appear *only* while elements transform and melt to `0%` before the final hold—zero static headers or prose captions. Need explicit design callouts? Opt into **Annotated Callout Mode** (`× Problem → ✓ Solved` floating status pills + compact leader tags).
 - **Flexible inputs:** Works from layered SVGs, JPEG/PNG screenshots (including mismatched resolutions or viewport sizes), hybrid SVGs, or screen recordings.
 - **Single source of truth:** Outputs a self-contained, scrubbable HTML preview (with a `Dark / Light` stage toggle) that renders pixel-identically to a silent 1080p 60fps H.264 MP4.
 
@@ -72,7 +72,7 @@ cp -R references "$skill_dir/"
    step numbers, then branch labels.
    ```
 
-   You can customize in plain English: request a `dark` or `light` stage, adjust beat pacing slower or faster, specify beat order, crop to a shared UI region, or provide exact copy/design tokens if precision matters.
+   You can customize in plain English: request a `dark` or `light` stage, adjust beat pacing slower or faster, specify beat order, opt into **Annotated Callout Mode** (`× Problem → ✓ Solved` status pills + compact leader callouts), crop to a shared UI region, or provide exact copy/design tokens if precision matters.
 4. **Scrub & iterate.** Open the generated self-contained HTML preview in your browser to play, scrub frame-by-frame, toggle between `Dark` and `Light` studio backdrops, and refine timing or reconstruction details before exporting the final 1080p 60fps MP4.
 
 ## Supported inputs
