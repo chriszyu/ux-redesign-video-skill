@@ -27,9 +27,19 @@ Static before-and-after slides force reviewers to play spot-the-difference. Defa
   - **`minimal` (Default — Blueprint Morph):** Clean adaptive studio (`dark` dot-grid for light UIs, `light` studio for dark UIs) with `1px` dashed bounds, Before-bounds ghost outlines, animated alignment rails, and spacing ticks—zero prose captions.
   - **`annotated` (Callout Pills):** Adds floating `× Problem` → `✓ Solved` status pills and compact `1px` leader tags (`2–5` words) scoped strictly to each active beat.
   - **`schematic` (Architectural Redline):** Opens in full color, wipes into monochrome graphite linework on warm drafting paper, highlights structural IA/layout shifts with CAD redlines, 45° diagonal hatching, 4 corner marker dots, and dotted construction lines, then wipes back into the full-color After UI.
-- **Sequential `Cue → Morph → Absorb` pacing:** Each distinct UX change unfolds in its own single-focus beat (`~2.5–3.5s` per beat: `0.35s` cueing, `1.25–1.60s` deliberate architectural glides, and calm settle time) so viewers can follow every detail.
+- **Sequential `Cue → Morph → Absorb` pacing:** Each distinct UX change unfolds in its own single-focus beat (`~3.0–4.2s` per beat: `0.45–0.55s` cueing, `1.65–2.05s` deliberate architectural glides, and `1.05–1.35s` settle time) so viewers can follow every detail.
 - **Flexible inputs:** Works from layered SVGs, JPEG/PNG screenshots (including mismatched resolutions or viewport sizes), hybrid SVGs, or screen recordings.
 - **Single source of truth:** Outputs a self-contained, scrubbable HTML preview (with a stage theme toggle) that renders pixel-identically to a silent 1080p 60fps H.264 MP4.
+
+## Visual modes & examples
+
+Every mode runs the same `Relay` release-approval redesign so you can compare how each storytelling layer frames spatial motion:
+
+| Mode | Best for | Staging & visual language | Preview (`15fps` GIF → `60fps` MP4) |
+| --- | --- | --- | --- |
+| **`minimal` (Blueprint Morph)** | Clean portfolio reels, subtle UI polish | Adaptive dark/light dot-grid stage, `1px` dashed bounds, Before ghost outlines, alignment calipers | [![Relay minimal Blueprint Morph](examples/workflow-redesign/demo.gif)](https://raw.githubusercontent.com/chriszyu/ux-redesign-video-skill/main/examples/workflow-redesign/workflow-redesign-svg.mp4) |
+| **`annotated` (Callout Pills)** | Design critiques, stakeholder decks | Adds live `BEFORE → AFTER` status pill and floating callout cards with curved dashed leader arrows | [![Relay annotated callout pills](examples/workflow-redesign/demo-annotated.gif)](https://raw.githubusercontent.com/chriszyu/ux-redesign-video-skill/main/examples/workflow-redesign/workflow-redesign-annotated.mp4) |
+| **`schematic` (Architectural Redline)** | IA restructures, nav/layout overhauls | Full-color → monochrome drafting paper CAD wipe, `45°` hatch zones, 4-corner markers, inactive linework dimming | [![Relay architectural schematic redline](examples/workflow-redesign/demo-schematic.gif)](https://raw.githubusercontent.com/chriszyu/ux-redesign-video-skill/main/examples/workflow-redesign/workflow-redesign-schematic.mp4) |
 
 ## How to install
 
@@ -88,14 +98,21 @@ cp -R references "$skill_dir/"
 
 ## Try the included example
 
-Clone the repo and build or render the included `Relay` release-approval example (`svg` or `png` mode):
+Clone the repo and build or render the included `Relay` release-approval example in any visual mode (`minimal`, `annotated`, or `schematic`) from `svg` or `png` inputs:
 
 ```sh
 node examples/workflow-redesign/build.mjs svg out
-node examples/workflow-redesign/render.mjs out/workflow-redesign-svg.html out/workflow-redesign-svg.mp4 dark 60
+node examples/workflow-redesign/build.mjs png out
+node examples/workflow-redesign/build.mjs svg out --mode=annotated
+node examples/workflow-redesign/build.mjs svg out --mode=schematic
+
+node examples/workflow-redesign/render.mjs out/workflow-redesign-svg.html examples/workflow-redesign/workflow-redesign-svg.mp4 dark 60 minimal
+node examples/workflow-redesign/render.mjs out/workflow-redesign-png.html examples/workflow-redesign/workflow-redesign-png.mp4 dark 60 minimal
+node examples/workflow-redesign/render.mjs out/workflow-redesign-svg-annotated.html examples/workflow-redesign/workflow-redesign-annotated.mp4 dark 60 annotated
+node examples/workflow-redesign/render.mjs out/workflow-redesign-svg-schematic.html examples/workflow-redesign/workflow-redesign-schematic.mp4 paper 60 schematic
 ```
 
-See [examples/workflow-redesign/README.md](examples/workflow-redesign/README.md) for the full `Relay` beat timeline and both SVG and PNG commands.
+See [examples/workflow-redesign/README.md](examples/workflow-redesign/README.md) for the full `Relay` beat timelines and reproduction details.
 
 ## What's inside
 
@@ -106,3 +123,10 @@ See [examples/workflow-redesign/README.md](examples/workflow-redesign/README.md)
 - [`references/raster-input.md`](references/raster-input.md) — Selective screenshot reconstruction and mismatched screen-size normalization.
 - [`references/qa.md`](references/qa.md) — Visual contrast, guide melt-away, and export verification checklist.
 - [`examples/workflow-redesign/`](examples/workflow-redesign/README.md) — Source inputs, Blueprint Morph scene, and reproducible SVG and PNG paths.
+
+## Changelog
+
+- **v2.3** — Slowed beat pacing ~25–30% (~`3.0–4.2s` per beat, `0.45–0.55s` Cue, `1.65–2.05s` Morph, `1.05–1.35s` Absorb, `1.6–1.8s` Before / `2.4–2.6s` After holds) so viewers can appreciate every transition; upgraded `examples/workflow-redesign/` to all three visual modes (`minimal`, `annotated`, `schematic`) with live mode/stage toggles; added the Visual Modes showcase and changelog to `README.md`.
+- **v2.2** — Added spotlight linework dimming (`0.22–0.28` opacity on inactive regions) in `schematic` mode and strict separation of multi-zone structural beats (e.g., expanding navigation before collapsing panels or inserting new IA anchors).
+- **v2.1** — Introduced three selectable visual modes (`minimal`, `annotated`, `schematic`), warm drafting-paper (`paper`) studio backdrop, full-color ↔ monochrome CAD scanner wipes, `45°` diagonal hatch zones, and 4-corner bounding markers.
+- **v2.0** — Upgraded to high-contrast adaptive dark/light dot-grid studio staging, Before-bounds ghost outlines, sequential `Cue → Morph → Absorb` beat rhythm, and optical-scale normalization for mismatched screenshot resolutions.

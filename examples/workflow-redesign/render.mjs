@@ -4,21 +4,22 @@ import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { promisify } from 'node:util';
 import { pathToFileURL } from 'node:url';
-import { duration, width, height } from './scene.mjs';
+import { durationForMode, width, height } from './scene.mjs';
 
 const execFileAsync = promisify(execFile);
 const CHROME = process.env.CHROME_PATH || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
-const [htmlArg, mp4Arg = 'out/workflow-redesign.mp4', theme = 'dark', fpsArg = '60'] = process.argv.slice(2);
+const [htmlArg, mp4Arg = 'out/workflow-redesign.mp4', theme = 'dark', fpsArg = '60', modeArg = 'minimal'] = process.argv.slice(2);
 
 if (!htmlArg) {
-  console.error('Usage: node render.mjs <preview.html> [output.mp4] [dark|light] [fps]');
+  console.error('Usage: node render.mjs <preview.html> [output.mp4] [dark|light|paper] [fps] [minimal|annotated|schematic]');
   process.exit(1);
 }
 
 const htmlPath = resolve(htmlArg);
 const mp4Path = resolve(mp4Arg);
 const fps = Number(fpsArg);
-const totalFrames = Math.round(duration * fps);
+const activeDuration = durationForMode(modeArg);
+const totalFrames = Math.round(activeDuration * fps);
 const workDir = await mkdtemp(join(tmpdir(), 'ux-redesign-render-'));
 const framesDir = join(workDir, 'frames');
 const profileDir = join(workDir, 'chrome');
@@ -76,7 +77,7 @@ try {
   await call('Page.enable');
   await call('Runtime.enable');
   await call('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 1, mobile: false });
-  await call('Page.navigate', { url: `${pathToFileURL(htmlPath).href}?export=1&theme=${theme}&t=0` });
+  await call('Page.navigate', { url: `${pathToFileURL(htmlPath).href}?export=1&theme=${theme}&mode=${modeArg}&t=0` });
 
   for (let i = 0; i < 100; i++) {
     const ready = await call('Runtime.evaluate', {
@@ -87,8 +88,12 @@ try {
     await new Promise(r => setTimeout(r, 50));
   }
 
+  await call('Runtime.evaluate', {
+    expression: `if (typeof window.__setMode === 'function') window.__setMode(${JSON.stringify(modeArg)});`
+  });
+
   for (let frame = 0; frame < totalFrames; frame++) {
-    const t = Math.min(duration, frame / fps);
+    const t = Math.min(activeDuration, frame / fps);
     await call('Runtime.evaluate', {
       expression: `new Promise(r => { window.__setTime(${t.toFixed(6)}); requestAnimationFrame(() => requestAnimationFrame(r)); })`,
       awaitPromise: true

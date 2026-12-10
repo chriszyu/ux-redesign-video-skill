@@ -17,12 +17,12 @@ Never morph unrelated regions all at once. Give each distinct UX change its own 
 
 | Phase | Duration | Behavior |
 | --- | --- | --- |
-| **Before hold** | `1.40s – 1.50s` | Pristine initial state. Guides at `0%`, camera at `1.00×`. |
-| **Beat: Cue** | `0.35s – 0.45s` | Target brackets, 4 corner markers, diagonal zone hatching, animated alignment rails, or status pill lock on *before* motion begins. |
-| **Beat: Deliberate Morph** | `1.25s – 1.60s` | Smooth architectural glide (`easeInOutQuart` for containers; `0.65–0.90s` gentle spring with `120–180ms` readable staggers for badges/items). Keep a faint dashed **Before-bounds ghost outline** (`opacity ~0.22`) behind morphing cards so the spatial delta is obvious. |
-| **Beat: Absorb** | `0.80s – 1.05s` | Calm settle after the beat lands so the viewer registers the change before guides fade (`0.35–0.45s`). |
-| **Guide melt-away / Reveal** | `0.60s – 1.40s` | Dissolve all drafting guides to `0%` (or sweep back to full color in `schematic` mode); camera glides back to `1.00×`. |
-| **After hold** | `2.00s – 2.25s` | Completely clean settled final UI (`0%` overlays). |
+| **Before hold** | `1.60s – 1.80s` | Pristine initial state. Guides at `0%`, camera at `1.00×`. |
+| **Beat: Cue** | `0.45s – 0.55s` | Target brackets, 4 corner markers, diagonal zone hatching, animated alignment rails, or status pill lock on *before* motion begins. |
+| **Beat: Deliberate Morph** | `1.65s – 2.05s` | Smooth architectural glide (`easeInOutQuart` for containers; `0.75–1.05s` gentle spring with `160–240ms` readable staggers for badges/items). Keep a faint dashed **Before-bounds ghost outline** (`opacity ~0.22`) behind morphing cards so the spatial delta is obvious. |
+| **Beat: Absorb** | `1.05s – 1.35s` | Calm settle after the beat lands so the viewer registers the change before guides fade (`0.45–0.55s`). |
+| **Guide melt-away / Reveal** | `0.85s – 1.70s` | Dissolve all drafting guides to `0%` (or sweep back to full color in `schematic` mode); camera glides back to `1.00×`. |
+| **After hold** | `2.40s – 2.60s` | Completely clean settled final UI (`0%` overlays). |
 
 ### Architectural Glide & Gentle Spring Helpers
 
@@ -32,7 +32,7 @@ function easeInOutQuart(t, start, dur) {
   return x < 0.5 ? 8 * x * x * x * x : 1 - Math.pow(-2 * x + 2, 4) / 2;
 }
 
-function spring(t, start, dur = 0.72, overshoot = 0.04) {
+function spring(t, start, dur = 0.85, overshoot = 0.04) {
   const x = Math.max(0, Math.min(1, (t - start) / dur));
   if (x === 0 || x === 1) return x;
   const decay = Math.exp(-7.2 * x);
