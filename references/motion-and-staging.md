@@ -66,3 +66,5 @@ Best for major structural, navigation, IA, and multi-region layout overhauls:
   - **Dotted construction guidelines:** `stroke-dasharray: 2 4` projecting alignment across the canvas and out to margin CAD tags (`01 SKIM`, `02 TRIAGE`, `03 TRENDS`).
   - **Red CAD dimension lines:** Arrow-headed width/height callouts (`292px → 168px`).
   - **Workstream accordion walkthroughs:** When left-rail IA groupings change, open each redesigned accordion sequentially inside the schematic rail so viewers see how features cluster by workstream.
+  - **Spotlight dimming:** While a beat highlights one architectural region (such as the left rail, side panel, top bar, or workspace), soften all inactive schematic linework to `0.22–0.28` opacity so the active region, redlines, and 45° hatching command immediate focus.
+  - **Separate structural beats:** Never combine left-nav reorganization and side-panel removal into the same beat; run navigation expansion/clustering, side-panel migration, top-bar splits, and new landing-page/workspace reveals sequentially.
