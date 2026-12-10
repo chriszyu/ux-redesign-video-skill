@@ -2,11 +2,11 @@
 
 Turn any before-and-after UI design into a crisp, portfolio-ready **Blueprint Morph** video from layered SVGs, screenshots, or recordings using Claude, Codex, Gemini, Antigravity, or your favorite coding agent.
 
-[![Relay workflow redesign Blueprint Morph demo](examples/workflow-redesign/demo.gif)](https://raw.githubusercontent.com/chriszyu/ux-redesign-video-skill/main/examples/workflow-redesign/workflow-redesign-svg.mp4)
+[![ux-redesign-video-skill trailer](examples/trailer/trailer.gif)](https://raw.githubusercontent.com/chriszyu/ux-redesign-video-skill/main/examples/trailer/trailer.mp4)
 
-[Download the 1080p 60fps MP4](https://raw.githubusercontent.com/chriszyu/ux-redesign-video-skill/main/examples/workflow-redesign/workflow-redesign-svg.mp4) · [See source assets and reproduction steps](examples/workflow-redesign/README.md)
+[Download the 1080p 60fps trailer MP4](https://raw.githubusercontent.com/chriszyu/ux-redesign-video-skill/main/examples/trailer/trailer.mp4) · [Interactive trailer HTML](examples/trailer/trailer.html) · [See Relay example assets](examples/workflow-redesign/README.md)
 
-The demo above uses a fictional release-approval workflow (`Relay`). The exact same redesign was rendered from editable SVGs and from flattened PNG screenshots.
+The trailer above walks through all three visual modes (`Minimal`, `Annotated`, `Schematic`), architectural IA overhauls, and mismatched-resolution screenshot morphs. The `Relay` example below was rendered identically from editable SVGs and from flattened PNG screenshots.
 
 <details>
 <summary>Compare the source designs</summary>
@@ -122,9 +122,12 @@ See [examples/workflow-redesign/README.md](examples/workflow-redesign/README.md)
 - [`references/svg-input.md`](references/svg-input.md) — Vector extraction and HTML/CSS + inline SVG composition.
 - [`references/raster-input.md`](references/raster-input.md) — Selective screenshot reconstruction and mismatched screen-size normalization.
 - [`references/qa.md`](references/qa.md) — Visual contrast, guide melt-away, and export verification checklist.
+- [`examples/trailer/`](examples/trailer/trailer.html) — Self-contained 23.5s sizzle-reel trailer HTML, 1080p 60fps MP4, and README preview GIF.
 - [`examples/workflow-redesign/`](examples/workflow-redesign/README.md) — Source inputs, Blueprint Morph scene, and reproducible SVG and PNG paths.
 
 ## Changelog
+
+- **v2.4** — Added a 23.5-second silent sizzle-reel GitHub trailer (`examples/trailer/trailer.html`, `trailer.mp4`, and `trailer.gif`) featuring an interactive prompt hook, 3-up live mode carousel, architectural schematic dashboard overhaul (`SENTINEL`), normalized 1×/2× PNG morph (`Pulse`), and hero end-card.
 
 - **v2.3** — Slowed beat pacing ~25–30% (~`3.0–4.2s` per beat, `0.45–0.55s` Cue, `1.65–2.05s` Morph, `1.05–1.35s` Absorb, `1.6–1.8s` Before / `2.4–2.6s` After holds) so viewers can appreciate every transition; upgraded `examples/workflow-redesign/` to all three visual modes (`minimal`, `annotated`, `schematic`) with live mode/stage toggles; added the Visual Modes showcase and changelog to `README.md`.
 - **v2.2** — Added spotlight linework dimming (`0.22–0.28` opacity on inactive regions) in `schematic` mode and strict separation of multi-zone structural beats (e.g., expanding navigation before collapsing panels or inserting new IA anchors).
