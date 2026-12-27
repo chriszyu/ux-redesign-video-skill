@@ -1,6 +1,10 @@
 ---
 name: ux-redesign-video-skill
-description: Create before-and-after UI redesign videos for portfolio case studies and design decks from layered SVGs, JPEG/PNG screenshots, or recordings. Supports three selectable visual modes—Minimal Blueprint Morph, Annotated Callout Pills, and Architectural Schematic Redline—with high-contrast studio staging and readable sequential Cue → Morph → Absorb beats.
+description: Create before-and-after UI redesign videos for portfolio case studies, design critiques and stakeholder presentations from layered SVGs, screenshots or recordings. Use when a designer needs to explain a redesign through readable sequential motion. Supports Minimal Blueprint Morph, Annotated Callout Pills and Architectural Schematic Redline.
+license: MIT
+metadata:
+  author: Chris Yu
+  version: "2.4.0"
 ---
 
 # UX Redesign Video Skill

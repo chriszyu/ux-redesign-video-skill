@@ -1,6 +1,6 @@
 # UX Redesign Video Skill
 
-Turn any before-and-after UI design into a crisp, portfolio-ready **Blueprint Morph** video from layered SVGs, screenshots, or recordings using Claude, Codex, Gemini, Antigravity, or your favorite coding agent.
+An AI agent skill for turning before-and-after UI designs into animated UX redesign videos from layered SVGs, screenshots or recordings. Use **Blueprint Morph** motion to communicate changes in a portfolio case study, design critique or stakeholder presentation.
 
 [![ux-redesign-video-skill trailer](examples/trailer/trailer.gif)](https://raw.githubusercontent.com/chriszyu/ux-redesign-video-skill/main/examples/trailer/trailer.mp4)
 
@@ -43,6 +43,8 @@ Every mode runs the same `Relay` release-approval redesign so you can compare ho
 
 ## How to install
 
+The root [SKILL.md](SKILL.md) is the canonical implementation. The standard [skills/ux-redesign-video-skill/](skills/ux-redesign-video-skill/) package is generated from it for Agent Skills and compatible plugin hosts. The [portable manifest](plugin.json) and [Claude Code manifest](.claude-plugin/plugin.json) describe the same implementation; verify host support before installing. Review any skill before installing it.
+
 Paste this into your agent (Claude Code, Codex, Antigravity, Cursor, or Gemini):
 
 ```text
@@ -62,8 +64,7 @@ git clone https://github.com/chriszyu/ux-redesign-video-skill.git
 cd ux-redesign-video-skill
 skill_dir="${CODEX_HOME:-$HOME/.codex}/skills/ux-redesign-video-skill"
 mkdir -p "$skill_dir"
-cp SKILL.md "$skill_dir/"
-cp -R references "$skill_dir/"
+cp -R skills/ux-redesign-video-skill/. "$skill_dir/"
 ```
 
 ### Requirements
@@ -124,6 +125,14 @@ See [examples/workflow-redesign/README.md](examples/workflow-redesign/README.md)
 - [`references/qa.md`](references/qa.md) — Visual contrast, guide melt-away, and export verification checklist.
 - [`examples/trailer/`](examples/trailer/trailer.html) — Self-contained 23.5s sizzle-reel trailer HTML, 1080p 60fps MP4, and README preview GIF.
 - [`examples/workflow-redesign/`](examples/workflow-redesign/README.md) — Source inputs, Blueprint Morph scene, and reproducible SVG and PNG paths.
+
+## License and safe use
+
+The original code and skill documentation are available under the [MIT License](LICENSE). See [asset rights](ASSET-RIGHTS.md) for the example media and third-party materials. Only supply approved designs and remove sensitive data. The skill is Markdown guidance; the agent host’s privacy and network behavior, browser rendering and the local tools you invoke may differ.
+
+## Maintaining the portable skill
+
+Edit root `SKILL.md` and `references/`, then run `python3 scripts/sync_skill.py` and `python3 scripts/sync_skill.py --check` to keep the standard package identical. Do not edit the generated copies manually.
 
 ## Changelog
 
