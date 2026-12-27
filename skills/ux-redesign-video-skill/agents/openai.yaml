@@ -1,0 +1,4 @@
+interface:
+  display_name: "UX Redesign Video Skill"
+  short_description: "Animate before-and-after UI redesigns"
+  default_prompt: "Use $ux-redesign-video-skill to animate these approved before-and-after UI states."

@@ -1,0 +1,20 @@
+{
+  "name": "ux-redesign-video-skill",
+  "description": "An AI agent skill for turning before-and-after UI designs into animated UX redesign videos from SVGs, screenshots or recordings.",
+  "author": {
+    "name": "Chris Yu",
+    "url": "https://www.chriszyu.com/"
+  },
+  "homepage": "https://github.com/chriszyu/ux-redesign-video-skill#readme",
+  "repository": "https://github.com/chriszyu/ux-redesign-video-skill",
+  "license": "MIT",
+  "keywords": [
+    "ux-design",
+    "motion-design",
+    "ui-animation",
+    "design-storytelling",
+    "portfolio",
+    "design-critique",
+    "design-engineering"
+  ]
+}

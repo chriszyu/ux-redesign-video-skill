@@ -1,0 +1,43 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "ux-redesign-video-skill",
+  "description": "An AI agent skill for turning before-and-after UI designs into animated UX redesign videos from SVGs, screenshots or recordings.",
+  "author": {
+    "name": "Chris Yu",
+    "url": "https://www.chriszyu.com/"
+  },
+  "homepage": "https://github.com/chriszyu/ux-redesign-video-skill#readme",
+  "repository": "https://github.com/chriszyu/ux-redesign-video-skill",
+  "license": "MIT",
+  "keywords": [
+    "ux-design",
+    "motion-design",
+    "ui-animation",
+    "design-storytelling",
+    "portfolio",
+    "design-critique",
+    "design-engineering"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "UX Redesign Video Skill",
+        "shortDescription": "Animate before-and-after UI redesigns",
+        "longDescription": "Turn approved SVGs, screenshots or recordings into readable UX redesign videos and scrubbable HTML previews for portfolio case studies, design critiques and stakeholder presentations.",
+        "developerName": "Chris Yu",
+        "category": "Productivity",
+        "capabilities": [
+          "UI redesign visualization",
+          "Motion design",
+          "Design storytelling"
+        ],
+        "websiteURL": "https://github.com/chriszyu/ux-redesign-video-skill#readme",
+        "defaultPrompt": [
+          "Turn these before-and-after screenshots into a minimal Blueprint Morph video.",
+          "Show the structural navigation redesign in schematic mode.",
+          "Create an annotated UX redesign video for a stakeholder review."
+        ]
+      }
+    }
+  }
+}
