@@ -4,7 +4,7 @@ An AI agent skill for turning before-and-after UI designs into animated UX redes
 
 [![ux-redesign-video-skill trailer](examples/trailer/trailer.gif)](https://raw.githubusercontent.com/chriszyu/ux-redesign-video-skill/main/examples/trailer/trailer.mp4)
 
-[Download the 1080p 60fps trailer MP4](https://raw.githubusercontent.com/chriszyu/ux-redesign-video-skill/main/examples/trailer/trailer.mp4) · [Interactive trailer HTML](examples/trailer/trailer.html) · [See Relay example assets](examples/workflow-redesign/README.md)
+[Download the 1080p 60fps trailer MP4](https://raw.githubusercontent.com/chriszyu/ux-redesign-video-skill/main/examples/trailer/trailer.mp4) · [Interactive trailer HTML (download to scrub locally)](examples/trailer/trailer.html) · [See Relay example assets](examples/workflow-redesign/README.md)
 
 The trailer above walks through all three visual modes (`Minimal`, `Annotated`, `Schematic`), architectural IA overhauls, and mismatched-resolution screenshot morphs. The `Relay` example below was rendered identically from editable SVGs and from flattened PNG screenshots.
 
@@ -69,7 +69,7 @@ cp -R skills/ux-redesign-video-skill/. "$skill_dir/"
 
 ### Requirements
 
-- **[Google Chrome](https://www.google.com/chrome/)** (or Chromium) for deterministic 60fps headless frame capture.
+- **[Google Chrome](https://www.google.com/chrome/)** (or Chromium) for deterministic 60fps headless frame capture. On Linux or Windows, set `CHROME_PATH` if Chrome/Chromium is not in a default install path.
 - **[Node.js](https://nodejs.org) 22+** and **[FFmpeg](https://ffmpeg.org)** to run the included CLI build and MP4 export scripts (`build.mjs` and `render.mjs`). *(On macOS without Node or FFmpeg installed, an agent can also drive Chrome DevTools Protocol via Python and encode 60fps H.264 MP4s natively with Swift `AVFoundation`.)*
 
 ## How to use it
@@ -86,7 +86,7 @@ cp -R skills/ux-redesign-video-skill/. "$skill_dir/"
    ```
 
    You can customize in plain English: pick a visual mode (`minimal`, `annotated`, or `schematic`), choose a stage backdrop (`dark`, `light`, or `paper`), adjust beat pacing slower or faster, specify beat order, crop to a shared UI region, or provide exact copy/design tokens if precision matters.
-4. **Scrub & iterate.** Open the generated self-contained HTML preview in your browser to play, scrub frame-by-frame, toggle between `Dark` and `Light` studio backdrops, and refine timing or reconstruction details before exporting the final 1080p 60fps MP4.
+4. **Scrub & iterate.** Open the generated self-contained HTML preview in your browser to play, scrub frame-by-frame, toggle between visual `Mode` (`Minimal`, `Annotated`, `Schematic`) and studio backdrop (`Dark`, `Light`, `Paper`), and refine timing or reconstruction details before exporting the final 1080p 60fps MP4.
 
 ## Supported inputs
 
@@ -107,10 +107,10 @@ node examples/workflow-redesign/build.mjs png out
 node examples/workflow-redesign/build.mjs svg out --mode=annotated
 node examples/workflow-redesign/build.mjs svg out --mode=schematic
 
-node examples/workflow-redesign/render.mjs out/workflow-redesign-svg.html examples/workflow-redesign/workflow-redesign-svg.mp4 dark 60 minimal
-node examples/workflow-redesign/render.mjs out/workflow-redesign-png.html examples/workflow-redesign/workflow-redesign-png.mp4 dark 60 minimal
-node examples/workflow-redesign/render.mjs out/workflow-redesign-svg-annotated.html examples/workflow-redesign/workflow-redesign-annotated.mp4 dark 60 annotated
-node examples/workflow-redesign/render.mjs out/workflow-redesign-svg-schematic.html examples/workflow-redesign/workflow-redesign-schematic.mp4 paper 60 schematic
+node examples/workflow-redesign/render.mjs out/workflow-redesign-svg.html out/workflow-redesign-svg.mp4 dark 60 minimal
+node examples/workflow-redesign/render.mjs out/workflow-redesign-png.html out/workflow-redesign-png.mp4 dark 60 minimal
+node examples/workflow-redesign/render.mjs out/workflow-redesign-svg-annotated.html out/workflow-redesign-annotated.mp4 dark 60 annotated
+node examples/workflow-redesign/render.mjs out/workflow-redesign-svg-schematic.html out/workflow-redesign-schematic.mp4 paper 60 schematic
 ```
 
 See [examples/workflow-redesign/README.md](examples/workflow-redesign/README.md) for the full `Relay` beat timelines and reproduction details.

@@ -7,10 +7,12 @@ Use the interactive HTML/CSS/SVG preview as the **single source of truth** for t
 Every generated HTML scene must expose:
 
 - `window.__setTime(seconds)` — synchronously updates the DOM/SVG to the exact visual state at `seconds`.
-- `window.__setTheme(mode)` — switches between `'dark'` and `'light'` studio stages.
+- `window.__setTheme(mode)` — switches between `'dark'`, `'light'`, and `'paper'` studio stages.
+- `window.__setMode(mode)` — switches between `'minimal'`, `'annotated'`, and `'schematic'` visual modes.
 - URL query parameters:
   - `?export=1` — hides scrub controls and centers the `1920 × 1080` stage edge-to-edge.
-  - `?theme=dark|light` — sets the initial studio backdrop.
+  - `?theme=dark|light|paper` — sets the initial studio backdrop.
+  - `?mode=minimal|annotated|schematic` — sets the initial visual mode.
   - `?t=<seconds>` — jumps to a timestamp on load for single-frame inspection.
 
 ## 60fps MP4 Export (Headless Chrome + FFmpeg)
@@ -24,6 +26,8 @@ node examples/workflow-redesign/build.mjs svg out
 # 2. Capture 60fps frames via Headless Chrome CDP and encode H.264 MP4
 node examples/workflow-redesign/render.mjs out/workflow-redesign-svg.html out/workflow-redesign-svg.mp4
 ```
+
+Set `CHROME_PATH` if Chrome or Chromium is installed in a non-default location on macOS, Linux, or Windows.
 
 Recommended FFmpeg encoding flags for silent portfolio/deck MP4s:
 

@@ -46,7 +46,7 @@ function spring(t, start, dur = 0.85, overshoot = 0.04) {
 ### Mode 1: `minimal` (Blueprint Morph — Default)
 - **Outer drafting frame:** `1px` dashed border (`stroke-dasharray: 4 4`), `56px` bleeding extended corner hairlines, `7px` `+` registration ticks, and `11px` monospace telemetry (`1120 × 590   t=2.40s`).
 - **Before-bounds ghost outlines:** Faint dashed outline (`opacity: 0.22`) left behind while containers morph.
-- **Animated alignment rails & spacing ticks:** Progressive rail draws (`stroke-dashoffset` or length interpolation), live `W×H  R` caliper ticks, and Ref 2–style gap ticks (`16`).
+- **Animated alignment rails & spacing ticks:** Progressive rail draws (`stroke-dashoffset` or length interpolation), live `W×H  R` caliper ticks, and inline gap dimension ticks (`16`).
 - **Zero** static titles, bottom prose captions, or tautological labels.
 
 ### Mode 2: `annotated` (Callout Pills)

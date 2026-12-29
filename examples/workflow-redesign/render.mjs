@@ -1,13 +1,41 @@
 import { execFile, spawn } from 'node:child_process';
+import { existsSync } from 'node:fs';
 import { mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
-import { join, resolve } from 'node:path';
+import { dirname, join, resolve } from 'node:path';
 import { promisify } from 'node:util';
 import { pathToFileURL } from 'node:url';
 import { durationForMode, width, height } from './scene.mjs';
 
 const execFileAsync = promisify(execFile);
-const CHROME = process.env.CHROME_PATH || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
+
+function resolveChrome() {
+  if (process.env.CHROME_PATH) {
+    if (!existsSync(process.env.CHROME_PATH)) {
+      throw new Error(`CHROME_PATH does not exist: ${process.env.CHROME_PATH}`);
+    }
+    return process.env.CHROME_PATH;
+  }
+  const candidates = [
+    '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
+    '/Applications/Chromium.app/Contents/MacOS/Chromium',
+    '/usr/bin/google-chrome',
+    '/usr/bin/google-chrome-stable',
+    '/usr/bin/chromium',
+    '/usr/bin/chromium-browser',
+    '/snap/bin/chromium',
+    'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe',
+    'C:\\Program Files (x86)\\Google\\Chrome\\Application\\chrome.exe',
+    process.env.LOCALAPPDATA ? join(process.env.LOCALAPPDATA, 'Google\\Chrome\\Application\\chrome.exe') : ''
+  ];
+  const found = candidates.find(candidate => candidate && existsSync(candidate));
+  if (!found) {
+    throw new Error('Chrome/Chromium not found. Install Google Chrome or set CHROME_PATH=/path/to/chrome.');
+  }
+  return found;
+}
+
+const CHROME = resolveChrome();
 const [htmlArg, mp4Arg = 'out/workflow-redesign.mp4', theme = 'dark', fpsArg = '60', modeArg = 'minimal'] = process.argv.slice(2);
 
 if (!htmlArg) {
@@ -103,15 +131,27 @@ try {
   }
 
   ws.close();
-  await execFileAsync('ffmpeg', [
-    '-y', '-framerate', String(fps),
-    '-i', join(framesDir, '%05d.png'),
-    '-c:v', 'libx264', '-crf', '16', '-preset', 'slow',
-    '-pix_fmt', 'yuv420p', '-movflags', '+faststart', '-an',
-    mp4Path
-  ]);
+  await mkdir(dirname(mp4Path), { recursive: true });
+  try {
+    await execFileAsync('ffmpeg', [
+      '-y', '-framerate', String(fps),
+      '-i', join(framesDir, '%05d.png'),
+      '-c:v', 'libx264', '-crf', '16', '-preset', 'slow',
+      '-pix_fmt', 'yuv420p', '-movflags', '+faststart', '-an',
+      mp4Path
+    ]);
+  } catch (err) {
+    if (err.code === 'ENOENT') {
+      throw new Error('FFmpeg not found on PATH. Install FFmpeg to encode MP4s.');
+    }
+    throw err;
+  }
   console.log(`Rendered ${totalFrames} frames @ ${fps}fps -> ${mp4Path}`);
 } finally {
-  chrome.kill();
-  await rm(workDir, { recursive: true, force: true });
+  if (chrome.exitCode === null) {
+    const exited = new Promise(r => chrome.once('exit', r));
+    chrome.kill();
+    await Promise.race([exited, new Promise(r => setTimeout(r, 1500))]);
+  }
+  await rm(workDir, { recursive: true, force: true, maxRetries: 3, retryDelay: 100 }).catch(() => {});
 }
