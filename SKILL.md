@@ -4,7 +4,7 @@ description: Create before-and-after UI redesign videos for portfolio case studi
 license: MIT
 metadata:
   author: Chris Yu
-  version: "2.4.0"
+  version: "2.5.0"
 ---
 
 # UX Redesign Video Skill

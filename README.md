@@ -6,7 +6,7 @@ An AI agent skill for turning before-and-after UI designs into animated UX redes
 
 [Download the 1080p 60fps trailer MP4](https://raw.githubusercontent.com/chriszyu/ux-redesign-video-skill/main/examples/trailer/trailer.mp4) · [Interactive trailer HTML (download to scrub locally)](examples/trailer/trailer.html) · [See Relay example assets](examples/workflow-redesign/README.md)
 
-The trailer above walks through all three visual modes (`Minimal`, `Annotated`, `Schematic`), architectural IA overhauls, and mismatched-resolution screenshot morphs. The `Relay` example below was rendered identically from editable SVGs and from flattened PNG screenshots.
+The trailer above is styled in a stark editorial drafting system (`Helvetica Neue` + `Martian Mono`, Void Dark ↔ Lab Paper polarity, `4-dot` corner reticles) and walks through a calm 23.5-second dark-mode SaaS navigation & home overhaul (`MERIDIAN`): grouped workstream navigation, reclaiming a redundant `232px` sidebar, and structuring a 3-tier Home (`Summary → Active Work → Trends`). The `Relay` example below was rendered identically from editable SVGs and from flattened PNG screenshots.
 
 <details>
 <summary>Compare the source designs</summary>
@@ -135,6 +135,8 @@ The original code and skill documentation are available under the [MIT License](
 Edit root `SKILL.md` and `references/`, then run `python3 scripts/sync_skill.py` and `python3 scripts/sync_skill.py --check` to keep the standard package identical. Do not edit the generated copies manually.
 
 ## Changelog
+
+- **v2.5** — Redesigned the 23.5s GitHub trailer (`examples/trailer/trailer.html`, `trailer.mp4`, and `trailer.gif`) in the editorial drafting system (`Helvetica Neue` + embedded `Martian Mono`, Void Dark ↔ Lab Paper polarity, `48px` hairline grid, `4-dot` corner reticles) with slower, calmer pacing centered on a dark-mode SaaS navigation & home overhaul (`MERIDIAN`).
 
 - **v2.4** — Added a 23.5-second silent sizzle-reel GitHub trailer (`examples/trailer/trailer.html`, `trailer.mp4`, and `trailer.gif`) featuring an interactive prompt hook, 3-up live mode carousel, architectural schematic dashboard overhaul (`SENTINEL`), normalized 1×/2× PNG morph (`Pulse`), and hero end-card.
 

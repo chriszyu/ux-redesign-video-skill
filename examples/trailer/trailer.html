@@ -2,1446 +2,826 @@
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ux-redesign-video-skill — Trailer</title>
+<title>ux-redesign-video-skill — Trailer (v2.5.0)</title>
 <style>
+  @font-face {
+    font-family: "Martian Mono";
+    src: url("data:font/woff2;base64,d09GMgABAAAAAFv4ABIAAAAAvWwAAFuNAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGoJsG5IiHIpEBmA/U1RBVIEmJyoAhQYvZBEICoGBAOc5C4QqADCBsEIBNgIkA4g8BCAFhngHiiIbPq0VsvOFAd0BpL6kkioYidDtxLR9fFtrJMJmb1aE5P/PCVLGyBTcNS2gvhtDSKKdweXC5V5tdofjwtoE+7TOXaVc2vd5vPpRInZOupJz967OwdsTLXMQaGnZO9/BeZQjxAgu/03UqNV/9ov/b8jrlgDCD5EXfd8M4ctpSAK2TbQAJYST6ngGuJMjInX6z/NzO/e9v79gxRghTvhEilTMRjATiSijqjAq5uCjP2jv7e6dHpR3JE1JCWTNBARH1CQS/+H5bfZUHIooVjD8SKWCtNSnPxUGIChRMsVF3Z05t3bh4qrSy+VF7q6365W72snzL3vnuUzhCJIgJPEQv9Qnnq3oEqp+TKlrRO0Wqvrda9NvZjTSspaDjmN/ogNq6quwqK+oL/udK6t7PXSIn9E+x1nTSppPp30TQK8D5GRjXKADgu66K4to5++7axqsrkLKd/jvJnYco8QjghFaMsWOi8l/vndq/yNbtmSRBSONgEYmmTd2k0KykAvMf/e8X66rC/T1CKh7F7sEBcwmTtKEHXbTxjipaw/+PiGeETwvPqXFfaKfhjYfvbzJxMTIMTHqoE7/k2TZTtykCPntAeOw4TDesvn5aNpuvBkQSqkDbJIcWbaFR27WDAssms2iTzhiRu6uelHu624hyYsW1dVXv4lXIqqlzoLivB0F6ENUgtu7bd1c7rDgFMK5LX+tnbTW/zt9dyVD34xukfGCIImsyIneqUqskn/t3yJCoKgA/f/XlSasO29/ZmSWcRzCsVNhv2TqUqZOiial9ulrNV9/v7V4vFrtmGjMMBpv1rMB4hIrIKoIKsCqiV21KZrOZf7eVLP9DxLPC0fo4qevWefvvE59yGXMXZr+798FNwCglgCoW4KEtISo8Yq8sCTP9hKifAQIakCKF1KSnMMjpLNX1AXwIi9nlzlVKVQxlO7tpnHXh9S7612VRhwc0AEDaxiAZEEma1WphMM+nEVjhDQgn8dee1v9NOTYK3NUBhGxxRZbxIRgdDJ591fc3QcZ0VwmWzEg5d5kkf3sLaBsf3T7485xGFmEXKFtqLXL63NTEDgMXnPH/R/0DEMNBCUINrBDsGeP4MgVwY0fQi1RCDEaIcRrgtBMK4Q2khFS5SIUKUYo1Q2hhx4IvfRFWGcdwmbbEHbaifDII4THniA88wzhhRcIr71G+OEHgoUFhxUBTpxk4CQnBThpSQsCgQFwBqhBkMHCiiBOAghEMhCA3giAGiEABoAScKcwl1/9yvpq5/HB3WEWV8ctd++7D3SDH3gndol7UgR9qbZ6MplqobUGZnFkLRqDsQRFAANwAE/UEBQRgvgIDzCnlPd66dgnwrZHl0dvN9oAAjvMYQDQQAMgACp4i8PiPlt2hLb4u3sptBAAwOoEAIFdxPlwOGdjIbQAGEocQLy2IFdjpnQqiNBzUcSo90oEX2rI+PBOJDW7Prg5pZZ5PYkKAAaDDBDXt+moBcSA483bktg3E55wZGJvBIFMQpQhHCiCAiQmXg7ARQfUKOgvXqOBMlw2sLbUSKm6NVC9cYEXTxjPFIQ/+3S5q9pNIJyvPQp3snWrPQX+AnF9YbbSN3XjXeav/9aiggfrrssugVKTFz7C2HVP7LFcIHSe1X2gPPYdEemYn2Kh1xd8lVonPaMYxn9pMVKL+Ks+FLhevOgW9mA3djm1c6F2MjybwS0H8tZNwHCefOXtbXfWFIAT3cDVF+tSJx6hFtzaY1AjiOvlj/ARGe2r5FOqALuck46d2QnzsxKgQrke+6NLTwvYzIxnGorevleOQir6zC/kdWdOWSXim7Xa6SZcOocXAxgR26QXlWwsmLNvgc7ITH7V1UzZ+WSKcp0pF23JM1uN7FTlTNK+y8+9MrGtpWtnmKqbstBYGd9Qh3d7URkBVY/6+yr1r9NKtaY8lATf3O2Ne5Y4EZe10039ry82AvwLyFET7UquYT5nW1hMyjA3NrapmdybaK8O0BYqyaOcKjtj66ItmLldZ2/347tsp3m2O3VHNNmc0bVGWhsyjStQTwjjiAQKxoxCZxFApqvNn5EqyrSWigsFSl5RZSzhyBHGfHYW/EOKOCst6/M4FZFQcFROny0n5w2H9DW+dmpTTY9L60fgkB1CNTdq5TwuIMBlW5FTuffxxdPY5lMF6GxvMkTrgIzl1OHwRxoO42S8qdOc0LPcNTLMztWcbcXBYF+s93QCKclAdjCtiOAl6tCBd3YKIjPqulgeq53krnd/pzaUQImUrjPu5sgZ91iuzrtHP/V8CgDh7ZSEQAy+oXvTRZObcHUnyoTmJIjpySksrwfFnaqLZFOA4M5zHjpqNoymJk5p/2a0qoQaib4AkK/CaWsFfnnltjBHhQS1FSVgaYupOw9VKROnHHanNgXQu95wykY0SVFZDpNL/KBNATMp9CEXKMhBJ2DgTH5qGrSeRLkhAdSWsKejjatUIypMEePuWUAZ3Rx8NGXEySxseoSTfWSPyXjb1CDOZKzQX5faTWD2lyEY5PFeAZjUsMr1cFSIOq8N2kmkRrJ2SAnjOCXrI6ioPe5wpgDV35MBkhzaPgLrXjmdWZhAb9q6QDKkIC1ar52boAGg1i5GJSIP7ZJ3ObESd192L3nDr3gJ6/hvo1vjfNjX+cEcPecrq9PdzvvGlrea6xO9PQUj/9kJLBJLzE2FTQVN+U15TamshKFwNY9Bk/X19c7htcA3xkIHvpQndKUSgc+fiuYCgXeuMA+80YBaZIjT6/u8XNSFCTzfNIwM3NuRXg35006CHMlEDmRP1bwxLA8FlJ4Jcs3MsstWuLbe5OrhLMzkFb2Tid/0VjHgJGouGQ7HsQ/ASbutVSxRA5TrMYMqJQbtUub2jzy2WqYO1FgwYpWhE+DJ4JgkQDAd3BRYGhs4BQS399TRMM9BB3Ip5dxDbc+FDkQQXH3FAapPSEa3B5zJEhEya2078+3LaYL5MrupsddhRxz1xVfffPfDT7/85vFuIkaqlKq5QAa8suNvhXrqaYAdivfiLrTaASdzCoaEsMGOnqqt4ksfYGu28dCqM5wyM3qbWsOXWmd0NnYaoyrz9d9XY4N9DjjouRdeeuW1N956H2ypXvHkTrypqGAoBcIMTTGUR5kMdpiEgWycKeaChsyL63Drg/q772CkQrV4YI8fYCTY9EQ7YEyc4CkGGlkSm2Ku3cCscqiCXFNWlttJCJru2QtIFsufNkRiEwi16xs0SSP3urEZg1FATayVT1a6cprvhozJyxPYficjA9jYOP1AC7WAUglN/mbMBkqG6ZjKQ0+hV/61Cr40DpPGBv7qSIAQyx/ALABYQiEAibtM1Z8TMFIC8MR6/XTPpyKg1ym/OwEQeiqUqr1Ykfy5JF4CUhJJfZKC7Z8kZwmOSN/AT2Uko8mV2EkCBczjOA3jGLLPBhipZTfxLPwz31jTc9/c9zUFAPS0S+5wHQQj6G5mXjFeaaNnVh2BVf6TzCQCnAWJMZAVGYXYIc/nZO7mfokLXME97kx6lpwlF8ld8pbMUhy0Hru7TcHTAoPVApJgZovds+0ngPMzniQnydR4zH+kVgBY0ToE/9f3p+zbxsXyrydVK6vuBYCqt6ptVYerAmLk6T2P0ihfuA6CGdDZQwBoNq+XSSMdy4+zxmbX7PLYZzddd8xxOz233j7r7LbBRm9z29nqxi+vgg000MHIngNHJi5cSdx4qKmWQEGChYgUJVqM2k7Z47SPDkWFOuImm25SrZNum8AqiZFSTpevsHbhlOmue1bvfMIDJ7231haPPFWFQ5GHbkeJO/q55IP97kaH+95ZYmls8Mkt26Nnsf4uW2C+hbYRwSBAARnkUEINO3q2DKpzUo0zLdz58OTFj7eXfEUIFSacWYASDdRVT6z6GmqksVaaa6GlLjroqJOm0mTLkClXlldydFOuQqXeCvThL88FF51xznlnEQA9BoKRAops4lTmHOjnEmXCALPFC3EaSIAKUMgwGSK+WXIv65XCYr+lbM29lVbnhiI0yq/LfAHVAbYTwPED4H8ADwAAOJj1tUuVRHCKtqgs/TFtCJkqLAx+M67g/AYO2hdNyuLbr5r5lYKbwGHg3k3riN7AIg4Wk7Vn8SvZBtFIwwBkF2gad1UyGvkqvQWcJPf7Q4ZDc/BSC+pW6ZnMwg3MgR+QkTaWRoUYxJsFi6AaKvlLlKCgydwVsa6uhosYjgJJfpFY228Eg0i4lRiqMCaLuGoCwakIbWzNa0QI+5IsgyLk84nTpeQY5t6EOJ1Qb1TnkBm4myZMCIiVjIk3pL0/alWo6LKtezGNpK4Hwdh/A++siXBkJ1FVH3eBLZzAi+QlcFZrzaXLOd/y1UKEOUsPWrAoSTQvIlMCM+PBH6LrNWEb+F9HMhV4c9y12nn1sDZotBbWfbRGimmdxIEwt2Kj4N5VQR8LZl8nPzb/0GPW8nzfsOOdWMBcoUZ0fg15mhjK2JPQdUPYNuKQMxQB58uvQp18tRnVCQG0caspCRZlb9VhzXOm8LEwuYErRSeo2FX4mzq1SBzmE2krdOuuMcM0nchbg3WFmgiKN3x+fSITc4A4iajsQzcT9Ci6oPWrKVlTX6dIaJys7N0PK93jBma54XiJQ/bYlJixIBxRIEWOLHIL8/QHKS7AcdLDSflK51WT7T3TwbPjHTAY08Feq631fJThAGpH+InilX48G63XztpnOeuv1ENXP30MzQypTrICRPE5XUah7TYiVXpYnCweQyXdziZntuzaHd7F1e7zXH+UyW5Y+FzxOMftak4nOr052z0dexG2+jexeS1qtNuz0jXP8mXeZS0XecMKUfRM7s6VRc5sD+5VMM2Q74nd0y7bhbttZzlCnFMbTdTIWIw0Yj+I5dIj9JC6v9kZseTQk4O3NfZ7VNg+VfQWsarHM/DaOlGe/sx8K9pxzMwv2c324jed75ckoiBlcd8dVfrgQhRmdV39QAiGjPj2y5SQOKIcJ8WFn/oVRPYQ9sLDonhlH6Odbbb7jviw2papfE/6C28wtRsV5nTDQ+IoPtMC42QnjLOb64aNUj9Pp+zw1IppLkDB9X2ie08+yUAwHruXkx5A5ZibzXOz8PVuCbHZE6k0MSvJdWmM5tXwdPQU4jzqyYWzSuMkc0niDLq+hjb7a40pvPjpi7Njj0t5/opOT9RJMhwL+xT/xjkdr7Nqtr9nS3jezo0wuKkd2FnZ/lVqGT5q6nux6qhuSOlPKaRYfXGoZNI94ob65chPVXUMHLK3wfIJiejA5AoAwpyBS2GHS2tunF5HBVEYxcMvPGiDzZzcsvp5paGWyuyPQUsBkal2nHfuL7zuay/uIaXptez2HrgWY0bX7Rosx8EHWitZPEwOHhHw01Qn2f2kiYxZ1uIg0lC7PXhz4MItefVSWwJEdVe3A3cK/X5HbG/xO1m0c+/0XCL0STuV5fhlJ2MZ2kxPnVzHBTn7gRcRxtICEZfz2+P5CuDgj/jN6E0qUpJ8WsVN55z4RsZdj7Kpsn+A1RDqv78ss1hPway1x9KWtVt6rrZ/f6Mfb6chZ8uP7S66O0nQD9akYmJ2RpLTckmn4yH2bFvXLz0Y1ejqM93m4Zc/xlWqYtv+lds3or2+T2qCmTxhwK/GmHTS8/QnkvXsTHdir5Si2PaBFxI8k9FnxB+HhqQHWwTywG3X77Jukofa9Xx/Zh1qxB3ouhRFqrN7ZXyC1cCI4sLLmmLb/Q58NwUcb3c0kjjkazmbLDSkO1KTuEK4Pz/NoXvy0YCzKCE4ayt14d7ftW9FxHvLi0VFM60mJY4axBb+p1ey3aPa5pF0oj8A8g97L8a+0tnherZGc2GChwXabR5++Gdu+XYkFGdWx9lxs/MOUNMedoUMfFBW/kkb1LwfsPbTl0oXDX6BalrqpMpqKMvd53QvnR0H2Ov+3laBqyc8fHLSjj240WCgQp9eS8ESrqET+v3fX1t7Tv0tR4ziDX7zxxe6cF/S0NLd+PXjsZHAGsmkQD328mG13+0cN/LhvF0uDIjbRU/0tHucuNtdJJ9l9C6jzWRTK0xiOm8ViBWplVsNEa0shk6nAwWr65WG0fMpBaNtZmZhIGtR1a7YKQ40geTrokjplAXoT6U6Zd/hqA/BLIUQjDNtO8GAkmzozCaJcojuE9hdpmeTO8id2xSudtPxtnFdxGVZvfYaxKpzam/rxOZO76ENkylNSzum440xtet85x7dvT45uVnffvIKFLd3Xop/f6/5/sb/bx6whOW37tvOPytn5ptLqpW8DHQDDMfbiVmD6GK3fe687jiLSI65Ke5wvv/ktNTv9Nk+l7uNzx7309unxxYvcsLx5XTbf/pjuvWkIhW2Mz6KEVUcIQ+utlt7MZc7MwOC4NwmaT3O01k6URrXSaSIoUYQMZ7HGBhBAyz8+j5LU0nR27Y6/Mw3UFA+raZhvRHieRX69P3EtmpYIXtluCLMtvfhmL9Fu7+/DfrT+6vcklp5X5DuUfknkprnpyuX1ciirkb9+dKJ+R7dWHTq3ZtJQYx8h8Iaaf3V8xC/VigPIhZmejeT4EEcsbY32TeYQ1rrolZy/eVktYykcoPRhurp+FX6Gabyzpj7Fb5MPu26zXMFrtdEN4vKghlypsmZCZOQNKcmn/FoyEiQBb1Z5q774rJwiB+pBaOukx6ScpAiou2YSmXDpalRaX7IwcckrmVj3MUBuidH5PxuTL/plFOk+lYXn+h2agNtOdmqb1n1XDmTpjQcWaE8VSd4VXPfnTxYYW9jr+1LNVJz9w+/ZDywKx9kuON97XtsxwzS8OlCKTt+9gFpZauUOZ1AT7O6KSsX2t68xnrPXEJQMfQp6dFPHg25JWcHQuxJ6Vl8Ltc9/A5my1msNtefM1+XmzJDEwsTYBj3WPZjWui1xyurpqU7s4t/3jy+eelgCzZCv2/YMR6XKXzR6hNwVJfYt2ZiU3qz3a2Wy6G0b45ttth6ZLLryrIZ5HF7Jn5w/Pi+iwfajsPaqdKUdGW/OwyHAgs33eRe6FPbAlhPurRXtXlUDULQ17cuXXzrLcJuLcnkM6n5AwupPbf3CCD3Z9oy3/YjPuOd0KfZ5J/dse6lUHZNd9lrfU/FvtkM/51lH7BVbd5+4r1j+y/tb1NQa9ev8GeqHA4fo3ndGjgcZOoljLD03kzFfIaKUOJigBBUCBACBbOhECEEQtlFy2K2+KlyTdMVpI1DkwsTAME5CgrFqGNsNGlG3LBOw+bnfPm3BI6e0Z4Pym6TCgeabp5iXj9DO4SfA48719QTniwwQ0+EPqhI/uAhKfVeCcf2vnKo6ytYXvIe/NCrX35UwX/4nF4JgRBu35Sjx45pZp8a3FsY9C3cdBMyQZjodt2Yba7H/N4jjvOzK0+qs2Ra7HtcqJnNHWq4cWxMueX1/LvYR3n1/J7se3/eNb5r6Wgr4NfzjpYXQi80GzDrevswaxF4ASI+0GLITl+vyxl9AExBtdZV0p6UyaToKon1ZuSR23sMeoWCOnpuHygUrru5XpQ2GYk0/lCjpOsB3ReYatMWBe1bUwG8dbzzHYdwtjGxMmmEVcNjEusNfZyPc5u+yj343E0qCyyRyoes6ibwyrsr2knVBodeybk3GcAma9JjEbM2s17udK6T6jIoS27Z8w6t2W1Qcu/pDWBT1enCoFmdWSNzONcKdUMlMKA88WvWkv31CZR6oALO54iYzaT04fItc3N7JienN7cxFyjEvxvzmDTkMqMD8HyCsjpI2YR9yqYO+rpodEXVU/WbhlaQoNtk9RXK+luryxRoXpu4cuPg60TzFZMXiTYdP3xsy9DtzbdWTJ3YDDAwdL/qNsy0TarxfxdDIXAZLclXbnmNWVr0e/2HLPDD2uhjbQd3kDsYdLaJwTKw9sv0mh4W3HbH2jRKpxte020f3TiW3pUVE8asJInYyWTbhMhgpLdy99xU1yH44Xoel9h33R03+I/0S02qji3ZCjSmPvqhAKnsX2zBy6uDFltNJIwnDO6Plw/1x/7fUoVaGVwSRMMz+SbVXeosnYZ5Ia8smykMuPxjaWqULjUwBCZvr83iHfQ1gTlcsIOqIojzzjyPwHdQ+MiIVb4rGlVug9EE4l4VjyOPWOG6A1mcex2i2RkZgndvtvksqxSqfDESx+qciNLhG0sMe/KIxKr9JY7SaxI5CRDgkJxVsSsaBQeGdDooEIGXd+bFaYWD2pLYM/+py8saeHGOtTb1rkgY3rYWsTYc+vEe27XjWrZXbhaunfHv4x40peCFzY5z8rhvlc2mdhwwgamTGq73xTP1CH4PDB5NpeG4Ma1HPPlY1jNmFyBd88nfDH0pnsa7HlHtiUfU29chLlvWKN0arUBj7nbK0Zok/FBclz+3pdmiCWXSg/2ZAZQrdoJMYV/qkn2f/B746kzK9Gqp2zrG1fiZ6f8cPJnJYdGpCQqEyDZnDdLpvgHpTNZo5iAkDqErf6RpwBk3mdkasJLZ9CMDxpx5CiFnbGepBsSCuH42n0S0Vo0GtiJJMB8gn3ui+TT55PYn9VzDy9w2OR0oZMOpRLQ/3VvqTBwv3s4y/38UPgBSuWBHWVAp7bQz7wRlJCf57M6Xy9STAAnk+Y5bOWQGTe7+dHIQZwtbqPSbF9M3MD4hrPyEcUPqFl9JMNPyFPXmOeEQzrPBqt0VjSq3RY93vU7WtycuWFKsqe1z1/UH9rZTksw8sS5TfZDwt7h6Lpi6I5dTbotKtVPnmFGSwCuqQxakOqjAZzeIWJxfnwp6QmHXkXfls+StVq1calBAs6sq0Bhs9H2BtaLv6abWNlzQYquOcPGtmsl4+ZA/BpJvQXlxzqSQ4XSIy9e6Qyc50J7Mcl7PA3keGE4l8MNby4Nk6s78Wac4D5URMicqHPiZTcB/RTd5Yr2BgrF91Qu7gsGvn807khzbPg1OPPXQ3ClT/ENvE1BNmGhVyGcLTAyPjc+uKhmOnbKJVSqYaU8MVQU/FmQST5JtHp1Il4aA0m7OyuU5s98+DlfWxjg+MSyNxyXa1RPz09a8NmAYVAtVZnlPj1HUPiTT2e062OGAZUB74fpN86rY3U8z2dgXMlAj6fHB4PDIMH8mOXM9sASS6EUa2tnKYO3f3/Lv9w0vTEwu4BKEvkF+0kh4XFk7epXLUdJaInEtSak/qtfumOP19cj5awNrbr+oWvat9M3A3WBbJpDvVNW/hYlGHzajMXVvdalibXdBhklzxYAOD+KfkU3M/bhTNX7Sj+tf4D9Knb7qaOMqHXgUwIG1R142EGLr11C+eLCOA+62BjyljtjD77c03vfQsd3YFHj9pYE0zDXJ99cJUHxCraUxhB9bKzVvv/I1Vo2rbD7W2Ns8Ut/0n8kbtMBqpUYp/dRPKJvMBKGPjN6Qw6EZo7qKwUrUcjhaYjXRjzn+2o9vqT31968TaPNAT7yercp+Mvvl5+K77kqDkbsbj10b0d8NI1ZY5bDhLPkSp2n12h6zvaBUrbLaHbNO2dLDGF10FiRO6bTJcQniXifTjBbZRsp1HrOWpW6X0eQWszKcCattsEhq12v1PlulZaTErR/foPBYx8XqYYNGN7C7+mptDBDroPfXZdedKZxJHam58cFXKmSvugL0OPRT9ta3/yKQ4SaqLqWVr3O6tVevMdrGd26oyK76x6pScrVMsl0oJJnVNC7fwGxJgSDOsUGn3+js4V0lsL7YdM2LtcuPXcI1ycPKNVZnD9uo+xUXQjMbGDz+B6GaOzupJgOdz6MmaSZgH+0Y3ay/FzOz6A8QegfxaORyyiAq9spMnDa2XuRyrxNRtE6pC+2p3qNLGAzaxHqpywVLW3NPbAiFxjqVLoPZLJ5S5dJbjuMHGi7wmSVCqSaJz7sLzdTVSZN4fO4nQOjxJsk0DYvUrL0zvhCJ753jP7LC9ySPzorfCRnJa/ZBcSIxDkEJIjEBGr5j7DCYAUNEEtSvYtV9T9X/zv18+v3POt8J7Dmjf284ZOWtCUfsoQvXpcEtjcRaQpsj6Hd4LLDBgejZPNM/95bpcnvzPr4RBeJfFXZFwV94PXTkizD6uRln2E63huFBalZLZBv8Jo4fCa1cyW1r+28lw8JoxzS3sFa23xTycfsRE0vb3kuBen4qe+vGGqLd+vAXoWDoI5evkMtpxqUGnVYGzWQ2o4tBp4PDR+I/PZQQDo5vTx/l4QGfDJ7kAflv/7cRAD+989cee0+G12LhHy8cUDm8k2Q/b5ksP2OuV5rtWp3XadJ4tQFfwtRKMpKI3cQG4jUuEPqIa7yQcfUtcS5jGwN5rU1Umgbt4y2HJP3Pbsj+YG8AoS9I1pYWhNQxQKHgJqXEqzabFZcQwWfld56QpR7YZKJoKfn82xvuInA93kokWvFtNiA2EEKzz3E559gUzeGeA5ceu0QanX6qu0LJwfUNHUxOue8Ln0fJTh7XSSZHuLzIK8JrEiHOvTp/t51TUOuBCrKC5BfGIoX6NoPxNpWyCA6+sT5BpS4KeZWCzT/kqjtX6k4OfPExDfojR5JbYKw6X7l6bmNOn5LII8pugvli/z8/7ie4RAYTs0c5vmvBlx9T27/JOghc4YzPbRonlkeH9/0rPdaEfPIOPwGhG0JDQ6EWB8c9kydOg1teMMBhOEeB08N/Skn5H8JXwEjt5dWb27LjSoM3R4DGC1D5SalfMzx18OxbzAiz++g2ApBJzobX/slxCaBvayuazQF4jzAmBLQ9uVgOdOwXjlBHv3xsGzjCsZGW/dstXx2eDQ5eHxMoFwjXt8d2uGwAeVzoQSMSEblOz5GbvH9geoisFXqFmKKiJmdSM8Xnk2dKxE/QlBRxh3c90RrMH5MBObvOQBYtegDtEc6Q4idOUlVbcur0xVI4dYAnNLAXKWmJyBK475+JPWN6JkapBuWCGWNTDOcGUKadNmlk5ikhS8nF9eLtTGoPIUWHtWj8vi2KwDTs3tJWpXf5Vwn++HTi/BZ31dHn444+t0n+2qFerx0uv2tKe9ck6ElunvSh497ww9b/6aC2zrmxbtYNZj5OH9zg+PG25bYf9vVJbpg4sOvHXAdhXmG07Jibs+wwKuYJA8agYWT1ibfe2/DxaIe2ek94QlvT2ssgOQaCJDuDTrYHB8gOQMIpo93iiFJK8SvUFoGZ86W+g2Qgdowwmj/f3KL9Ycp0/xBRXaPukHC8bq5YaGOybN18svlZQ6eJ/4SKRby5lagN6EVzlRlZ7IDkoC83KgckAXQmfGbWUaHmDjkkglVnwhdrBA4JdwgcjUbHufRGCM/EJ2m6FtuIQSUfMm3ioFBi2CBum0Bt4MUyVCO7u9PRx+4ZHMmUzBSyY8M73nEl48mp5dHHN3AQEKobmO7T3bN+PXNbHAhO6WQKcSWyR+b3Zg8nEuzsnceHyOXfrI3Zp0Js2UzWnrUaTH3FvV7CF3hilUb9f3vLm02g6OsShpzUIWOwvFrNLI3Q2kqg6Z7pGjYIhsey6pRCkVCrwW1RrUkKkgyJ+VYO28bnM+cin2cTHE2DA0+RI7oyXYS8I5VreKDc4YF0Sj+Lmhnle60N95bjI0DoLYGbx3N1CXhOIAKBi8d3Crr4LkK6Bpv0/qZmn76J5uRrbvLrAVd+OHwYNJ8MFsKFEGV7nwPaYcgJUT1z3nBohywskYRlMuVSL9Ojltlbvd6to53EyCUicWkVS4MrvFLn1jMd9ZUT3f2eR9j6fgpUw2ecZ97n/TnL9bANN2z0saNHt12ebTGiVm5E9aYwbotf5bYv3HSTdcElhhGMOYVyyscT8rs6gjcEr7/vcpmA5J0fPxtB6nmoDulCenI5mXn11GzpgBzGZrCoFEajjFGn7c8VZiHaXi0We33RsipyJAJW04Mngsfvwz7eeuufpuzM0p49G/sxI9CyYqIYeGSVRnNfqaqMAH2Px8pi6JoQBKOMsYMvYGTw2Kff3goLgzl046qA9fCbZ2Nn34yJrHWB9LRP/Ubb9oSvr6npY2GozOXoV65rPUMKoX2Ayby7OBvkgQK4i7vlpLnDeGEk6MFJvVJeytDXisBOtVrnj8TyvXle1YgVKnlKysfmMUoWYO8Yit4xdJvGbBvw+yljVhHTYMszdPozLa33pKX3LCNE3GTnMskIBwOWgVPwO4mVlYqTzp161zCqQCyOFYOQKwZrrusVwfyYHw1qYCXZS+zQkaOlZh/icCi3hwl8/8xnl1VCD9OepVKfpSlUEnD/I59WuqsemTfd4IVH5kbrhq4TqmV8vhqhur646fnGpuea3p+w8Xnw0KOlLbu03ZS7fqqpXDQ7S5EuuPHHf1yL/bg2eP5ov7Yf6Or8v/o3QmwdXynTcpke+UhtDVRVVVM9Aypeazv/WF0KXPdIabwSEdLp4jqczNyxdAn6t6ftQOyytG1pmy37YA6w2Nh2eBjLSvqa/TxEPoR5QwDkBLg4bbgE/sEsRLPAMisxwWGzUCTR2YfQWR4BNKCRsBhHdC2gAQX+jUnQjaFuoD1kQzSgWWAJXEVIChpQABQjgDqWOOcvvR7NBMvMxIhT/DDRgZrNBEU9Gg4LtR/9f3gxQoQhm+fS6LCtq6CNH4QzCChVc6D0+qhHo2AJZF2vSAY2LOvLsQj+j6xYLJaIpWKZWC5WiJW0aoWIRaYnWkxLaCkto+W0glZi1dTerAPIF9Oa+EAeEevbmEVH4+qyC5iGiXjhy4y86//UoEJBB+jgqesBPl1V6sPl2T3rYtgD12ZiYSXerj/GJHf9RnkLo0/7D9bTy/+D5W3P4XngCy8ZK0LFR3in1/QG7z1r578mhEU13vZqv1FzJ50AkaBJIUaCJbZy/FlfRy9+H6iW+GRKUm+phMOxfvGAqIj5K9wABs8alH75AMKBjZ5eXploEgZhfiUd2pVvRjSY8XRnOasGp5YUlYY0tPROa1WfchqdV+QOBzNjaBUhDI4OnVQeV4H1a/EDNg1PrVV9TuOaQFhE4bxG0ss33ZK6tE8pqemiFqYAK6ynEVMlZnVm+cYOVCVQEXb+D/nz61NKvWpSWFxRcSvoI0VLzGxhV/2MjHbwFGjwek4D/fHMY724lpZN1plZiwk5HPef9QSpnyb4iyOxK0WDuB9P010SEqc7/IfNY724V1o2WWfEKhZyOO5/1hOkLpugOMpPZl24N+n8KL7OHBIFO36EhORPI8dpFHb6OP8kVWHHuQgId71KHGA9+MIBjcpjl2zcNnIpl2jT+RH3eHBjzkbL20ISx5dVhh6L76P0yi1tsXV1D3ri95LoRiszCBWSzfWS12kbKMUBZGOVtOWsYmKaa0g5HBLKxXxmbmtv3NtcHNvq1zblYIb/5/V1a77XWsmB1mWtwp9bRfcuRm4im+IEyupppACL/a8D7IVroKUE2caZZZkzsTfBmPMe976v/BYw90RnVBZlV47lUu7FIkEcXKIo8ZckSxb4Pn6K/+3JUXWodlQYdYOwRuZUai2dkZ0U2YrYinUr7hC3iAfEM6LVV9Ewegy9X75IfkThVsYpk5bpy+5X7FYcV2aV3658q/yJCMx+1QvVJ/yhUBGuOGRjZROrxvqxQ9g8diN2Tr1SvUVdpX6nESvxlWsq79Ns17zRfDX/NpVVGaq2aqfo/HBZ3P26t3pK9VT1lzXNNY6a3TUf1sprN9QO+NedZ7cOjkLllPKY8kXlP9yFHQc+Cs97G7v8yVfV//Rf25vVfiP4w+Cvgn8O/id4au+lvSt7c3srmQaaRu9AH0SfQl9G30G/gH4RReHlTHv/HfpvRQXj28aPo+cfF833mb9VWXk8vPrq21/r8/HF+IXDK9nkdWh/2P63BDqe03C+6/xG8mfJvyQXk0u513Jzuc1c92Y4SA7Sg3PuN90XC2XvEe+j3ue8b3lvFHC/glogMuSANkIL0MPQ89AHRD3xDeLPHfMkFClCOkw6TjpNOkdWka+jFFN8lAcopymXqaVUGlVINVCj1M3UI9RPqGdpKBpMu412P+0J2ou0d2mnaF/S/qIX0dvpPfRh+rX0F+hH6d/SrzA6GUnGGsYE48mn8/8S4zjjM8Z3jF+ZJCab2c1UMxdYQA1eBhPFUAMtIB0KAZF4+nSh2sL0REwphMrc0dHgBE6XD4myN0/T/asZO2/lnHUDTtR6HXxwQD8cmUvljS935k5uO3gH9ka9VgWv7aqvQQJAEdTGEBSBv0EMlqEDUEpKB8F0ArjociB0IAAE0CTG8BWVPL4CJwbLN/Kg6XGjNNNefaOyOJNke2LY9jLNAFpIyyCLRSIsMZoh2ju4gf8P77I8jHMUp+9/8YtT8ju/Ll4EdunRkv2N4Q9okXznl8UX3//se2Vv4St0oCf6IDRKpb3wpcio0eANxvdl/1Hd5CyPTvohNgVEwrFOB13VWgKXByF/HPShtxyQZTouSu9gpxs3Onsmkt0gcA3GNn3U/Rcbb/q+cu//zSSlH431mPOFKArjiBvpnUSZcn9C8jSRNP+XDBMUROFDPOjZQHm1nXGoEEiDpEXRzrgo5FZlMx7FJBZwZUwMTDCfmqV48LCMPe61tcGRNSjHhEZrLJvmTdK5r8s0UhskNJt3YWLCVw74fx6MrQh5vqQI4Ok3KQch73SdwAP0xTtdAIVQgsAxvrcSC2Mm15IoNFkbhmNpCESLvgj6EjjvZKd5Gy0KA0bwziezjulCHUz0gTTfzrQD3DoujAFQSzxf4vjr8yHsYPp1k8w8//Qg+RLfG0Q7HAVS8nLHqyh4CC4Su6tvsZ8IqaaKXMyrifTplRc3lSN91Gt6E9czHhafT5TKnAI0LK15GzSSxryR8i04pwP/YgDljjQO4jkd8PD44el9R+MickarAEuwOYWk8fi9o+xAjsg7vykBfiWtEq/7/k+8AnyCiZh8aOjQL6hMtisBlXIqSe4JcQaRjfExn2tmN+WMG8Vxx6XTgtPO00uObk1OZZdlgmQyUjzCS4JMaBcC3XNuMRigMiEoaRJBmJg7zH6TRDC+p1Fqbb9NMeuYk6Kwjydy1m6RY4crEDoCHd5+2X55+wjmCcxQoP36Zunma4c407nuMlMWtzm0cPGdxO+j/3VYVMrhxJefgf8zjnjjd5zuf4DNGK+scNCFzmMArd8spLhoIgZSp2/Tk9sbBWZQyBz1HrJCIr13h+rxSFaYQiO0uVr5tG6xP/3pJFn1JxxxLKCaIBFG9uUFvqHTGUlyJcyqC1Bmp6ezyv+DkXpwZYvzUEfqLiropWX5Tdi7feP39+AExs1u8JF+o+jfaD65k/2Wvj4f/56EMlKWJbHAserV4QFeBLHX93mbfzdAAY3QLgPgCP0b9H+2tl4Xc+GNV7dYkoQFbphwgUmlExMQqlo5M3xok68G7lwGLYq2tHz/Nc33R6UPWIMnpPz1X3/CokqSAbST9k2CjfE/1m3fb6Ofi6ooPnJudMKc3WMslR4Dm2fsJekHum8YBe/JimQYI/J7zWqwwfmf/5ncb55J18aARPezQv8psCWWKDmk5fc7yvz90WYYSnsU5adIq9CTK9nZWfxKuZyGSIv/g0hnIzFOfJ9fdTrmfqmkpxUaYdKiwcdx+/ISlaapGAOS0D9Zjw+yNGSRT0phC1pOWocuyOnDRGt3FBpD4lMenOlQE+glWx+wwh4sRKsBGnx8GoM7NkFQuCoAGwzJsSBeKN1flIovtD5QmHzZgLVblBeBsGT8UVM2EVwgQ5JDTmCAFBZ6JWxBUt2BEPFKQ0tXdWuyUQIP4rqlxmTyLFOkMIOSJG5WFzVRMASTzJtgND5g1ar15FUugiQ7NTsryvLgPHddbvig4aBNhZexhLztYNvxwhmjeb/djVrHtJrc7peJXs1vaZqdnZqenvIHSgrlJCUzT5dglH+fbUNQn8wL9PGcCXW+g7O5NnGdTOakoZvkw0X7NGZYN4rqaFs45om+zjSLHLhWitOyScyhINFymZ/82C399kcn6p7w4YPgE+ZhYiKAtZj8/3+PtgUBOq3wpufYsrfwDl3QWIz7Ogfv5o0Z58zyiAlI77lIdJ3XP+4eReyyO5cf2aIYVyUB39a9fn19C2KiOaZcBDSg3kgGO7jXLtex8R6gfHppOruOW8D03fu3IFwmKsM3lFoB3dAdjDxvG1tacNt1SPINepUh/bWqwkJBwjGN++HVTGEaNiHhWMFNhTib0cibTxXIuEzjHfN57g0y+8uquoz7nYeBk8xQBRaOt6oBCO0tm/9NkhkGIBhM2x17RS8gI+CpeEZEWbERUKlsjfN1H8/1MwnUBSl+J5eJhLtQVqOnYZzJZzxNCEQHfbJRMrM0oArbIcNLdth2GHHqW2m9JBNZC9ma7rkKbkRrX0HoKumO87JkdbwnWShiwWWsazCFuTNCXYrFnMDjaAlJMXAJY+49Kg8jnA0CKPhOqQdEED/AEExKPvq2MIfu3DvBV8HnzP1c/Iegio1w8O1Q/JBlSRvzgIxxlKtzlbLY6yyhribMHM8hb7+maow8kdJKEUwQGnWlzDRsHrVUxKm/oB6K7DvwCG9fwIcpbsdCbTG02c1aVLhiNB0LucUY6+sADnBzprdmhm9oX30TRwIv139J80N/sTD75PPWITWbP8JvXrfTXHDxzWRKXr9+Vhyipe8akVg4UeWVm3jW1GrOY3TdH/BzpJ/tn3a1/T5VXpnvX19PRoNOJr7RXw+tMvch/ed/bmo+ojgZ3n4Ut9Ubb92QL4+uDnuDyweIVvx/5/l/5zAgyHtImfd8j69Vzc+PQYq5tj9hXgXjlr9BSII+HAQPk/GOz3Lc+UcK2qAtZM6nCMMGt1fdZ9nCEQW5eL39vxz4TfHfY08BZON/C2G4IOgfeprufGC9dtZms6s17yGkqo1uWo6jAone+6GfJL/y1LFj8jat62toBk1NqfDe88rNzfKK/310clJBP/QFhrY9WlVzF+0hNt2AIElMsX1fSzQbGmXeDQuaqiIdZXTkLh0iZZiSp2Le08aq12CzfJjsMaLQnRbLJ6HAbUXXiIfDBSFl+LqL4NsE4Ynz9WzhruYk64OMlG3U5i1sqwjVPegqR0IHyC2LcZI1mGus029UutS/ahIVxiiPrybinp+pWuSVxe5DYs3XQQSie9QcFsfrX2viM3g8An9CYfxurjz+uc5dCpWFqRNhZK5tZOAIHPayxM5m7iolbM2wxMk1m6FKqzVShDnyrVrjKJ/sORvkmVpZf97B6HpRrabTYpbpUgwCRnvoxQj8Bmskhn8jInxrOryu4PX2spybEINpua6d4zLhjvHSoa7H6NOpSrS3atrF7hZ/8POVLIxhEeY0EWHWp1nJiWO+wMW0tfVY0qOVp3lqiChdcFSalk+MVTPUy7vrJbDERbZ/xGskbEuxu3JQVbwqhgfH0fKBQhj6Mu3AJZhdgVepxviAlnC1oc0E8N/2EWDRxCaiwIKlJnONvttmqHcPtb0KJt3zrAjCJknGEK7vL5k2Qs9zbVCbMYJJstjtBHJm6CZYHG1uE9ZbehS+xekBUiUUlp8+RaO6OVrtxaeQCVDMIHwSxAJED2sThaWXEzWss3Q4WXPPY0w0KUmSoeB/cG9YuAcNUQcg6ZmeBs6qJkc0e+DwclFXM+ooxU6bU+ORSbJtpa6JmNqEzGxSo/98espMPKsUjqBCQGJGZ7CmeZe9jfzgq86SFKEcxNlULiDuaABCXZceNLlkL9dsZif2MaaIFnsAQwOrGMsTJdWoMlUSjXwZY7MRKOeNfg9DOblusxa0SHZCqsi7sOA4yHRdyKnNAVorxZ0T36lhjRpduF27KycQylJLiYtV7LzUCykAZ5C6mG5FqVx3/+0ftJl7aidNuZalcB+u0S5QCo0U0Kr0/oD0oiJinmgbzpl4vjzlxt6S5MQr3ljuxaeAoJoxm7pXtqiomNKZigg7fMa0WhR1NxCSYUuh8a/PiGDMN+MD1srceY5vwP5AGZdJCihWM+20QbYScYicCpwmdZh6PMyZpGPyLfhgBWtZ6246lxP7iXVGpzAM7sr20EnF8n3IcclTTaFA+3p72XqIwv7oYohCuCNIIrpICj5b7dBRDmHUssALp29wxxlLnsg8YsHf0QKZMRPT0QPX96ydvrDL8ym075sTjMMEwijGMh1XuiW3DlpXFauAYn4hBK819zG4wbu7e508Zm7ffLWjj9I/3h38rldq7sruLnRXG2cXQxCDCIXTz682lrrP5emTOJP5pmfaG0QMeZE/kk93g2QXqu4jjxSk7ofBZvAWt2hybMhfMMqVNfteScHCjXL/5e/A3TEjr1IsNR09mePzSZTbo3aq8YKgx6ajO8bNmjZx0/prJTu9v68BKKavirVJc+F4zhjNBoaKZRM6ezEbDhhW+OxFRpNWBrGv9EH7T0aW+XhGav0mOprLZFC84bnCvyykm4QvttlhaJrlTLaLMmST559aFqcLBOJPYiuijIL/xGjbCKrhehwzXdUJR4YZlEJkdypIXzepTbNhJu4ScIBj+9NAsN5CqqbKJq+oFCufWFhomxYOFFtWhiqz2yxZzLfUUTZYL1cmankXcoviqZhTH3gJqbdwNQ7idtc0PVZ82FuAJitGISgCy9AFtm/c8OE3+39M1rVJ9lP4uZh8S35FVufhafDB/MQGZLW62PjRTEwIENSR+tvptIUl5YMaWM75lxeBLe9gQrseyO3UU/QeClIaTS8sgSu5L2drgEHoHnDhMZgP0o5+p+MA0ZdCiIguCwkpY0PdPVeg4QenI4tFQWXNBljR/o0tLJpZk26GbgpCSqkO9CoVHpfYMZxUCbGdv4fJj6//+e1XJvd8KMiIMfk9fTG1nnuX88rNptReP11B4Xv9ce83+CL2z5MHhZfLLCLxiCx8CdzgDvW0N+9+d+bq+ovUO6Ov7lA8p9rRTsQKf1jdspwwKiP3IrfLpDyMBwcEg7g7CBYOoYrh27MDXVTNfb93Z0/Le65fqJbCiUeajfqpiRzkgEpPNMkq9YYsINehC+HIFAu6BvHSif/vI2jBltrfMOxg36v6L32rWul+Qgmjy8pjEwaEpZ5DMRRb0zImXBVjicLYzE0Qp17lupBqU1nGw6IArq3/7xVFqmIn/NHbTnMwLIJsNlU/FAfsptyDPjqIwxSne51NdT1t38+MpdUmgIl/GAOSyl+n2AeVAtKi95QlUDEfnXIT7MkxJrh4bWHZ20F6r8VkP1ncc0OH2tUg6sDSuH6Rpbcs5V/k9j7BpAoLS8W+vJjseMBMwAvv6/pA1YQN7Cd7A5CNPVE1IyZtm1uMN1x37Rxjp2RK1xkaLwtbTp8udIC/xykNFHVGpyr9eBImereF8Shj5l2jluUI1goF+OnTij7SYbMCoSAWldM9W6GRS0rF3eMwL+cEubz1Z54VCbz2RPWa4QPWwl7imbgzKvE2LepFdqGuDCpSIbqm/de67m3hYhF3c9v2egZxzN46C1i/tCx5i2qlaToTbVNV1xPqPTkFjFUfKLnZDp+PO+ppLIC7q5saMKG18jCbbeTj1Zi4dM/T2f1Frcu4uMyuDDByfxB4gX/OfDbOjjln3cJxVgQbyK6QTzDvDoqv963S5njgSrkxpdQ+AiQyLI9dV3W502zbLebX6fzO4hm4KiGKklXPtZpitZBzBKhOCJQ/4VS2FQGEBglUqKW59G6HFgzrCxMUfaCHtcfuzRL/M9QDmGbT5Y2c2E3/k04U6oIVtpXLm+aNzlSWiXHLXodkfxOlCmTW3UUrqGkP+MEf7C+Qxn0UREZJ3bMxRm5a5I4lqIySrHS7TCjXuyZw7ah/7P34XCQNa8YT0IqYcNHxBjqRc3SH0sKWGMiKR/1KGSXrpeVxfFyo5RFUHp6XYvTbfV4fmTkwX6Z5YsA+c1URZtJOW9KsB5EuGTHBaoUOg/QeDvIu5GCnThMwIfCBtzSY9z2S9KqiqC34oXXlXJE2DaVRZY3EkJ+qtc2i8RAWrMe2rG4p1T77CsALCvPGR6GFdB2TEqWLzjE7Hkjx/pZNHMnDssmhyZi8pEqsWbIDkqT49qmZWEhRIRMylC4UAqEoxpLFSN6sUjUiQxVvKnqn0f1e6AZhf3iLMk3bhAC1nNs2Byz0LU5II1G4HM8+cqbTOUWmMO6xc1zM8fldJrCcBjHqlBgeeLrvep4n0KlSAi91dnx6XYfzmWyzWQrDgQqs+R28gA983TQ61cBpW23pP+gQdAmH3Qk4CoTiLtvQp320HY8s793brVqd2RISJASw5aT3VIfCdBQI/cp0seLD3gEJSCRcjajFhbnJdavVptxn4CUBHRi1vNC6f89ovalgyejaHgGAGupmJM+jnb+j5tVtGcTzIHfwevolTIDsUJUKzWSy2wPTnMoSc2mOPB6ErajTdwCXvqbmUPjxCn5e3ms/r1fBctES3j47NZVgzOv1uBvX11yuCywz11xsvhHLRW9WfH4zwGW4vclzMXk7cWHe7YClPIhUP1ThNzlcbnzFC7m/p1DmbSu610DUt+xgsGrSuzn43YrZxcBUS+wDJxXUQm0Uxben/de1K1+OlC771VkLfJsul4b+b+ixp6ACoWVR931PCWiXhtfQlVQcaFeGLXnrZuP5GN6BArvsMxY+AW7BXtMhhuH3+Bu9KxK5uzzs4Qf3qxM7S8PDP8aE8CPvNvJmOq/rauFLHz7KmsBn8bXVmOVvbFfQZ3somV5TSCdn7M8I3fRUkCkypU5E5Uc2YB+WzuClhcRaDAjpfAWbuVyzTAba9jxURWvPf2Zufnf29NrHJx/q0xxelRTbiRdvjUiX/fxUzrrL4OW/EoT6WToqDW5ysci9Ed949rEPSxxe1e+phoFr6ltnKISe1wV9Vvy+7xeqdciVEpToxEjgaq0zeiSnURORqleK90jztUNLsij2zR+egJ/IT1MDt+4uy3V5Cf58fRN8dEvaGZzE4UMXSWxYMu+ud+ftVmdS1jAUJ/dUmg2wa8SnmpmoOFFeHaqaEnELJTDVWsh4jt6pyhqJnUEBtWJcrA7zRyUVuzWE7Ct6q8hagrWQ3TaPuXFShThN5OE0KhICC0lrGPPCTEOmrChk2R+tNNqNU6EUF3QYOSX4vWo+Zj9ngZSIKBKmqvRxudxpt9Mxh0bmsqHLVqaONpcpUvKriLfyDkbiuu9TO96msEDjKI3AP3NYyAfP4TXpK56llBoVdd1luVpsJcQbxoGRy9kdcxoHL95MpXmdM1NbzubzZ0ZMLvxttX9L7zbytuKp4ydteoIMZIXYlCYJHFFFmylmDca3qRjP8Vm2hzyO9N9ZGJRWdRamvWXHnIryVCtbQP9z7Ng0Xu4/oYQHJGXydzU9QqEXKFJLfMVPcJdh9PnTmRgdXoqhME6AV6cVXXv9D79spCBEyVATMLcoOiOI7cC9Q+NZYVCEVWN1jVDIB1hGssWMw8F1IiKCYAMipCeySd+FxWLZ8nWlG2VIu9AvSmDpBWuk5gOpWDmFRk0053kGj9olEgqYAxelDmwEQYqP73FvNj3Ei0jrMb/ta1RYqRS8aI6QP/lsBbNnkWt22s7IAQVT4ROGwzhxPBqt8Tgf/h0zA2gn7UYQgzfWv84xT+DnZ+I791+Cs8+CBXl2hIgFGHWxfNcw/jK8yy07N8HNzzxzzpvogA1sEW2rg41m80MN+eEYx4+d4PvbA3U8r4SnKCuqKfbQPIzEg37Xa1VahTHdYKZxwYalnydwTQrcRpZhHOdR+yobChbKnuVhH9xk7aJBHyJG0lFHCPKHrFpXYd482n80RDKvshFj0XtYLNZDoKKzes17iYYlF+Ai5gB0CL8wQJnt2+5Ur29l37UMId7o9zrfhSSoqyzgwQW+DukcDBmQ//4zj7dw2II0bSMBP1hWy2JuGIMge2rHbCpCGk8yAjKOpK94+2NnY7xCiCMbz2ce8yQb4yL7fylB4XxCIaipXChUSxg7CHrT8EHueSuWJ3L75iCfD4JtCN8aIr1Xr1dIfrRTqUjS1iz5c/df/u8IhpQkNqZ5sobJr5gfJx31Jngo5/bYgqcm20SSNFXVeh4eetqsaWc26ya5XSzulNovZ090CodlowD+AetBa5l0h4+vwIQqPw6G4EC4S5p6QC4q5buKlUCkO3JYqxV9xuTARUPkn3CDVl7kJTBhaBRAno+WK8o442hJ3akS09SMJD3uqlorqZQiuq4UpmQenIUG0mhd/9CHMYM3bnMDtJfceNGcangSRIaWyMm+a+tLXoqBAorOSu/zNJgOCvE9X8F/y3pzVoxAp+vnykm4/ihQlcAwJs4OMtXEOcbZYm3u4sRXEeo9NMW6bFPbiRv7agcpFp5frF3WPvSLwIA1wZ+WD2MgbdCEZRsqYQmEv9hmca6XukcTJ751mM1hEaqJO2Ebo67GpAGS22uVuDBQUtqzeh3dexESGBLdyiwzQH+hVW8JsqqTAvfvyxGm+65gac1CY2QrWiY6Ea4Z1q+MQlNaGXQ4bZoqEUr7m4i68GctgoAGdBlZUbN2tJmcWeFdvR7CEA7MrpBr9uGe6CLf79lkP3l7TU+OjxRcDIaYdiZmLIkxW81DO0I49rcjQToYwBaF4JfbNQtvEFZ/CPjbL9wpE9Xx9ZYZtw44qbRknxaj3s3CU1waV52K76vqcicc9mxR7IiINT8V5jy8ZffBU/AG44zby3bgGcAI8JKgHVCr7bGn01bbD4HLjNvS8V3JjCwHxHQidcPLSVsMFrCstdUZb2lg3II5R1Wb28lzLYMuEMwSxBVxWmq5bXAwXPKuBVwKJlut7BOvWDRNWwfF3Rzk3mu5hUv2oRbRtE2LkMrdbuEwCRJ2wI4tsogtO1iajq68JYUuDcLKhNZQwuUCnI65bZ2yQyfkBNOSbHR9wFsoa0PY2Jrr9uv6h+H1pKXIJnQ369QY+ohs0qFv1GW9xUnDQFIJdPugwWFukUXsqmlsypWet2iVCwx49yq5foWNleWuGYHB6Zqw63muWixaVrMO4SWP42/6ab/DYWW/Mx0blvuum6lSD6YEQXS2Fpp34WS5S+8aIqBayb4FnGIg3RPE9UG0UsemFPgb0yHkAZXBWNiQ3wuZNopjyEKShQmLLtctgOp8pgg8q/PuUyVyJEdZtPpjAZNliocehBSJ0QbGER85QxQzzuhd2mbDzgwUJnlpBYE4dQpROBVDglOnHPukAhGI7hzJip9K6ZAnpkyZ95xCfPDa24p0ffGjHUlkKfcA7wXbzgCxeO8Mx/ueouzAUA8gCMGodMv2B8ZH8pwYOh14mAS6McjYOnJe5LYQZVqy4a0RTMvChuogekQrMkoRkpKWbcyiwxgyYiAwHdq8wmzH8TesyCkJ8bbjY+yjqEcKQiSnLGhY3CBPJ0hoM48dPQsbW3Gv768fAAL3E3rRKtKQXzZ0R55ugs3tFmitRgAm+giowx13eFvgkB1OsmB9pDfgvBRR+qQwAVxSuJ0oZ43GvMsrNjRaaCTb0NhsUqOvDAX/bX9jVy37siXzR6hBCpzTjLzFwknsNOrB080NmOtXGheLSVxDbZON5B1dD6rUYMT8GLx4FiUvFASU0CdU4l6/yrHICcbYsSJcxagLGpcEcAFN8AxcuWdrxevyRqCUSmpAvVWdmqMwGMZEeMxT47CK+KRSLweubTbStI3Q7UUTER0ZxKa6NluhaSBVlcfBNCK761RDHcEWU04DG5EHD5sqVJSDCN41RMKNhkLpcxsyi/H6LHmmMN9o6CsFWJC+LXDn+AKmzjk+bFgqDFhyZcs0LZf2IFTKka5ryoIQAR1RAZwXoLdlT2KrDmtxerNA2BlgQrjQEZ0wwKxQsMWPnaN5Hap1US0jItMgHJRzVZDiWnujLcu3DydRf60XmtUihi+aLAjlWIq0l/TuNgdAsQaMCBy1jekjMKhWYUrKblegkeBt1bBIwzi9zXqd+Gd9IfbbvxYPvVumRpSA96zZtDKnN4AodTD94Q/LpQF2IARhKHwolFjwYzXFOsmMSs7zOlE2DJnDFLjhhsN35EnM/HpP7/61CHbotjkbxS6rk8Y5zSmVXA0MPc8CqEoEisJjhYCjTZeKRGLoq4P89Ic5FnleGsg/Y59seQlQgPKm4JPDW+YlhgIs0llIOIxBaJIb9TaXWO8dTtddkZil7YPJo9hvv3qnYsnpWhdgWnd+O4Sq5qrx2GMUdTWk4pmbkrr72IflgTL8KjKtLcATvORT6iZCD7PffAaLxR2SPFIvgfbt8U2/3sKgQnF6DnRoDAqvmhuo98zO8pt5RErHqbc29R9Gle86PMpOZuMAd9xnn4OqEAqJjMZdyCDcJ+c6Vc2aOkY18XRxsnMnj+xn86UynpXjdCg8zQiwyxUNlyWeY5gRjbNiOQmeCmSXLk6Oz1Q4fzbVmwocWMMQiZkgku28eXVBaHvo9jjsTeR/lJa3ZUNiWnc4H7nNRnPPjiDUTCkdnA3LZUEs6UjjyUgcpblcNQxsJdVmcv0TlViM4xmPcpF3561EMvb63kOzrIPv8Sqa2J38MrLIMZ02znmTNBPM85GTsiOl62Wy+XxyO6RdZdYjzSit1RpTE3mNpOv28R7J96Ip40hhWIY7TrxKbc5zlOwkXlaJl+Vc30U2vHzlITwjwOfV6qYmgCVbl1JBHNVuR8qgyTK+MdEJfJ+scHcJ2V7YePsHkWVh6ImfA8XOY8c25BjrDYOc3gRMRO2Q5iAIry1RVm41Nm7nOL4fjzfikzes6hVpcyF8cxe/6YH2IJRSIW3k5gwD3PcpuKxsjwwsE8Zci/oV6SEE1CTeGI0b+5F9IsFeifqfAhLrjNs9qdyW86oBEiV/zm9qM0P5/3sDV7uvX9oErD1PPYJ2YRcirCQrZwG2IGyI++R1AcN58FSIfkiTHIWaJWKKcq316cqO2034o4U6UPL9RVFV5eGtbwnPAur5S2K1+i2zC9x2S0XP0PVEUfKzIwqPf+4VwQqyQpsis3dKm3XftWf0jfrbPsvEzzar9Rb4e96yHwZkIGdZ27EpiQj1UwNGqvdjKEqkA2fDdzTq1sGz2/LxMQvD+P12GMq7p7U6tsI5Smi48Fm6VL7pAqU5OxM17GGcSm8JhFdsP4ansvn4ftQC+uTb3wGsDJYZ7fv0GyHZsFQ5rZnZpgJe3ZbPg/ER0MTC0DWpLYmKeo5TWhBIwzg9ea36fDHtbdeUBIVGwlKyCV6NutBbpBlZnbmQL+cXYGYGs0HPzYd+SyNVJapcAP/CNMxnq/sOVPUWRdLSXJiOP+yKpKhdNch/3OYj/biFlI4Kvq8aGNiqnDqQstPnmN9dsr7fe+2oAqH1tixPpq3xO7Ic4/hLTtD2u6rs9njYe2XK02pP36rJORwJ/dK5kLQzmaFFwhmILHg+cyEBg39ByNUiTOIm5Yd512Z2hjMzUXqLmpyt7rsYhtuOwPUwFPNqV4LjvAqL+W+g4T00jj82nZWk1KFqBy0n2U8KdtfDZUDZtqzy+EiE+oLqeL2xz15eQUjIEGmIX8t40H70hbnQDW/NHQfXPv1FqZSjv//GcSDdkp3KtVM1ENPQrC4M5sOSrafSLoiSeHHfBSfuksk82quU+LiDCZd//58OXm8I/VziffHdn371j+ShnvnUp9xWM6n7+nMfO3c+OYHM5yPSkDfA/9hIB2gZBQehAe+dDUPTRosweAAb1bdTjjZeK6bcyYjnL//A7Dt1iY9DOhte/bm5i1DM9Rj//tJ5CekJrEaLu/8t6TU5dlsfQV39KOlR72wJvzw4fX1Q/K//SoFr6a48yG/E9DfKT+CdZr2YB78DVEfnS4cRKq7b8VDeuEtPR7aZi85iDgsUwX5Vtwbw5Sn/S6/deCHz63ctnd3hMvdM04Nsptau57Ru9unSivTcOphDdhKj4TJxhkOEMJ6exhHbqb/i/mJnJhfMLeuqnq01HDnMvYlxE+aQ8gtZ12VFXkafndmvL/wl5XVlI+qFakgNMeXXKhVbFkp35Jwmd+6y+5n05OJQWhdeKPM3C6iH+g9ETzr0sqW0jShMPtLMgOtsnzZYVXdUUIvGp9LUa4PB0cyHBIl22u5UkK5xe0Wae67XQQVUDCHBgrkfRQ2diOzocO7eO29Ru8MojPYtH/tIUiHOdQafZqpZD8F4yMtWJzxpmItg/pRVNE1meccTpfmsmlChzJhGhPKAbTOiR/mCdqKhNHMP3kbbey8X2IfaKsXfnCij/JQeVOpNT+DyHcuQ7XDZsdh1Q1Qlzfc0SRXxgiWGrBqvq6kgKO6Sl5/yLAMSmaLIdcPIZxdguRH0cqgIc5EmvdcdGofuWWyinAiyUslg5EYr7kOjlMMG2OCvGbuKDeN4OJMvUDlePj2IYEU3P13N4QGDw+ssDuNxdKfF/AS3v9jPZZZV3UlGAYktK/zwqNaebBYfUWQBSUTKE/GwKymq4HRahNIbCpj25pl4/TH+oHtVIohH53ZtVZIqtqxoBNpTGunu7tV2i+IYJVhCvmQ008uG5fllYErQ3NjRRYJGwVAboyEpheGZyVY0C/JHoRFcqMdsWyuIC/53TBLs91wg2tUpVpvIQKiwjtFoIJHWIPAnT/1vv8iZkeSsVa3gWbkz74zGBAImD9HvEcXIET8nTITelf5/28rBmkJA5y120qvhJrgpWDZsTqZ0yUrwUBaY2sVbWc6wcmtm5kzFdREltvRzhhpLh9x3RdsNzEzMXJB3edYjzEvv27JrjZQD2Shj3vAIMweCSXTLGswLO7xJ1AVKVpHG6OcM+E/2mPb5DBUiVE2E6G6upeH4CnjFpU/sOuzsvOjB73qC5bYYdB3DMm0uM2GpUr4g93cwamauNxu3bIQ04xhnsC+SYhl3jadg2u23snCaFUK2XK01sKLOVTEPs+NFSzNrXagNSdjn97btGlEZjBsDqqp7vpjItzwwK8xs8TYx/GiypUu1Qb4P5Bp/YqhtG7LEQJrsIzOKxOh5hp53E5Pjq7/DiyAd0udY1ul6hW4Is6/41Zbkj9CDIhj4xESe4XoeTiIoIqwQBhJQnPwPhGAFoh7TXrIuuDkhewQHwuOVBGP2INQ9WWfAlQHVQNCs0Kln6hLj0uWTZ3Yf+Z6iOHDZseHynpAWY6yESoLltbjDaXAOiQ1BYwFcpC1QrCzmNZ3TPgRmpyR0FaxkcNEWAkBtvye0CivWZ35zBCmlPLyDFvKJ1xOzRbqy4Umq4vHIUdMJvRx3byt1Zojp0c6yaqsPkqJnm/Tv00ir2noZw/L3V4oZPx7Xo8X1crnNgv+UlBMmumEYyHXNeS1fYRxHRAe/5beAG7qgbWwzxg4S/uUAkSyL4gHNvfX0nbnR7WF5DEX1YH8nfOVCgUHQ0nCEazqkX6KH+zi5L30vdSBPeCOKoP6RDdzf05zFt6eC4Liq0TVw7S0IrcR24BxJ2gQZYYkTlRmRE9SoYOfJuUHT8GYvnIoEfmie2hR5xykb8H+IfQXPwWQ9SnMkxL0tzTgXP+jcNxYr03sNhd7X6/Mn/yzv//b8vio5Pkar49xV6Kp2aFWxJCZdFV+Qc060nfJd4okPdZTADAazcds/K2qCUgfrlYkkKa1PUwlE5b7Xu+WhnzBBaQglIVa2u31vU9oD4o/nhyKYkM+uazJoi8+0ZybcJj4QecW2bbl4LEZ178gYEkbxjhqMahP7xwteXzUzpr2iZu+jt7+dMYJ41J6lvW34VvExX9a2M1Yi17GHQYi+7uZ1vYMTpx9rk9fd/Ipa9JOn1+RyMiQ4efFwx0sjzlRThs87vCnO8gyfpEFuRdR+2SSehkQtEiN8iwOpLD59kR/n2RDEMt60Ss6qlttpj5KuGkWC2/a8JRQK1RCERuVUe5qx2N3ZFD/xnaWBgmBq3qXLVLVz0Z/TqOfzelIlS9SLbpo+AgoucO3UdZxsoQq7aa9d6G9qWjczVr5mWcFk22wkHp23f/cvDp6rCu5ExiF3vfLc1Cwxzl5qZ8enTh46dgwax/x9UbeNJFQJnqVRKbJ925pjvalUUKJYrvhn3/c+glsbn5hI1N/1Nl6g0ZYbFH+RYurSEYzjDyi91Xjv+43GSTyZ9FSABaxOlznxUJmCbFtICcTqQSrycuWwPHqqTEn+NK29FDs25uJPQGpyDZegGTrA/iISF57xYVliguQ8dhOKUz100D9szywWr/mGyvjJJox7g6J7DMJlUk59j61ikQOWVvDIOPkP1xqAV8lWqOW2zAK8NwhtDIZNE9h5FplD4H+Fk1XndnRwxSp+kkGYKZdZtodx3GmKNoI0WJgdOR++hpg3CGkt97u4mu27K4enXt1RHRDHSmTs6ZeEJyO0YOOrLOUrtvJla2Whf11NepamKu3ht9FSe4n49u505pC8h8Lws9EuUXzAD45960iWevFEVRWclk6uL0GsRxInMkG6PzkNzFJkuPk9dQgHk/kbGM+7UbDjRXMbStAwgPMVWehiW2DDIODB2cyasqzxdlO9WRqEgwW8DA52Grdn4bXN2BiVtE8ze5iUJsrXa9MjRyEO1L4YdzLFZe5Vc6ebo4fZx+SErK0ApERswqdM4Xf1Hw0biJ2dDbMFGs2crl9JA6oBbZLJS9cCeUy6n7FQz+U0EgwiZZ8/NGWzeOqU76fBOdHhF/n7NZU7d5hJXNP8yB4ojfmzE4+CTRQgbFE+kR2ofOEHtgAcJL50Wwfzdj0vshCRwFtrS5Z3PcB2xF7fPf5rNXXvxIf3J3K+2dT5f3WvkBBKLmmFx7zVsYPh+BPW0ol0iH3guCUjDpPEe38cJAQOdr0tmWyXxpCFgS9kw8QUtG8YlC5HYlQeLiLv5JxajTvYf2X24WDdbG4XSezcC8mEw6i6QwbYxteYCTew5qlfW+PQBnWrmlDcT7+rbZ2FPvsEDtS4X+a63zNv4Z3QCmr8Y50CIfzZ7oOfsfce6QRZSBXnsdwSyYllGQoD2vUKdmQ3q3CKHfwLEKvFiCUoIri4ItC/K4eDdRPoBp3qIsajsJcCHhksuGRaOUsC4/9g66p2PrKtqrS7zK8jieUCYaUceopE/jxFWu48zgWUJPX8XNqAYZrkMQcbvq+lje+FoUeZl0acY8FKQH5n0SuLRfA6yluCZMJxA4bgAHO4CI1Am0ohYkemoziFozoKbcJkBJsDIngewA5+R0TM9XG5cjv2a7rYXZO1p4iAvZ5I1Q0yjBGlG/LzxVRoPhWVlIOQ0PtBNDJH5/7gstcHwYQKuNJT6Cj3B5ymgbBV4LndcwTCXM32baDFYq1nTtRuOI+rmgZeuUBRzht0Ycr0LUwIFybqEu78wM9mlVjTGIOY+CbvPvgpIsNZ5Ev3niwxlEyzbC+XZGUnWYpKvCOXoec/HC+7NpR74lhwGiKpkqhW7YznCq60vFVh889WsTtzZ4soNonX+qErEMl+DGS6AAYC6y4SlWARS67T8cdS6AlNO9tR7nVwcKSxZMN5Kg+y/cQC97GBaIR0D/CHLHmWFnLwajFxtNCd8NGRFSfsLJA0u7YV+lcZCGqdWKqlpHPnWm/kS4cH3uOPB+8N4XcExpzg3HhMqu+gpGtHxzFQRr4bnySuatzOQ5+4bZnuGp9WBkZoONZtHRbjnnAw7gW461OpJDMrY8MgCknn9j8yYNYSOjQEgDGr8FAm6qXE3Il6KnEdjV+6m3cL33HvyVktZexAqnUWKYeJYRjvH1zuP91+lEkNLv+fnqMSEIjbn3Tk5wU7bV3x73P+CgD3/j7OAIBH38PLcatkp2cGEMEAJ7ksoHXYfrjld4KNqdcOeklMV4XkmghbVGKjcCEESlM7cTOMzQkJG7bjcZiFv7kykGlKmjAOH6RX5QMI0QSBYCDZXBtakRIRqIwdqoKZdsPY1d0L9YfMzSHAasaguXawRQoqDJoRE1xXlQDAIMBUX4fNOIVXIUMWfXBDXDsQrnHpeArfYRGv4SG8jZfxLb08SFjQTY28NkpcawDkiF0PS2oOvG5SgI24ydrNjWGDqzcKaTMwQHdVdBO+wH68aK0ZSQKWVAxmUjV/mc1uIX5UD67BDd2wwoFxyMx6m3V3FwUJGW8Mwgc6krUMbmZUre1PGcDGCRhH7ppw3OAMu9rJSIBt1twOsmGcgU4dBF5jszlgV7eAicph1V1R+2fd5CY1f+bguuWHdJ0QQEZaE9GIML5obuqz80brEJT5WK3PE4TQbMagpaU4OsZOQGywZHD2hYh6trcWkQYOAtSoRFAhH4MC6TiMWp4wl9iX8VggQo1Icuh5U0ABF0oYqEkpdfVtgdbKVCqRoVi83rqrlCHWaimcW8U3CEfUhDO4qt5RpxJ7/OWAotKsbs1plPSgXE/5VUQQ3LqpUKsq2mmxMWZE6eTWzraq4sI8lTez/oV9p86+yuyKWiUdpUykeDITra3aZRpvuUbZU8dd1b2jDTmLjYGEbfCtCnUE5NUDdSOgkm5FybkLVXvVfuScNgw2z9im9nltJvIxkGRuNeiiu0sA6viSsaoyqbF7gtQ7T6tI3jmw2pGJh6LiuvJXYVGikxCNDh0qvKlq14jGrE0AEs4v56HzlH79g8kI4OlMGE7JtEGWjSbz4i2bj9d85TjtrHP8+KspwHkXXHRJrfAFYn3xXKEuuyLPNVNsslmY98JFLB3rla+7Id9NMcxqp/itursukKowv3eJxeI1VqaJN5oqj0apQrNlWX30Ld311Cso9NAqpSQuOeuP7a29Pvrpr68lBtiigw866qSzMbpIMNBgQwzSVaIkyd7ZK8UCC9ktfEsuGutQvjpT5KQgJanIhtSkIS3pSK+tBu00aq+DjjpZTWf2++a7H6muyRq66Kqkm+566AknL2zpUIOLdQQs426pY0bRQIRB/Xijjw9bbRMbun76YwM1UqWrp4HjTthuh512WWOtgw6RQQUPSow20jhjjTdMmleGO0BONRlhJi0++mQ3iRtX02RYrmHYKKiWgQYZbIihhhluhJFGGW2MZmtbx7rWs74N1KgVZqJGJrjtgTvuepg49RquMKhsSIOE65JCmEYwBRNBus0V5rfXJxOW/mQqh6jL8s/5zg+0t3hSSbLSXWsadWgBrV4dBh+s1dd6aAM7vkpb3mPEyu/esmDl9/GSSumHH3+PQa4wMPjAjQTWJDAweN8kyEYCgwTWOLwzkjAHJ3qsgiqSJoUxaRAZkRW5uryBrndAMPT/ms3/71f++k13w35b+6QshqXoBuPrWRGO/lRLvv/OTHBZsd6mJSFB5ers6E8019Z2lw9EK7f0Hqn2SBNZ9q1XhMElzXqiGNdeTOluuNPOE44xqlnXQZUXHKvDfSH9P5XVhdvH4u4mL1flgp5x7O5Kgus1zRcmqXai4AFS1nI64qraomgrNvQnc9PLqDX44Xm93vYwbHS70FREcmHSsqcQ625b18g+2evu2nAM4jWYmFkQb/UKAAAA") format("woff2");
+    font-weight: 100 800;
+    font-style: normal;
+    font-display: block;
+  }
   * { box-sizing: border-box; }
   html, body { margin: 0; padding: 0; width: 100%; height: 100%; }
   body {
-    background: #090A0D;
-    color: #F8FAFC;
-    font-family: -apple-system, BlinkMacSystemFont, "Inter", "SF Pro Display", "Segoe UI", sans-serif;
+    background: #09090B;
+    color: #F4F4F5;
+    font-family: "Martian Mono", monospace;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
     overflow: hidden;
   }
-  body.preview { padding: 20px; gap: 14px; }
+  body.preview { padding: 20px; gap: 12px; }
   .stage {
     position: relative;
     width: 1920px;
     height: 1080px;
-    background: #090A0D;
+    background: #09090B;
     overflow: hidden;
     flex-shrink: 0;
   }
   body.preview .stage {
-    width: min(100%, calc((100svh - 108px) * 16 / 9));
+    width: min(100%, calc((100svh - 104px) * 16 / 9));
     height: auto;
     aspect-ratio: 16 / 9;
-    border-radius: 14px;
-    border: 1px solid rgba(255, 255, 255, 0.12);
+    border: 1px solid #27272A;
   }
   .stage svg { display: block; width: 100%; height: 100%; }
   .controls {
     display: flex;
     align-items: center;
-    gap: 12px;
-    width: min(100%, calc((100svh - 108px) * 16 / 9));
+    gap: 14px;
+    width: min(100%, calc((100svh - 104px) * 16 / 9));
     padding: 10px 14px;
-    border-radius: 12px;
-    background: rgba(19, 21, 27, 0.90);
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    backdrop-filter: blur(12px);
+    background: #09090B;
+    border: 1px solid #27272A;
   }
   body.export .controls { display: none; }
   button {
     appearance: none;
-    border: 1px solid rgba(255, 255, 255, 0.14);
+    border: 1px solid #3F3F46;
     background: transparent;
-    color: #F8FAFC;
-    font: 600 13px/1 -apple-system, BlinkMacSystemFont, "Inter", sans-serif;
-    padding: 8px 14px;
-    border-radius: 8px;
+    color: #F4F4F5;
+    font: 600 11px/1 "Martian Mono", monospace;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 9px 14px;
     cursor: pointer;
   }
-  button:hover { background: rgba(94, 234, 212, 0.12); }
-  input[type="range"] { flex: 1; min-width: 0; accent-color: #5EEAD4; cursor: pointer; }
-  output { width: 68px; text-align: right; font: 500 12px/1 "SF Mono", "JetBrains Mono", Menlo, monospace; opacity: 0.85; }
+  button:hover { border-color: #22D3EE; color: #22D3EE; }
+  input[type="range"] { flex: 1; min-width: 0; accent-color: #22D3EE; cursor: pointer; }
+  output { width: 84px; text-align: right; font: 500 11px/1 "Martian Mono", monospace; font-variant-numeric: tabular-nums; color: #A1A1AA; }
 </style>
 <body class="preview">
   <div class="stage" id="stage"></div>
   <div class="controls">
     <button type="button" id="playBtn">Play</button>
     <input type="range" id="scrubber" min="0" max="23.5" step="0.01" value="0" aria-label="Scrub trailer">
-    <output id="timeOut">0.00 s</output>
+    <output id="timeOut">00.00 s</output>
   </div>
 <script>
-const width = 1920;
-const height = 1080;
-const duration = 14.8;
-const appWidth = 1120;
-const appHeight = 590;
-const baseScale = 1.28;
+const W = 1920;
+const H = 1080;
+const DUR = 23.5;
 
-function durationForMode(mode = 'minimal') {
-  return mode === 'schematic' ? 17.6 : 14.8;
-}
+const DISPLAY = '"Helvetica Neue", Helvetica, Arial, sans-serif';
+const MONO = '"Martian Mono", monospace';
 
-const dark = '#17362e';
-const ink = '#1f342d';
-const line = '#8ea897';
-const red = '#C83E3B';
-const sans = '-apple-system, BlinkMacSystemFont, "Inter", "SF Pro Display", "Segoe UI", sans-serif';
-const mono = '"SF Mono", "JetBrains Mono", Menlo, Consolas, monospace';
+// Brand polarity tokens (Portfolio Interview Deck DESIGN-RUBRIC.md)
+const VOID = '#09090B';
+const PAPER = '#FAF9F6';
+const INK = '#111111';
+const CYAN = '#22D3EE';
+const RED = '#C83E3B';
+const AMBER = '#F59E0B';
+const EMERALD = '#34D399';
 
-const escape = value => String(value).replace(/[&<>"']/g, character => ({
-  '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-})[character]);
-const rounded = value => Number(value.toFixed(3));
-const clamp01 = v => Math.max(0, Math.min(1, v));
-const mix = (from, to, progress) => rounded(from + (to - from) * progress);
-
-const easeOutCubic = (t, start, dur) => {
-  const x = clamp01((t - start) / dur);
-  return 1 - Math.pow(1 - x, 3);
-};
-
-const easeInOutCubic = (t, start, dur) => {
-  const x = clamp01((t - start) / dur);
+const esc = v => String(v).replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
+const rd = v => Number(v.toFixed(3));
+const clamp = (v, lo = 0, hi = 1) => Math.max(lo, Math.min(hi, v));
+const mix = (a, b, p) => rd(a + (b - a) * p);
+const easeOut = (t, s, d) => 1 - Math.pow(1 - clamp((t - s) / d), 3);
+const easeIO = (t, s, d) => {
+  const x = clamp((t - s) / d);
   return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
 };
-
-const easeInOutQuart = (t, start, dur) => {
-  const x = clamp01((t - start) / dur);
+const quart = (t, s, d) => {
+  const x = clamp((t - s) / d);
   return x < 0.5 ? 8 * x * x * x * x : 1 - Math.pow(-2 * x + 2, 4) / 2;
 };
+const env = (t, i0, i1, o0, o1) => easeOut(t, i0, i1 - i0) * (1 - easeIO(t, o0, o1 - o0));
 
-const spring = (t, start, dur = 0.85, overshoot = 0.04) => {
-  const x = clamp01((t - start) / dur);
-  if (x === 0 || x === 1) return x;
-  const decay = Math.exp(-7.2 * x);
-  const osc = Math.cos(x * Math.PI * (overshoot > 0 ? 2.05 : 1.0));
-  return 1 - decay * (1 + (1 - x) * overshoot * 3.2) * osc;
-};
+const rect = (x, y, w, h, fill = 'none', stroke = 'none', extra = '') =>
+  `<rect x="${rd(x)}" y="${rd(y)}" width="${rd(w)}" height="${rd(h)}" fill="${fill}" stroke="${stroke}" ${extra}/>`;
 
-const envelope = (t, inStart, inEnd, outStart, outEnd) =>
-  easeOutCubic(t, inStart, inEnd - inStart) * (1 - easeInOutCubic(t, outStart, outEnd - outStart));
+const line = (x1, y1, x2, y2, stroke, sw = 1, extra = '') =>
+  `<line x1="${rd(x1)}" y1="${rd(y1)}" x2="${rd(x2)}" y2="${rd(y2)}" stroke="${stroke}" stroke-width="${sw}" ${extra}/>`;
 
-const box = (x, y, w, h, rx, fill, stroke = 'none', extra = '') =>
-  `<rect x="${rounded(x)}" y="${rounded(y)}" width="${rounded(w)}" height="${rounded(h)}" rx="${rounded(rx)}" fill="${fill}" stroke="${stroke}" ${extra}/>`;
+const path = (d, stroke, sw = 1.4, extra = '') =>
+  `<path d="${d}" fill="none" stroke="${stroke}" stroke-width="${sw}" stroke-linecap="square" stroke-linejoin="miter" ${extra}/>`;
 
-const text = (x, y, value, size, fill = ink, weight = 400, extra = '') =>
-  `<text x="${rounded(x)}" y="${rounded(y)}" fill="${fill}" font-size="${size}" font-weight="${weight}" ${extra}>${escape(value)}</text>`;
+const txt = (x, y, val, size, fill, weight = 500, family = DISPLAY, extra = '') =>
+  `<text x="${rd(x)}" y="${rd(y)}" fill="${fill}" font-size="${size}" font-weight="${weight}" font-family='${family}' ${extra}>${esc(val)}</text>`;
 
-const path = (d, stroke = line, strokeWidth = 1.6, extra = '') =>
-  `<path d="${d}" fill="none" stroke="${stroke}" stroke-width="${strokeWidth}" stroke-linejoin="round" stroke-linecap="round" ${extra}/>`;
+const grp = (body, op = 1, xform = '') =>
+  `<g opacity="${rd(clamp(op))}"${xform ? ` transform="${xform}"` : ''}>${body}</g>`;
 
-const group = (contents, opacity = 1, transform = '') =>
-  `<g opacity="${rounded(clamp01(opacity))}"${transform ? ` transform="${transform}"` : ''}>${contents}</g>`;
+// 4-dot square corner reticle (DESIGN-RUBRIC .frame-4dot primitive)
+function cornerDots(x, y, w, h, color, size = 5) {
+  const hs = size / 2;
+  return [[x, y], [x + w, y], [x, y + h], [x + w, y + h]]
+    .map(([px, py]) => `<rect x="${rd(px - hs)}" y="${rd(py - hs)}" width="${size}" height="${size}" fill="${color}"/>`)
+    .join('');
+}
 
-const center = card => card.x + card.w / 2;
-const bottom = card => card.y + card.h;
+function frame4Dot(x, y, w, h, borderCol, dotCol, dotSize = 6, fill = 'none') {
+  return rect(x, y, w, h, fill, borderCol, 'stroke-width="1"') +
+    cornerDots(x, y, w, h, dotCol, dotSize);
+}
 
-const icons = {
-  trigger: 'M11 1L3 12h6l-1 8 9-12h-6l1-7',
-  review: 'M5 3h11v16H5z M8 8l1 1 3-3 M8 14h5',
-  ship: 'M3 12l15-8-5 15-3-6-7-1 M10 13l5-5',
-  revise: 'M7 8H3V4 M3 8a7 7 0 1 1 1 8'
-};
+// Persistent bottom 1px editorial telemetry bar (44px)
+function renderTelemetryBar(t, isDark) {
+  const bg = isDark ? VOID : PAPER;
+  const rule = isDark ? '#27272A' : '#D4D4D8';
+  const ink = isDark ? '#F4F4F5' : '#18181B';
+  const mute = isDark ? '#71717A' : '#71717A';
+  const accent = isDark ? CYAN : RED;
 
-function paletteFor(kind) {
-  if (kind === 'schematic') {
+  let actIdx = 0;
+  let actLabel = '01 // PROMPT';
+  if (t >= 3.90 && t < 19.80) {
+    actIdx = 1;
+    if (t < 5.40) actLabel = '02 // SAAS BEFORE STATE';
+    else if (t < 6.80) actLabel = '02 // CAD SCANNER WIPE';
+    else if (t < 10.60) actLabel = '02 // BEAT 01 · GROUPED NAVIGATION';
+    else if (t < 14.20) actLabel = '02 // BEAT 02 · RECLAIM WORKSPACE';
+    else if (t < 17.70) actLabel = '02 // BEAT 03 · HOME HIERARCHY';
+    else if (t < 18.85) actLabel = '02 // RESTORE FULL COLOR';
+    else actLabel = '02 // SAAS AFTER STATE';
+  } else if (t >= 19.80) {
+    actIdx = 2;
+    actLabel = '03 // INSTALL';
+  }
+
+  const barY = H - 44;
+  const tStr = `T=${t.toFixed(2).padStart(5, '0')}S / 23.50S`;
+
+  // 3 stepped geometric chapter markers (square, active = solid accent)
+  const markers = [0, 1, 2].map(i => {
+    const mx = 960 - 26 + i * 26;
+    return i === actIdx
+      ? rect(mx - 4, barY + 18, 8, 8, accent, 'none')
+      : rect(mx - 3.5, barY + 18.5, 7, 7, 'none', mute, 'stroke-width="1"');
+  }).join('');
+
+  return rect(0, barY, W, 44, bg) +
+    line(0, barY, W, barY, rule, 1) +
+    rect(32, barY + 18, 8, 8, accent) +
+    txt(50, barY + 26, actLabel, 11, ink, 500, MONO, 'letter-spacing="0.08em"') +
+    markers +
+    txt(W - 32, barY + 26, tStr, 11, mute, 500, MONO, 'text-anchor="end" letter-spacing="0.08em"');
+}
+
+// ============================================================================
+// ACT 1 (0.00 -> 3.90s): VOID DARK · PROMPT HOOK
+// ============================================================================
+function renderAct1(t) {
+  if (t >= 3.92) return '';
+  const op = t < 3.62 ? 1 : 1 - easeIO(t, 3.62, 0.28);
+  const frameP = easeOut(t, 0.0, 0.45);
+  const bx = 360, by = 386, bw = 1200, bh = 264;
+
+  // Stepped typewriter reveals
+  const cmd = '/ux-redesign-video-skill';
+  const prompt = 'Animate our SaaS nav & home overhaul';
+  const cmdP = clamp((t - 0.22) / 0.85);
+  const promptP = clamp((t - 1.12) / 1.25);
+  const typedCmd = cmd.slice(0, Math.ceil(cmd.length * cmdP));
+  const typedPrompt = prompt.slice(0, Math.ceil(prompt.length * promptP));
+
+  // Stepped cursor pulse (3 pulses max after typing finishes)
+  const blink = Math.floor(t * 4) % 2 === 0;
+  const cmdCursor = cmdP < 1 || (promptP === 0 && blink);
+  const promptCursor = cmdP >= 1 && (promptP < 1 || (t < 3.15 && blink));
+
+  // Measure approximate cursor x using monospace/display estimates
+  const cmdCursorX = bx + 44 + typedCmd.length * 19.6;
+  const promptCursorX = bx + 44 + typedPrompt.trimEnd().length * 20.4;
+
+  // Chips appear after prompt completes
+  const chip1P = easeOut(t, 2.28, 0.30);
+  const chip2P = easeOut(t, 2.44, 0.30);
+
+  // Vector pointer travels to [RUN ↵] button and clicks at 3.25s
+  const btnX = bx + bw - 186, btnY = by + 98, btnW = 142, btnH = 68;
+  const curMove = easeIO(t, 2.55, 0.62);
+  const curX = mix(bx + bw - 20, btnX + 108, curMove);
+  const curY = mix(by + bh + 90, btnY + 46, curMove);
+  const clickFlash = env(t, 3.20, 3.28, 3.38, 3.55);
+  const rippleP = clamp((t - 3.22) / 0.42);
+
+  // Corner reticle lock-in (tightens from +12px -> 0px)
+  const lockOffset = mix(14, 0, frameP);
+
+  const kicker = txt(bx, by - 22, '[01 // ANY BEFORE + AFTER SVG OR SCREENSHOT]', 12, '#A1A1AA', 500, MONO, 'letter-spacing="0.09em"');
+  const grid = '<rect width="1920" height="1080" fill="#09090B"/>' +
+    '<rect width="1920" height="1080" fill="url(#void-grid)"/>';
+
+  const frameLines =
+    line(0, by, W, by, 'rgba(255,255,255,0.06)', 1) +
+    line(0, by + bh, W, by + bh, 'rgba(255,255,255,0.06)', 1) +
+    line(bx, 0, bx, H - 44, 'rgba(255,255,255,0.06)', 1) +
+    line(bx + bw, 0, bx + bw, H - 44, 'rgba(255,255,255,0.06)', 1) +
+    rect(bx, by, bw, bh, '#0E0E12', '#27272A', 'stroke-width="1"') +
+    cornerDots(bx - lockOffset, by - lockOffset, bw + lockOffset * 2, bh + lockOffset * 2, CYAN, 7);
+
+  // Command line (inline block cursor guarantees pixel-exact placement)
+  const cmdEl = `<text x="${bx + 44}" y="${by + 84}" fill="${CYAN}" font-size="31" font-weight="600" font-family='${MONO}' letter-spacing="-0.02em">${esc(typedCmd)}${cmdCursor ? `<tspan fill="${CYAN}" dx="3">█</tspan>` : ''}</text>`;
+
+  // Natural prompt line (Helvetica Neue tight display + inline block cursor)
+  const promptEl = `<text x="${bx + 44}" y="${by + 148}" fill="#F4F4F5" font-size="42" font-weight="600" font-family='${DISPLAY}' letter-spacing="-0.028em">${esc(typedPrompt)}${promptCursor ? `<tspan fill="${CYAN}" font-family='${MONO}' font-size="34" dx="5">█</tspan>` : ''}</text>`;
+
+  // File tags (0px rectilinear)
+  const chip = (x, label, p) => p <= 0.01 ? '' : grp(
+    rect(x, by + 190, 148, 36, '#141418', '#3F3F46', 'stroke-width="1"') +
+    rect(x + 12, by + 203, 10, 10, 'none', CYAN, 'stroke-width="1.2"') +
+    txt(x + 32, by + 213, label, 11.5, '#E4E4E7', 500, MONO, 'letter-spacing="0.06em"'),
+    p,
+    `translate(0 ${rd(mix(6, 0, p))})`
+  );
+
+  // [RUN ↵] trigger button
+  const btnFill = clickFlash > 0.1 ? '#F4F4F5' : CYAN;
+  const ripple = rippleP > 0.01 && rippleP < 0.99
+    ? rect(
+        btnX - mix(0, 26, rippleP),
+        btnY - mix(0, 26, rippleP),
+        btnW + mix(0, 52, rippleP),
+        btnH + mix(0, 52, rippleP),
+        'none', CYAN, `stroke-width="1.5" opacity="${rd((1 - rippleP) * 0.85)}"`
+      )
+    : '';
+  const runBtn = grp(
+    ripple +
+    rect(btnX, btnY, btnW, btnH, btnFill, 'none') +
+    txt(btnX + btnW / 2, btnY + 40, 'RUN ↵', 15, VOID, 700, MONO, 'text-anchor="middle" letter-spacing="0.08em"'),
+    frameP
+  );
+
+  // Precision pointer cursor
+  const cursor = t >= 2.50 ? grp(
+    `<path d="M0 0 L0 36 L9 27 L17 43 L23 40 L15 24 L27 24 Z" fill="#FFFFFF" stroke="#09090B" stroke-width="2.2" stroke-linejoin="miter"/>`,
+    easeOut(t, 2.50, 0.18),
+    `translate(${rd(curX)} ${rd(curY)}) scale(${rd(1 - 0.14 * clickFlash)})`
+  ) : '';
+
+  return grp(
+    grid +
+    frameLines +
+    grp(kicker, frameP) +
+    cmdEl +
+    promptEl +
+    chip(bx + 44, 'BEFORE.PNG', chip1P) +
+    chip(bx + 206, 'AFTER.PNG', chip2P) +
+    runBtn +
+    cursor +
+    txt(bx, by + bh + 32, 'INPUT: LAYERED SVGS · PNG/JPEG SCREENSHOTS · RECORDINGS', 11, '#52525B', 500, MONO, 'letter-spacing="0.08em"') +
+    txt(bx + bw, by + bh + 32, 'OUTPUT: 1920×1080 · 60FPS MP4', 11, '#52525B', 500, MONO, 'text-anchor="end" letter-spacing="0.08em"'),
+    op
+  );
+}
+
+// ============================================================================
+// ACT 2 (3.90 -> 19.80s): LAB PAPER · MERIDIAN DARK-MODE SAAS OVERHAUL
+// ============================================================================
+const APP_W = 1440;
+const APP_H = 720;
+
+function saasPalette(isSch) {
+  if (isSch) {
     return {
       isSch: true,
-      canvasBg: '#FAF7F0',
-      dots: '#DDD7CA',
-      headerBg: '#FAF7F0',
-      headerBorder: '#C7C1B5',
-      logoBg: '#FAF7F0',
-      logoStroke: '#2A2D34',
-      logoMark: '#2A2D34',
-      title: '#2A2D34',
-      sub: '#6F6A61',
-      badgeBg: '#FAF7F0',
-      badgeStroke: '#8F8A7F',
-      badgeFg: '#4B4840',
-      ctaBg: '#FAF7F0',
-      ctaStroke: '#2A2D34',
-      ctaFg: '#2A2D34',
-      link: '#7A756B',
-      cardBg: '#FAF7F0',
-      cardBorder: '#57554E',
-      iconBg: '#FAF7F0',
-      iconStroke: '#57554E',
-      iconFg: '#2A2D34',
-      btnBg: '#FAF7F0',
-      btnStroke: '#57554E',
-      pillBg: '#FAF7F0',
-      pillStroke: '#2A2D34'
+      bg: '#FAF9F6',
+      surface: '#FAF9F6',
+      topBg: '#FAF9F6',
+      rowAlt: '#F4F2EC',
+      border: '#71717A',
+      borderSoft: '#D4D4D8',
+      ink: '#18181B',
+      muted: '#71717A',
+      accent: '#18181B',
+      accentFill: 'none',
+      healthy: '#3F3F46',
+      warn: '#18181B',
+      barFill: '#FAF9F6',
+      barStroke: '#27272A'
     };
   }
   return {
     isSch: false,
-    canvasBg: '#f5f6ef',
-    dots: '#dce4d8',
-    headerBg: '#fffefa',
-    headerBorder: '#d8e1d6',
-    logoBg: dark,
-    logoStroke: 'none',
-    logoMark: '#eff8dc',
-    title: ink,
-    sub: '#4c6153',
-    badgeBg: '#eef2e9',
-    badgeStroke: 'none',
-    badgeFg: '#506953',
-    ctaBg: dark,
-    ctaStroke: 'none',
-    ctaFg: '#fffefa',
-    link: line,
-    cardBg: '#fffefa',
-    cardBorder: '#cbd6c8',
-    iconBg: '#e9f2e7',
-    iconStroke: 'none',
-    iconFg: '#2c5f4e',
-    btnBg: '#eef2ea',
-    btnStroke: 'none',
-    pillBg: '#e0edde',
-    pillStroke: '#a7bea7'
+    bg: '#0A0D12',
+    surface: '#11161F',
+    topBg: '#0D1118',
+    rowAlt: '#151B26',
+    border: '#1E293B',
+    borderSoft: '#192231',
+    ink: '#F1F5F9',
+    muted: '#64748B',
+    accent: CYAN,
+    accentFill: CYAN,
+    healthy: EMERALD,
+    warn: AMBER,
+    barFill: '#0EA5E9',
+    barStroke: 'none'
   };
 }
 
-function cardFace(card, morphP, btnOutP, descInP, pal, opacity = 1) {
-  const { id, x, y, w, h, radius, title, action, description } = card;
-  const textX = x + 63;
-  const titleY = y + mix(action ? 32 : 44, 27, morphP);
-  const markY = y + mix(action ? 17 : 20, 14, morphP);
-  const actionOpacity = clamp01(1 - btnOutP);
-  const btnScale = mix(1, 0.88, btnOutP);
-  const actionButton = action && actionOpacity > 0.005 ? group(
-    box(textX, titleY + 13, 78, 25, 6, pal.btnBg, pal.btnStroke, pal.isSch ? 'stroke-width="1"' : '') +
-    text(textX + 39, titleY + 30, action, 12, pal.title, 600, 'text-anchor="middle"'),
-    actionOpacity,
-    `translate(${rounded(textX * (1 - btnScale))} ${rounded((titleY + 13) * (1 - btnScale))}) scale(${rounded(btnScale)})`
+function renderStatusBar(cx, cy, isAfter, beforeTxt, afterTxt, flipP, swatches) {
+  const tag = isAfter ? 'AFTER' : 'BEFORE';
+  const label = isAfter ? afterTxt : beforeTxt;
+  const dotCol = isAfter ? '#111111' : RED;
+  const tagCol = isAfter ? '#111111' : RED;
+  const w = Math.max(360, label.length * 8.4 + (swatches ? 196 : 140));
+  const x = cx - w / 2;
+  const sy = flipP !== null ? 1 - 0.16 * Math.sin(flipP * Math.PI) : 1;
+
+  const swMarkup = swatches
+    ? swatches.map((c, i) => rect(x + w - 18 - (swatches.length - 1 - i) * 16, cy + 10, 10, 10, c, '#27272A', 'stroke-width="0.8"')).join('')
+    : '';
+
+  return grp(
+    rect(x, cy, w, 30, PAPER, '#27272A', 'stroke-width="1"') +
+    cornerDots(x, cy, w, 30, isAfter ? '#111111' : RED, 4) +
+    rect(x + 12, cy + 11, 8, 8, dotCol) +
+    txt(x + 28, cy + 19, tag, 10.5, tagCol, 700, MONO, 'letter-spacing="0.08em"') +
+    line(x + 92, cy + 7, x + 92, cy + 23, '#D4D4D8', 1) +
+    txt(x + 106, cy + 19, label, 11, '#18181B', 500, MONO, 'letter-spacing="0.04em"') +
+    swMarkup,
+    1,
+    sy < 0.999 ? `translate(${rd(cx * (1 - sy))} ${rd((cy + 15) * (1 - sy))}) scale(1 ${rd(sy)})` : ''
+  );
+}
+
+function renderSaasLayer(pal, state, dims) {
+  const { railW, sideW, navP, sideCollapseP, chartsOutP, t } = state;
+  const topH = 52;
+  const mainX = railW + sideW;
+
+  // --- Top Header Bar ---
+  const topBar = grp(
+    rect(0, 0, APP_W, topH, pal.topBg) +
+    line(0, topH, APP_W, topH, pal.border, 1) +
+    // Brand square mark
+    rect(18, 15, 22, 22, pal.isSch ? 'none' : pal.accent, pal.isSch ? pal.ink : 'none', 'stroke-width="1.3"') +
+    rect(24, 21, 10, 10, pal.isSch ? pal.ink : '#09090B') +
+    txt(50, 31, 'MERIDIAN', 13, pal.ink, 700, MONO, 'letter-spacing="0.08em"') +
+    // Search field
+    rect(200, 11, 310, 30, pal.isSch ? 'none' : '#0A0D12', pal.border, 'stroke-width="1"') +
+    txt(214, 30, 'Search services, releases, alerts...', 11.5, pal.muted, 400, DISPLAY) +
+    txt(494, 30, '⌘K', 10, pal.muted, 500, MONO, 'text-anchor="end"') +
+    // Right controls
+    txt(APP_W - 140, 30, 'PROD · US-WEST', 10, pal.muted, 500, MONO, 'text-anchor="end" letter-spacing="0.06em"') +
+    rect(APP_W - 122, 11, 104, 30, pal.isSch ? 'none' : pal.accent, pal.isSch ? pal.ink : 'none', 'stroke-width="1.1"') +
+    txt(APP_W - 70, 30, 'NEW RELEASE', 10, pal.isSch ? pal.ink : '#09090B', 700, MONO, 'text-anchor="middle" letter-spacing="0.04em"'),
+    dims.top
+  );
+
+  // --- Left Navigation Rail (52px icons -> 176px grouped workstreams) ---
+  const navGroups = [
+    { group: 'HOME', yCollapsed: 72, yExp: 70, items: ['Overview'] },
+    { group: 'WORKSPACE', yCollapsed: 120, yExp: 132, items: ['Inbox', 'Projects', 'Releases'] },
+    { group: 'INSIGHTS', yCollapsed: 168, yExp: 256, items: ['Metrics', 'Reports'] },
+    { group: 'ADMIN', yCollapsed: 216, yExp: 356, items: ['Team', 'Billing'] }
+  ];
+
+  const navTextOp = clamp((navP - 0.30) * 1.9);
+  const leftNav = grp(
+    rect(0, topH, railW, APP_H - topH, pal.topBg) +
+    line(railW, topH, railW, APP_H, pal.border, 1) +
+    navGroups.map((g, gi) => {
+      const gy = mix(g.yCollapsed, g.yExp, navP);
+      const isHome = gi === 0;
+      const iconBox =
+        rect(16, gy, 18, 18, pal.isSch ? 'none' : (isHome ? pal.accent : '#1E293B'), isHome ? pal.ink : pal.border, 'stroke-width="1"') +
+        (isHome ? rect(22, gy + 6, 6, 6, pal.isSch ? pal.ink : '#09090B') : '');
+      const grpLabel = navTextOp > 0.01
+        ? txt(44, gy + 12.5, g.group, 9.5, pal.muted, 600, MONO, `letter-spacing="0.08em" opacity="${rd(navTextOp)}"`)
+        : '';
+      const subItems = navTextOp > 0.01
+        ? g.items.map((item, ii) => {
+            const iy = gy + 32 + ii * 26;
+            const active = isHome && ii === 0;
+            return (active && !pal.isSch ? rect(12, iy - 16, railW - 24, 24, 'rgba(34,211,238,0.10)', 'none') : '') +
+              (active ? rect(12, iy - 16, 2, 24, pal.accent, 'none') : '') +
+              txt(44, iy, item, 12.5, active ? (pal.isSch ? pal.ink : pal.accent) : (pal.isSch ? '#3F3F46' : '#CBD5E1'), active ? 600 : 400, DISPLAY, `opacity="${rd(navTextOp)}"`);
+          }).join('')
+        : '';
+      return iconBox + grpLabel + subItems;
+    }).join('') +
+    (navTextOp > 0.1 ? grp(
+      line(16, APP_H - 54, railW - 16, APP_H - 54, pal.borderSoft, 1) +
+      rect(16, APP_H - 38, 22, 22, pal.isSch ? 'none' : '#1E293B', pal.border, 'stroke-width="1"') +
+      txt(48, APP_H - 23, 'Operations Team', 11, pal.muted, 500, DISPLAY),
+      navTextOp
+    ) : ''),
+    dims.nav
+  );
+
+  // --- Redundant 232px Pinned Views Sidebar (collapses in Beat 2) ---
+  const sideOp = clamp(1 - sideCollapseP * 1.25) * dims.side;
+  const sidePanel = sideW > 4 && sideOp > 0.01 ? grp(
+    rect(railW, topH, sideW, APP_H - topH, pal.surface) +
+    line(railW + sideW, topH, railW + sideW, APP_H, pal.border, 1) +
+    txt(railW + 18, topH + 30, 'PINNED VIEWS', 10, pal.muted, 600, MONO, 'letter-spacing="0.08em"') +
+    rect(railW + 16, topH + 46, sideW - 32, 118, pal.bg, pal.border, 'stroke-width="1"') +
+    txt(railW + 30, topH + 74, 'Cluster Health', 12, pal.ink, 600, DISPLAY) +
+    txt(railW + 30, topH + 108, '99.98%', 24, pal.isSch ? pal.ink : pal.healthy, 700, MONO) +
+    txt(railW + 30, topH + 138, '+0.02% vs 7d', 10, pal.muted, 400, MONO) +
+    rect(railW + 16, topH + 180, sideW - 32, 118, pal.bg, pal.border, 'stroke-width="1"') +
+    txt(railW + 30, topH + 208, 'API Throughput', 12, pal.ink, 600, DISPLAY) +
+    txt(railW + 30, topH + 242, '4.8k/s', 24, pal.accent, 700, MONO) +
+    txt(railW + 30, topH + 272, 'Peak: 6.1k/s', 10, pal.muted, 400, MONO) +
+    rect(railW + 16, topH + 314, sideW - 32, 152, pal.bg, pal.border, 'stroke-width="1"') +
+    txt(railW + 30, topH + 342, 'Saved Filters', 12, pal.ink, 600, DISPLAY) +
+    ['On-call Queue', 'US-West Deploys', 'P1 Escalations', 'Latency > 200ms'].map((lbl, i) =>
+      txt(railW + 30, topH + 372 + i * 24, '· ' + lbl, 11.5, pal.muted, 400, DISPLAY)
+    ).join(''),
+    sideOp
   ) : '';
 
-  const descY = y + mix(51, 45, descInP);
-  const inner = `<g data-card="${id}">` +
-    box(x, y, w, h, radius, pal.cardBg, pal.cardBorder, 'stroke-width="1.1" data-role="surface"') +
-    box(x + 16, markY, 34, 34, 8, pal.iconBg, pal.iconStroke, pal.isSch ? 'stroke-width="0.9"' : '') +
-    group(path(icons[id], pal.iconFg, 1.7), 1, `translate(${rounded(x + 23)} ${rounded(markY + 7)})`) +
-    text(textX, titleY, title, 16, pal.title, 700, 'letter-spacing="-0.01em" data-role="title"') +
-    (description && descInP > 0.005
-      ? group(text(textX, descY, description, 12.2, pal.sub, 400, 'data-role="description"'), descInP)
-      : '') +
-    actionButton +
-    `<text x="${rounded(x + w - 27)}" y="${rounded(titleY)}" font-size="16" font-weight="700" fill="${pal.sub}">···</text></g>`;
-  return opacity < 0.999 ? group(inner, opacity) : inner;
-}
+  // --- Before Legacy 4 Competing Charts ---
+  const legacyOp = clamp(1 - chartsOutP * 1.25);
+  const availW = APP_W - mainX - 40;
+  const colW = (availW - 18) / 2;
+  const rowH = 300;
+  const lx = mainX + 20;
+  const rx = lx + colW + 18;
+  const ly1 = topH + 20;
+  const ly2 = ly1 + rowH + 18;
 
-function appChrome(pal, suffix, headerDim = 1) {
-  const dotsId = `app-dots-${suffix}`;
-  const clipId = `app-viewport-${suffix}`;
-  const header = group(
-    box(0, 0, appWidth, 65, 0, pal.headerBg) +
-    path(`M0 64H${appWidth}`, pal.headerBorder, 1) +
-    box(20, 17, 31, 31, 9, pal.logoBg, pal.logoStroke, pal.isSch ? 'stroke-width="1.1"' : '') +
-    path('M28 37l8-11h6l-8 11z', pal.logoMark, 1.7) +
-    text(62, 39, 'Relay', 19, pal.title, 700, 'letter-spacing="-0.02em"') +
-    path('M125 20V45', pal.headerBorder, 1) +
-    text(146, 39, 'Release approval', 16, pal.title, 600, 'letter-spacing="-0.01em"') +
-    box(294, 20, 51, 25, 12, pal.badgeBg, pal.badgeStroke, pal.isSch ? 'stroke-width="0.9"' : '') +
-    text(320, 37, 'Draft', 12, pal.badgeFg, 600, 'text-anchor="middle"') +
-    box(960, 15, 137, 35, 8, pal.ctaBg, pal.ctaStroke, pal.isSch ? 'stroke-width="1.1"' : '') +
-    text(1029, 37, 'Publish workflow', 13, pal.ctaFg, 600, 'text-anchor="middle"'),
-    headerDim
-  );
-  return `<defs>` +
-    `<pattern id="${dotsId}" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r="1" fill="${pal.dots}"/></pattern>` +
-    `<clipPath id="${clipId}"><rect width="${appWidth}" height="${appHeight}" rx="16"/></clipPath>` +
-    `</defs>` +
-    box(0, 0, appWidth, appHeight, 16, pal.canvasBg) +
-    box(0, 64, appWidth, appHeight - 64, 0, `url(#${dotsId})`, 'none', headerDim < 0.999 ? `opacity="${rounded(headerDim)}"` : '') +
-    header;
-}
+  const legacyCharts = legacyOp > 0.01 ? grp(
+    // Card 1: Traffic by Region (Bars)
+    rect(lx, ly1, colW, rowH, pal.surface, pal.border, 'stroke-width="1"') +
+    txt(lx + 20, ly1 + 30, 'TRAFFIC BY REGION', 10.5, pal.ink, 600, MONO, 'letter-spacing="0.06em"') +
+    [0.52, 0.78, 0.44, 0.90, 0.63, 0.72, 0.56].map((h, i) => {
+      const bw = Math.max(14, (colW - 76) / 7 - 10);
+      const bh = h * 180;
+      const bx = lx + 28 + i * ((colW - 56) / 7);
+      return rect(bx, ly1 + 258 - bh, bw, bh, pal.barFill, pal.barStroke, 'stroke-width="1"');
+    }).join('') +
+    line(lx + 22, ly1 + 258, lx + colW - 22, ly1 + 258, pal.border, 1) +
 
-function links(cards, pal, dimTop = 1, dimFork = 1) {
-  const [trigger, review, left, right] = cards;
-  const trunk = center(review);
-  const forkY = (bottom(review) + left.y) / 2;
-  const topSeg = group(
-    path(`M${rounded(center(trigger))} ${rounded(bottom(trigger))}V${rounded(review.y)}`, pal.link, 1.75),
-    dimTop
-  );
-  const forkSeg = group(
+    // Card 2: Latency p95 (Line)
+    rect(rx, ly1, colW, rowH, pal.surface, pal.border, 'stroke-width="1"') +
+    txt(rx + 20, ly1 + 30, 'LATENCY P95 (MS)', 10.5, pal.ink, 600, MONO, 'letter-spacing="0.06em"') +
     path(
-      `M${rounded(trunk)} ${rounded(bottom(review))}V${rounded(forkY)} ` +
-      `M${rounded(center(left))} ${rounded(left.y)}V${rounded(forkY + 8)}` +
-      `Q${rounded(center(left))} ${rounded(forkY)} ${rounded(center(left) + 8)} ${rounded(forkY)}` +
-      `H${rounded(center(right) - 8)}` +
-      `Q${rounded(center(right))} ${rounded(forkY)} ${rounded(center(right))} ${rounded(forkY + 8)}` +
-      `V${rounded(right.y)}`,
-      pal.link,
-      1.75
-    ),
-    dimFork
-  );
-  return topSeg + forkSeg;
-}
-
-function stepBadge(number, card, p, pal, dim = 1) {
-  if (p <= 0.005) return '';
-  const cx = card.x - 31;
-  const cy = card.y + 30;
-  const scale = mix(0.76, 1, p);
-  const dx = mix(-10, 0, p);
-  return group(
-    box(card.x - 46 + dx, card.y + 15, 30, 30, 8, pal.pillBg, pal.pillStroke, 'stroke-width="1"') +
-    text(card.x - 31 + dx, card.y + 35, number, 14, pal.title, 700, 'text-anchor="middle"'),
-    clamp01(p * 1.4) * dim,
-    `translate(${rounded(cx * (1 - scale))} ${rounded(cy * (1 - scale))}) scale(${rounded(scale)})`
-  );
-}
-
-function routePill(route, card, p, pal, dim = 1) {
-  if (p <= 0.005) return '';
-  const cx = center(card);
-  const cy = card.y - 30.5;
-  const scale = mix(0.84, 1, p);
-  const dy = mix(6, 0, p);
-  return group(
-    `<g data-route="${card.id}">` +
-    box(cx - route.w / 2, card.y - 43 + dy, route.w, 25, 12, pal.pillBg, pal.pillStroke, 'stroke-width="1"') +
-    text(cx, card.y - 26 + dy, route.title, 12, pal.title, 600, 'text-anchor="middle"') +
-    '</g>',
-    clamp01(p * 1.4) * dim,
-    `translate(${rounded(cx * (1 - scale))} ${rounded(cy * (1 - scale))}) scale(${rounded(scale)})`
-  );
-}
-
-function cornerBrackets(x, y, w, h, color, pad = 4, arm = 7, strokeWidth = 1.2) {
-  const x1 = rounded(x - pad), y1 = rounded(y - pad);
-  const x2 = rounded(x + w + pad), y2 = rounded(y + h + pad);
-  return path(
-    `M${x1} ${y1 + arm}V${y1}H${x1 + arm} ` +
-    `M${x2 - arm} ${y1}H${x2}V${y1 + arm} ` +
-    `M${x2} ${y2 - arm}V${y2}H${x2 - arm} ` +
-    `M${x1 + arm} ${y2}H${x1}V${y2 - arm}`,
-    color,
-    strokeWidth
-  );
-}
-
-function cornerDots(x, y, w, h, color, r = 3.2) {
-  return [[x, y], [x + w, y], [x, y + h], [x + w, y + h]].map(([px, py]) =>
-    `<rect x="${rounded(px - r / 2)}" y="${rounded(py - r / 2)}" width="${r}" height="${r}" rx="0.8" fill="${color}"/>`
-  ).join('');
-}
-
-function crosshair(cx, cy, color, r = 5.5) {
-  return path(`M${rounded(cx - r)} ${rounded(cy)}H${rounded(cx + r)} M${rounded(cx)} ${rounded(cy - r)}V${rounded(cy + r)}`, color, 1);
-}
-
-function hGapTick(x1, x2, y, labelVal, color) {
-  const mx = (x1 + x2) / 2;
-  return path(`M${rounded(x1)} ${rounded(y - 3.5)}V${rounded(y + 3.5)} M${rounded(x1)} ${rounded(y)}H${rounded(x2)} M${rounded(x2)} ${rounded(y - 3.5)}V${rounded(y + 3.5)}`, color, 1) +
-    text(mx, y + 12, labelVal, 9.5, color, 600, `text-anchor="middle" font-family="${mono}"`);
-}
-
-function vCaliperTick(x, y1, y2, labelVal, color) {
-  const my = (y1 + y2) / 2;
-  return path(`M${rounded(x - 3.5)} ${rounded(y1)}H${rounded(x + 3.5)} M${rounded(x)} ${rounded(y1)}V${rounded(y2)} M${rounded(x - 3.5)} ${rounded(y2)}H${rounded(x + 3.5)}`, color, 1) +
-    text(x + 9, my + 3.5, labelVal, 10.5, color, 500, `font-family="${mono}"`);
-}
-
-function statusPill(cx, cy, isAfter, beforeTxt, afterTxt, swatches, theme, flipP, accentCol = null) {
-  const isDark = theme === 'dark';
-  const showAfter = isAfter;
-  const label = showAfter ? afterTxt : beforeTxt;
-  const tag = showAfter ? 'AFTER' : 'BEFORE';
-  const dotCol = accentCol || (showAfter ? (isDark ? '#6EE7B7' : '#1F7A52') : red);
-  const bg = isDark ? 'rgba(18, 28, 24, 0.92)' : 'rgba(255, 253, 249, 0.94)';
-  const border = isDark ? 'rgba(182, 238, 212, 0.28)' : 'rgba(42, 45, 52, 0.18)';
-  const fg = isDark ? '#E6F2EC' : '#2A2D34';
-  const w = Math.max(220, label.length * 7.1 + (swatches ? 118 : 96));
-  const x = cx - w / 2;
-  const sy = flipP !== null && flipP !== undefined ? 1 - 0.14 * Math.sin(flipP * Math.PI) : 1;
-
-  let sw = '';
-  if (swatches && swatches.length) {
-    sw = swatches.map((c, i) =>
-      `<circle cx="${rounded(x + w - 16 - (swatches.length - 1 - i) * 14)}" cy="${rounded(cy + 14)}" r="4.5" fill="${c}" stroke="${border}" stroke-width="0.9"/>`
-    ).join('');
-  }
-
-  return group(
-    box(x, cy, w, 28, 14, bg, border, 'stroke-width="1"') +
-    `<circle cx="${rounded(x + 15)}" cy="${rounded(cy + 14)}" r="3.6" fill="${dotCol}"/>` +
-    text(x + 25, cy + 17.5, tag, 9.5, dotCol, 700, `font-family="${mono}" letter-spacing="0.06em"`) +
-    path(`M${rounded(x + (showAfter ? 64 : 71))} ${rounded(cy + 7)}V${rounded(cy + 21)}`, border, 1) +
-    text(x + (showAfter ? 74 : 81), cy + 17.8, label, 11.5, fg, 600) +
-    sw,
-    1,
-    sy < 0.999 ? `translate(${rounded(cx * (1 - sy))} ${rounded((cy + 14) * (1 - sy))}) scale(1 ${rounded(sy)})` : ''
-  );
-}
-
-function calloutBubble(x, y, w, h, tag, title, sub, targetX, targetY, anchorX, anchorY, theme, p) {
-  if (p <= 0.005) return '';
-  const isDark = theme === 'dark';
-  const bg = isDark ? 'rgba(16, 28, 23, 0.92)' : 'rgba(255, 254, 250, 0.96)';
-  const border = isDark ? 'rgba(126, 224, 179, 0.42)' : 'rgba(23, 54, 46, 0.26)';
-  const accent = isDark ? '#7EE0B3' : '#1F6E50';
-  const fg = isDark ? '#ECF6F1' : '#17362E';
-  const muted = isDark ? '#A7C8B9' : '#4C6153';
-  const dy = mix(8, 0, p);
-  const ctrlX = (anchorX + targetX) / 2;
-  const ctrlY = anchorY;
-
-  return group(
-    path(`M${rounded(anchorX)} ${rounded(anchorY + dy)}Q${rounded(ctrlX)} ${rounded(ctrlY + dy)} ${rounded(targetX)} ${rounded(targetY)}`, accent, 1.4, 'stroke-dasharray="3 3"') +
-    `<circle cx="${rounded(targetX)}" cy="${rounded(targetY)}" r="3.5" fill="${accent}"/>` +
-    box(x, y + dy, w, h, 10, bg, border, 'stroke-width="1.1"') +
-    text(x + 14, y + 18 + dy, tag, 9.5, accent, 700, `font-family="${mono}" letter-spacing="0.05em"`) +
-    text(x + 14, y + 35 + dy, title, 12.5, fg, 700) +
-    text(x + 14, y + 51 + dy, sub, 11, muted, 400),
-    clamp01(p * 1.45)
-  );
-}
-
-function blueprintOverlay(t, cards, beforeCards, routes, theme, mode) {
-  const outerAlpha = envelope(t, 1.70, 2.15, 11.65, 12.35);
-  if (outerAlpha <= 0.005) return '';
-
-  const isDark = theme !== 'light';
-  const railColor = isDark ? 'rgba(182, 238, 212, 0.34)' : 'rgba(23, 54, 46, 0.24)';
-  const accentColor = isDark ? 'rgba(126, 224, 179, 0.80)' : 'rgba(34, 98, 74, 0.78)';
-  const faintColor = isDark ? 'rgba(182, 238, 212, 0.17)' : 'rgba(23, 54, 46, 0.13)';
-  const ghostColor = isDark ? 'rgba(130, 165, 148, 0.34)' : 'rgba(44, 95, 78, 0.22)';
-  const hudText = isDark ? 'rgba(198, 240, 220, 0.72)' : 'rgba(23, 54, 46, 0.62)';
-
-  const bleed = 56;
-  const outerHud = group(
-    path(
-      `M${-bleed} 0H${appWidth + bleed} M${-bleed} ${appHeight}H${appWidth + bleed} ` +
-      `M0 ${-bleed}V${appHeight + bleed} M${appWidth} ${-bleed}V${appHeight + bleed}`,
-      faintColor,
-      1
+      `M${rd(rx + 28)} ${rd(ly1 + 210)} L${rd(rx + 28 + (colW - 56) * 0.16)} ${rd(ly1 + 178)} L${rd(rx + 28 + (colW - 56) * 0.34)} ${rd(ly1 + 196)} L${rd(rx + 28 + (colW - 56) * 0.52)} ${rd(ly1 + 124)} L${rd(rx + 28 + (colW - 56) * 0.70)} ${rd(ly1 + 150)} L${rd(rx + 28 + (colW - 56) * 0.85)} ${rd(ly1 + 110)} L${rd(rx + colW - 28)} ${rd(ly1 + 132)}`,
+      pal.isSch ? pal.ink : AMBER, 2
     ) +
-    box(0, 0, appWidth, appHeight, 16, 'none', railColor, 'stroke-width="1" stroke-dasharray="4 4"') +
-    crosshair(0, 0, accentColor) +
-    crosshair(appWidth, 0, accentColor) +
-    crosshair(0, appHeight, accentColor) +
-    crosshair(appWidth, appHeight, accentColor) +
-    text(4, -12, `${appWidth} × ${appHeight}   t=${t.toFixed(2)}s`, 11, hudText, 500, `font-family="${mono}" letter-spacing="0.04em"`),
-    outerAlpha
-  );
+    line(rx + 22, ly1 + 258, rx + colW - 22, ly1 + 258, pal.border, 1) +
 
-  // Beat 1: Card reflow (1.70..5.70s)
-  const beat1Alpha = envelope(t, 1.70, 2.10, 5.15, 5.70);
-  const ghostAlpha = envelope(t, 2.15, 2.45, 4.30, 4.85);
-  let beat1Hud = '';
-  if (beat1Alpha > 0.005) {
-    const [, review] = cards;
-    const cardFrames = cards.map(c =>
-      box(c.x, c.y, c.w, c.h, c.radius, 'none', accentColor, 'stroke-width="1" stroke-dasharray="3 3" opacity="0.48"') +
-      cornerBrackets(c.x, c.y, c.w, c.h, accentColor, 4, 7, 1.15)
-    ).join('');
-    const ghosts = ghostAlpha > 0.005 ? group(
-      beforeCards.map(b =>
-        box(b.x, b.y, b.w, b.h, b.radius, 'none', ghostColor, 'stroke-width="1" stroke-dasharray="4 3"')
-      ).join(''),
-      ghostAlpha
-    ) : '';
-    const centerGuide = path(`M${center(review)} 78V${appHeight - 24}`, faintColor, 1, 'stroke-dasharray="3 4"');
-    const dimTag = `${Math.round(review.w)}×${Math.round(review.h)}  R${Math.round(review.radius)}`;
-    const caliper = vCaliperTick(review.x + review.w + 13, review.y, review.y + review.h, dimTag, accentColor);
-    const callout = mode === 'annotated' ? (
-      statusPill(560, -36, t >= 3.20, 'Heavy Execute buttons clutter cards', 'Compact cards with inline descriptions', null, theme, (t >= 3.15 && t <= 3.50) ? (t - 3.15) / 0.35 : null, isDark ? '#7EE0B3' : '#1F6E50') +
-      calloutBubble(28, 152, 266, 62, '01 · CLEANER CARDS', 'Drop inline Execute CTA', 'Reveal plain-language step descriptions', cards[1].x - 4, cards[1].y + 38, 294, 183, theme, envelope(t, 1.95, 2.40, 5.10, 5.65))
-    ) : '';
-    beat1Hud = group(centerGuide + ghosts + cardFrames + caliper + callout, beat1Alpha);
-  }
+    // Card 3: Deploy Frequency (Grid blocks)
+    rect(lx, ly2, colW, rowH, pal.surface, pal.border, 'stroke-width="1"') +
+    txt(lx + 20, ly2 + 30, 'DEPLOY FREQUENCY', 10.5, pal.ink, 600, MONO, 'letter-spacing="0.06em"') +
+    Array.from({ length: 4 }).map((_, r) =>
+      Array.from({ length: 10 }).map((__, c) => {
+        const active = (r * 7 + c * 3) % 5 === 0;
+        const on2 = (r + c) % 4 === 0;
+        const sx = lx + 28 + c * ((colW - 60) / 10);
+        const sy = ly2 + 66 + r * 46;
+        return rect(sx, sy, 28, 28, pal.isSch ? (active ? '#52525B' : 'none') : (active ? EMERALD : (on2 ? '#1E3A5F' : pal.bg)), pal.borderSoft, 'stroke-width="1"');
+      }).join('')
+    ).join('') +
 
-  // Beat 2: Step badges (5.70..9.00s)
-  const beat2Alpha = envelope(t, 5.70, 6.10, 8.45, 9.00);
-  let beat2Hud = '';
-  if (beat2Alpha > 0.005) {
-    const [, review, ship, revise] = cards;
-    const railDraw = easeOutCubic(t, 5.70, 0.50);
-    const yTop = review.y - 14;
-    const yBot = mix(yTop, ship.y + 62, railDraw);
-    const rail = path(`M${review.x - 31} ${yTop}V${yBot}`, accentColor, 1, 'stroke-dasharray="4 4" opacity="0.52"');
-    const badgeAlpha = easeOutCubic(t, 6.18, 0.32);
-    const badgeBoxes = badgeAlpha > 0.005 ? group(
-      [review, ship, revise].map(c =>
-        cornerBrackets(c.x - 46, c.y + 15, 30, 30, accentColor, 3.5, 5.5, 1.15)
-      ).join('') +
-      hGapTick(review.x - 16, review.x, review.y + 55, '16', accentColor),
-      badgeAlpha
-    ) : '';
-    const callout = mode === 'annotated' ? (
-      statusPill(560, -36, t >= 6.85, 'Unnumbered workflow sequence', 'Sequential 1–3 scan order in gutter', null, theme, (t >= 6.80 && t <= 7.15) ? (t - 6.80) / 0.35 : null, isDark ? '#7EE0B3' : '#1F6E50') +
-      calloutBubble(28, 224, 246, 62, '02 · VISUAL ORDER', 'Left-gutter step badges', 'Anchor 1 → 2 / 3 reading progression', review.x - 50, review.y + 30, 274, 255, theme, envelope(t, 5.95, 6.40, 8.40, 8.95))
-    ) : '';
-    beat2Hud = group(rail + badgeBoxes + callout, beat2Alpha);
-  }
+    // Card 4: Active Incidents (Dense bars)
+    rect(rx, ly2, colW, rowH, pal.surface, pal.border, 'stroke-width="1"') +
+    txt(rx + 20, ly2 + 30, 'ACTIVE INCIDENTS', 10.5, pal.ink, 600, MONO, 'letter-spacing="0.06em"') +
+    [0, 1, 2, 3].map(ri =>
+      rect(rx + 22, ly2 + 56 + ri * 54, colW - 44, 40, pal.bg, pal.borderSoft, 'stroke-width="1"') +
+      rect(rx + 36, ly2 + 71 + ri * 54, 10, 10, pal.isSch ? pal.ink : (ri === 0 ? RED : (ri === 1 ? AMBER : pal.muted))) +
+      rect(rx + 60, ly2 + 72 + ri * 54, (colW - 140) * [0.72, 0.58, 0.84, 0.45][ri], 8, pal.isSch ? '#A1A1AA' : '#1E293B')
+    ).join(''),
+    legacyOp * dims.main
+  ) : '';
 
-  // Beat 3: Branch route pills (9.00..12.35s)
-  const beat3Alpha = envelope(t, 9.00, 9.40, 11.70, 12.35);
-  let beat3Hud = '';
-  if (beat3Alpha > 0.005) {
-    const [, review, ship, revise] = cards;
-    const hDraw = easeOutCubic(t, 9.00, 0.50);
-    const cxMid = center(review);
-    const yMid = ship.y - 30.5;
-    const xL = mix(cxMid, center(ship) - 70, hDraw);
-    const xR = mix(cxMid, center(revise) + 84, hDraw);
-    const hRail = path(`M${xL} ${yMid}H${xR}`, accentColor, 1, 'stroke-dasharray="4 4" opacity="0.52"');
-    const pillAlpha = easeOutCubic(t, 9.48, 0.32);
-    const pillBrackets = pillAlpha > 0.005 ? group(
-      routes.map((route, i) => {
-        const c = cards[i + 2];
-        return cornerBrackets(center(c) - route.w / 2, c.y - 43, route.w, 25, accentColor, 3.5, 5.5, 1.15);
+  // --- After Structured 3-Tier SaaS Home (01 Summary -> 02 Active Work -> 03 Trends) ---
+  const t1P = quart(t, 15.00, 0.85);
+  const t2P = quart(t, 15.22, 0.90);
+  const t3P = quart(t, 15.44, 0.90);
+  const hx = mainX + 28;
+  const hw = APP_W - hx - 28;
+
+  const afterHome = (t1P > 0.01 || t2P > 0.01 || t3P > 0.01) ? grp(
+    // Tier 01: Summary KPI Strip
+    grp(
+      txt(hx, topH + 34, 'Home', 22, pal.ink, 700, DISPLAY, 'letter-spacing="-0.025em"') +
+      txt(hx + 76, topH + 32, '01 // SUMMARY', 10, pal.muted, 500, MONO, 'letter-spacing="0.08em"') +
+      [
+        ['UPTIME (30D)', '99.98%', pal.isSch ? pal.ink : EMERALD],
+        ['ACTIVE RELEASES', '14', pal.accent],
+        ['OPEN ALERTS', '02', pal.isSch ? pal.ink : AMBER],
+        ['P95 LATENCY', '124ms', pal.ink]
+      ].map(([lbl, val, col], i) => {
+        const kw = (hw - 42) / 4;
+        const kx = hx + i * (kw + 14);
+        return rect(kx, topH + 50, kw, 94, pal.surface, pal.border, 'stroke-width="1"') +
+          txt(kx + 18, topH + 78, lbl, 9.5, pal.muted, 600, MONO, 'letter-spacing="0.08em"') +
+          txt(kx + 18, topH + 122, val, 30, col, 700, MONO, 'letter-spacing="-0.03em"');
       }).join(''),
-      pillAlpha
-    ) : '';
-    const callout = mode === 'annotated' ? (
-      statusPill(560, -36, t >= 10.15, 'Silent binary branch split', 'Explicit Approved / Changes needed pills', null, theme, (t >= 10.10 && t <= 10.45) ? (t - 10.10) / 0.35 : null, isDark ? '#7EE0B3' : '#1F6E50') +
-      calloutBubble(828, 224, 264, 62, '03 · BRANCH LABELS', 'Name parallel outcomes', 'Clarify Approved vs. Changes needed paths', center(revise) + 64, revise.y - 30, 828, 255, theme, envelope(t, 9.25, 9.70, 11.65, 12.25))
-    ) : '';
-    beat3Hud = group(hRail + pillBrackets + callout, beat3Alpha);
-  }
+      t1P,
+      `translate(0 ${rd(mix(14, 0, t1P))})`
+    ) +
 
-  return outerHud + beat1Hud + beat2Hud + beat3Hud;
+    // Tier 02: Active Work Queue Table
+    grp(
+      rect(hx, topH + 166, hw, 304, pal.surface, pal.border, 'stroke-width="1"') +
+      txt(hx + 20, topH + 196, '02 // ACTIVE WORK', 10.5, pal.ink, 600, MONO, 'letter-spacing="0.08em"') +
+      txt(hx + hw - 20, topH + 196, '4 ITEMS REQUIRING REVIEW', 9.5, pal.muted, 500, MONO, 'text-anchor="end" letter-spacing="0.06em"') +
+      line(hx, topH + 212, hx + hw, topH + 212, pal.border, 1) +
+      [
+        ['REL-482', 'Billing API v4.2 rollout', 'CANARY', 'M. Chen', 'Review', pal.isSch ? pal.ink : AMBER],
+        ['INC-109', 'Elevated p95 in us-west-2', 'TRIAGE', 'S. Patel', 'Investigate', pal.isSch ? pal.ink : RED],
+        ['REL-481', 'Auth token rotation job', 'READY', 'J. Park', 'Approve', pal.isSch ? pal.ink : EMERALD],
+        ['DOC-214', 'Quarterly SLA report export', 'DRAFT', 'A. Rivera', 'Open', pal.muted]
+      ].map(([id, title, status, owner, action, scol], i) => {
+        const ry = topH + 212 + i * 64;
+        return (i % 2 === 1 ? rect(hx + 1, ry, hw - 2, 64, pal.rowAlt) : '') +
+          (i > 0 ? line(hx, ry, hx + hw, ry, pal.borderSoft, 1) : '') +
+          rect(hx + 20, ry + 27, 8, 8, scol) +
+          txt(hx + 40, ry + 35, id, 11, pal.muted, 600, MONO) +
+          txt(hx + 132, ry + 36, title, 14, pal.ink, 500, DISPLAY) +
+          rect(hx + hw - 430, ry + 20, 88, 24, pal.isSch ? 'none' : pal.bg, pal.border, 'stroke-width="1"') +
+          txt(hx + hw - 386, ry + 36, status, 9.5, scol, 600, MONO, 'text-anchor="middle" letter-spacing="0.06em"') +
+          txt(hx + hw - 280, ry + 36, owner, 12.5, pal.muted, 400, DISPLAY) +
+          rect(hx + hw - 134, ry + 18, 112, 28, pal.isSch ? 'none' : '#0A0D12', pal.isSch ? pal.ink : pal.accent, 'stroke-width="1"') +
+          txt(hx + hw - 78, ry + 36, action, 11, pal.isSch ? pal.ink : pal.accent, 600, MONO, 'text-anchor="middle"');
+      }).join(''),
+      t2P,
+      `translate(0 ${rd(mix(16, 0, t2P))})`
+    ) +
+
+    // Tier 03: Trends Telemetry Band
+    grp(
+      rect(hx, topH + 492, hw, 152, pal.surface, pal.border, 'stroke-width="1"') +
+      txt(hx + 20, topH + 522, '03 // TRENDS · 14-DAY THROUGHPUT & ERROR RATE', 10.5, pal.ink, 600, MONO, 'letter-spacing="0.08em"') +
+      Array.from({ length: 28 }).map((_, i) => {
+        const val = 0.28 + 0.56 * Math.abs(Math.sin(i * 0.42 + 0.5));
+        const bw = (hw - 40) / 28 - 6;
+        const bx = hx + 20 + i * ((hw - 40) / 28);
+        const bh = val * 74;
+        const isPeak = i === 18 || i === 19;
+        return rect(bx, topH + 622 - bh, bw, bh, pal.isSch ? (isPeak ? '#27272A' : '#FAF9F6') : (isPeak ? pal.accent : '#1E3A5F'), pal.isSch ? '#52525B' : 'none', 'stroke-width="0.9"');
+      }).join('') +
+      line(hx + 20, topH + 622, hx + hw - 20, topH + 622, pal.border, 1),
+      t3P,
+      `translate(0 ${rd(mix(16, 0, t3P))})`
+    ),
+    dims.main
+  ) : '';
+
+  return rect(0, 0, APP_W, APP_H, pal.bg) +
+    legacyCharts +
+    afterHome +
+    sidePanel +
+    leftNav +
+    topBar;
 }
 
-function schematicRedlineOverlay(t, cards, beforeCards, routes, theme) {
-  const outerAlpha = envelope(t, 1.60, 2.05, 14.65, 15.20);
-  if (outerAlpha <= 0.005) return '';
-
-  const isDark = theme === 'dark';
-  const dottedCol = isDark ? 'rgba(200, 110, 105, 0.40)' : 'rgba(130, 122, 108, 0.55)';
-  const hudTxt = isDark ? 'rgba(225, 220, 212, 0.72)' : '#5A564E';
-  const labelBg = isDark ? '#1D1B22' : '#FAF7F0';
-  const bleed = 56;
-
-  const outer = group(
-    path(`M${-bleed} 0H${appWidth + bleed} M${-bleed} ${appHeight}H${appWidth + bleed} M0 ${-bleed}V${appHeight + bleed} M${appWidth} ${-bleed}V${appHeight + bleed}`, dottedCol, 1, 'stroke-dasharray="2 4"') +
-    box(0, 0, appWidth, appHeight, 16, 'none', dottedCol, 'stroke-width="1" stroke-dasharray="3 4"') +
-    cornerDots(0, 0, appWidth, appHeight, red, 4.5) +
-    text(4, -12, `${appWidth} × ${appHeight}   SCHEMATIC   t=${t.toFixed(2)}s`, 11, hudTxt, 600, `font-family="${mono}" letter-spacing="0.04em"`),
-    outerAlpha
+function grpWipeLine(wx, op) {
+  return grp(
+    line(wx, -16, wx, APP_H + 16, RED, 1.8) +
+    rect(wx - 3.5, -19.5, 7, 7, RED) +
+    rect(wx - 3.5, APP_H + 12.5, 7, 7, RED),
+    op
   );
+}
 
-  // Beat 1: Card Geometry Reflow (2.95..7.05s)
-  const b1 = envelope(t, 2.95, 3.35, 6.50, 7.05);
-  const b1Hatch = envelope(t, 2.98, 3.35, 3.90, 4.35);
-  const b1Ghosts = envelope(t, 3.45, 3.80, 5.75, 6.25);
-  let beat1 = '';
-  if (b1 > 0.005) {
-    const [, review] = cards;
-    const oldHatches = b1Hatch > 0.005 ? group(
-      beforeCards.slice(0, 2).map(b =>
-        box(b.x + 60, b.y + 42, 84, 29, 6, 'url(#redHatch)', red, 'stroke-width="1" stroke-dasharray="2 2"') +
-        cornerDots(b.x, b.y, b.w, b.h, red, 3.6)
-      ).join(''),
-      b1Hatch
-    ) : '';
-    const ghosts = b1Ghosts > 0.005 ? group(
-      beforeCards.map(b =>
-        box(b.x, b.y, b.w, b.h, b.radius, 'none', red, 'stroke-width="1" stroke-dasharray="3 3" opacity="0.45"')
-      ).join(''),
-      b1Ghosts
-    ) : '';
-    const frames = cards.map(c =>
-      box(c.x, c.y, c.w, c.h, c.radius, 'none', red, 'stroke-width="1.15" stroke-dasharray="3 3" opacity="0.65"') +
-      cornerDots(c.x, c.y, c.w, c.h, red, 3.8)
-    ).join('');
-    const dimTag = `${Math.round(review.w)}×${Math.round(review.h)}  R${Math.round(review.radius)}`;
-    const b1Flip = t >= 4.55;
-    const b1FlipP = (t >= 4.50 && t <= 4.85) ? (t - 4.50) / 0.35 : null;
-    beat1 = group(
-      statusPill(560, -36, b1Flip, 'Inline Execute buttons inflate cards', 'Pruned CTAs · added descriptions', null, theme, b1FlipP, null) +
-      path(`M${center(review)} 74V${appHeight - 20}`, dottedCol, 1, 'stroke-dasharray="2 4"') +
-      oldHatches +
-      ghosts +
-      frames +
-      vCaliperTick(review.x + review.w + 13, review.y, review.y + review.h, dimTag, red),
+function renderAct2(t) {
+  if (t < 3.90 || t >= 19.80) return '';
+
+  // Choreography (slow, calm, deliberate)
+  const w1 = quart(t, 5.40, 1.40);            // Color -> Monochrome schematic
+  const navP = quart(t, 7.35, 1.60);          // Beat 1: 52px -> 176px grouped nav
+  const sideCollapseP = quart(t, 11.15, 1.60);// Beat 2: 232px -> 0px sidebar
+  const chartsOutP = easeOut(t, 14.55, 0.85); // Beat 3: legacy charts exit
+  const w2 = quart(t, 17.70, 1.15);           // Monochrome schematic -> Full color
+
+  const railW = mix(52, 176, navP);
+  const sideW = mix(232, 0, sideCollapseP);
+  const mainX = railW + sideW;
+
+  const schLeft = t < 17.70 ? 0 : mix(0, APP_W, w2);
+  const schRight = t < 6.80 ? mix(0, APP_W, w1) : APP_W;
+  const schW = Math.max(0, schRight - schLeft);
+
+  // Spotlight dimming (inactive linework drops to 0.24)
+  const b1 = env(t, 6.80, 7.20, 10.20, 10.60);
+  const b2 = env(t, 10.60, 11.00, 13.80, 14.20);
+  const b3 = env(t, 14.20, 14.60, 17.30, 17.70);
+  const anyBeat = clamp(b1 + b2 + b3);
+  const baseDim = 1 - 0.76 * anyBeat;
+
+  const dimsSch = {
+    top: baseDim,
+    nav: clamp(baseDim + 0.76 * b1 + 0.42 * b2),
+    side: clamp(baseDim + 0.76 * b2),
+    main: clamp(baseDim + 0.76 * b3)
+  };
+  const dimsCol = { top: 1, nav: 1, side: 1, main: 1 };
+  const state = { railW, sideW, navP, sideCollapseP, chartsOutP, t };
+
+  // Subtle camera breath (zero jitter, returns cleanly to 1.00)
+  const zoomIn = easeIO(t, 6.80, 1.10);
+  const zoomOut = easeIO(t, 17.50, 1.00);
+  const scale = 1.09 + 0.035 * zoomIn * (1 - zoomOut);
+
+  // CAD Redlines & Status Pills (0% during Before hold and settled After hold)
+  const outerHudOp = env(t, 5.40, 5.75, 18.60, 18.90);
+  let redlines = '';
+
+  if (outerHudOp > 0.01) {
+    redlines += grp(
+      // Keep status bar clear of schematic top edge
+    txt(0, -14, `${APP_W} × ${APP_H}   SCHEMATIC`, 10.5, '#52525B', 600, MONO, 'letter-spacing="0.06em"') +
+      txt(APP_W, -14, `MERIDIAN · SAAS WORKSPACE`, 10.5, '#52525B', 500, MONO, 'text-anchor="end" letter-spacing="0.06em"'),
+      outerHudOp
+    );
+  }
+
+  // Beat 1 Redline: Grouped Navigation (6.80..10.60s)
+  if (b1 > 0.01) {
+    const flipped = t >= 8.35;
+    const flipP = (t >= 8.20 && t <= 8.50) ? (t - 8.20) / 0.30 : null;
+    redlines += grp(
+      renderStatusBar(APP_W / 2, -52, flipped, 'ICON-ONLY RAIL · 52PX', 'GROUPED WORKSTREAMS · 176PX', flipP) +
+      rect(0, 52, railW, APP_H - 52, 'none', RED, 'stroke-width="1.3" stroke-dasharray="4 3"') +
+      cornerDots(0, 52, railW, APP_H - 52, RED, 5.5) +
+      // Dimension caliper below expanded rail (keeps MERIDIAN header unoccluded)
+      line(0, APP_H + 18, railW, APP_H + 18, RED, 1.3) +
+      line(0, APP_H + 12, 0, APP_H + 24, RED, 1.3) +
+      line(railW, APP_H + 12, railW, APP_H + 24, RED, 1.3) +
+      rect(railW / 2 - 42, APP_H + 28, 84, 20, PAPER, RED, 'stroke-width="1"') +
+      txt(railW / 2, APP_H + 41.5, `${Math.round(railW)}PX`, 10, RED, 700, MONO, 'text-anchor="middle"') +
+      // Margin callout
+      line(-46, 174, 0, 174, RED, 1, 'stroke-dasharray="2 3"') +
+      txt(-54, 178, '01 NAV', 10, RED, 700, MONO, 'text-anchor="end"'),
       b1
     );
   }
 
-  // Beat 2: Left-Gutter Step Badges (7.05..10.35s)
-  const b2 = envelope(t, 7.05, 7.45, 9.80, 10.35);
-  let beat2 = '';
-  if (b2 > 0.005) {
-    const [, review, ship, revise] = cards;
-    const railDraw = easeOutCubic(t, 7.05, 0.50);
-    const hatchOp = envelope(t, 7.08, 7.45, 8.75, 9.20);
-    const badgeAlpha = easeOutCubic(t, 7.55, 0.35);
-    const b2Flip = t >= 8.20;
-    const b2FlipP = (t >= 8.15 && t <= 8.50) ? (t - 8.15) / 0.35 : null;
-    beat2 = group(
-      statusPill(560, -36, b2Flip, 'No scan numbering on workflow steps', 'Left-gutter 16px metric with badges 1–3', null, theme, b2FlipP, null) +
-      (hatchOp > 0.005 ? group(
-        box(review.x - 50, review.y, 44, ship.y + 52 - review.y, 6, 'url(#redHatch)', red, 'stroke-width="1" stroke-dasharray="3 3"') +
-        cornerDots(review.x - 50, review.y, 44, ship.y + 52 - review.y, red, 3.8),
+  // Beat 2 Redline: Reclaim 232px Sidebar (10.60..14.20s)
+  if (b2 > 0.01) {
+    const flipped = t >= 12.15;
+    const flipP = (t >= 12.00 && t <= 12.30) ? (t - 12.00) / 0.30 : null;
+    const hatchW = Math.max(sideW, 232);
+    const hatchOp = env(t, 10.65, 11.00, 12.50, 12.90);
+    redlines += grp(
+      renderStatusBar(APP_W / 2, -52, flipped, 'DOUBLE SIDEBAR CROWDS CANVAS', 'REMOVED PINNED PANEL · +232PX CANVAS', flipP) +
+      (hatchOp > 0.01 ? grp(
+        rect(railW, 52, hatchW, APP_H - 52, 'url(#cad-hatch)', RED, 'stroke-width="1.2" stroke-dasharray="3 3"') +
+        cornerDots(railW, 52, hatchW, APP_H - 52, RED, 5.5),
         hatchOp
       ) : '') +
-      path(`M${review.x - 31} ${review.y - 14}V${mix(review.y - 14, ship.y + 62, railDraw)}`, red, 1.15, 'stroke-dasharray="4 3"') +
-      (badgeAlpha > 0.005 ? group(
-        [review, ship, revise].map(c =>
-          box(c.x - 46, c.y + 15, 30, 30, 8, 'none', red, 'stroke-width="1.2"') +
-          cornerDots(c.x - 46, c.y + 15, 30, 30, red, 3.5)
-        ).join('') +
-        hGapTick(review.x - 16, review.x, review.y + 55, '16px', red),
-        badgeAlpha
-      ) : ''),
+      rect(railW + 22, 410, 188, 28, PAPER, RED, 'stroke-width="1"') +
+      txt(railW + 116, 428, '+232PX RECLAIMED', 10.5, RED, 700, MONO, 'text-anchor="middle" letter-spacing="0.04em"'),
       b2
     );
   }
 
-  // Beat 3: Branch Outcome Labels (10.35..13.65s)
-  const b3 = envelope(t, 10.35, 10.75, 13.05, 13.65);
-  let beat3 = '';
-  if (b3 > 0.005) {
-    const [, review, ship, revise] = cards;
-    const hDraw = easeOutCubic(t, 10.35, 0.50);
-    const cxMid = center(review);
-    const yMid = ship.y - 30.5;
-    const forkHatch = envelope(t, 10.38, 10.75, 11.15, 11.55);
-    const pillAlpha = easeOutCubic(t, 10.85, 0.35);
-    const b3Flip = t >= 11.55;
-    const b3FlipP = (t >= 11.50 && t <= 11.85) ? (t - 11.50) / 0.35 : null;
-    beat3 = group(
-      statusPill(560, -36, b3Flip, 'Unlabeled binary fork connectors', 'Added Approved & Changes needed pills', null, theme, b3FlipP, null) +
-      (forkHatch > 0.005 ? group(
-        box(center(ship) - 70, ship.y - 49, center(revise) - center(ship) + 140, 38, 8, 'url(#redHatch)', red, 'stroke-width="1" stroke-dasharray="3 3"'),
-        forkHatch
+  // Beat 3 Redline: 3-Tier Home Hierarchy (14.20..17.70s)
+  if (b3 > 0.01) {
+    const flipped = t >= 15.65;
+    const flipP = (t >= 15.50 && t <= 15.80) ? (t - 15.50) / 0.30 : null;
+    const hx = mainX + 28;
+    const hw = APP_W - hx - 28;
+    const oldHatch = env(t, 14.25, 14.55, 15.05, 15.35);
+
+    const tiers = [
+      { y: 102, h: 94, lbl: '01 SUMMARY', p: quart(t, 15.00, 0.70) },
+      { y: 218, h: 304, lbl: '02 WORK', p: quart(t, 15.22, 0.70) },
+      { y: 544, h: 152, lbl: '03 TRENDS', p: quart(t, 15.44, 0.70) }
+    ];
+
+    redlines += grp(
+      renderStatusBar(APP_W / 2, -52, flipped, '4 COMPETING DASHBOARD CHARTS', 'HOME: SUMMARY → WORK → TRENDS', flipP) +
+      (oldHatch > 0.01 ? grp(
+        rect(mainX + 20, 72, APP_W - mainX - 40, APP_H - 94, 'url(#cad-hatch)', RED, 'stroke-width="1.2" stroke-dasharray="3 3"'),
+        oldHatch
       ) : '') +
-      path(`M${mix(cxMid, center(ship) - 70, hDraw)} ${yMid - 17}H${mix(cxMid, center(revise) + 84, hDraw)}`, red, 1.15, 'stroke-dasharray="4 3" opacity="0.65"') +
-      (pillAlpha > 0.005 ? group(
-        routes.map((route, i) => {
-          const c = cards[i + 2];
-          const px = center(c) - route.w / 2;
-          const py = c.y - 43;
-          return box(px, py, route.w, 25, 12, 'none', red, 'stroke-width="1.2"') +
-            cornerDots(px, py, route.w, 25, red, 3.5);
-        }).join('') +
-        box(476, yMid - 46, 168, 22, 4, labelBg, red, 'stroke-width="1"') +
-        text(560, yMid - 31, 'Explicit decision paths', 10, red, 600, 'text-anchor="middle"'),
-        pillAlpha
-      ) : ''),
+      tiers.map(tr => {
+        if (tr.p <= 0.05) return '';
+        const ym = tr.y + tr.h / 2;
+        return grp(
+          rect(hx, tr.y, hw, tr.h, 'none', RED, 'stroke-width="1.1" stroke-dasharray="3 3" opacity="0.72"') +
+          cornerDots(hx, tr.y, hw, tr.h, RED, 4.5) +
+          line(hx + hw, ym, hx + hw + 28, ym, RED, 1.1, 'stroke-dasharray="2 3"') +
+          rect(hx + hw + 28, ym - 12, 92, 24, PAPER, RED, 'stroke-width="1"') +
+          txt(hx + hw + 74, ym + 3.5, tr.lbl, 9.5, RED, 700, MONO, 'text-anchor="middle" letter-spacing="0.04em"'),
+          tr.p
+        );
+      }).join(''),
       b3
     );
   }
 
-  // Wipe 1 & Wipe 2 CAD scanner lines + palette reveal pill
-  let wipe1Line = '';
-  if (t >= 1.60 && t <= 3.05) {
-    const wx = mix(0, appWidth, easeInOutQuart(t, 1.60, 1.35));
-    const lop = envelope(t, 1.60, 1.72, 2.82, 3.05);
-    wipe1Line = grpWipe(wx, lop);
+  // Scanner wipe lines
+  let wipeLine = '';
+  if (t >= 5.40 && t <= 6.85) {
+    wipeLine = grpWipeLine(mix(0, APP_W, w1), env(t, 5.40, 5.52, 6.68, 6.85));
+  } else if (t >= 17.70 && t <= 18.92) {
+    wipeLine = grpWipeLine(mix(0, APP_W, w2), env(t, 17.70, 17.82, 18.74, 18.92));
   }
 
-  let wipe2Line = '';
-  if (t >= 13.65 && t <= 15.15) {
-    const wx = mix(0, appWidth, easeInOutQuart(t, 13.65, 1.40));
-    const lop = envelope(t, 13.65, 13.78, 14.92, 15.15);
-    wipe2Line = grpWipe(wx, lop);
-  }
-
-  const w2PillOp = envelope(t, 13.70, 14.00, 14.85, 15.20);
-  const wipe2Pill = w2PillOp > 0.005 ? group(
-    statusPill(560, -36, true, '', 'Warm sage & forest emerald palette', ['#f5f6ef', '#e1efdd', '#17362e'], theme, null, null),
-    w2PillOp
-  ) : '';
-
-  return outer + beat1 + beat2 + beat3 + wipe1Line + wipe2Line + wipe2Pill;
+  return rect(0, 0, W, H, PAPER) +
+    '<rect width="1920" height="1080" fill="url(#paper-grid)"/>' +
+    `<g transform="translate(960 524) scale(${rd(scale)}) translate(${-APP_W / 2} ${-APP_H / 2})">` +
+      '<g clip-path="url(#app-clip)">' +
+        renderSaasLayer(saasPalette(false), state, dimsCol) +
+        (schW > 0.5 ? `<g clip-path="url(#sch-clip)" data-w="${rd(schW)}">${renderSaasLayer(saasPalette(true), state, dimsSch)}</g>` : '') +
+      '</g>' +
+      // Replace clip rect dynamically via inline clipPath below
+      rect(0, 0, APP_W, APP_H, 'none', '#18181B', 'stroke-width="1.2"') +
+      cornerDots(0, 0, APP_W, APP_H, '#18181B', 7) +
+      redlines +
+      wipeLine +
+    '</g>';
 }
 
-function grpWipe(wx, opacity) {
-  return group(
-    path(`M${rounded(wx)} -14V${appHeight + 14}`, red, 1.75) +
-    `<circle cx="${rounded(wx)}" cy="-14" r="2.8" fill="${red}"/><circle cx="${rounded(wx)}" cy="${appHeight + 14}" r="2.8" fill="${red}"/>`,
-    opacity
+// ============================================================================
+// ACT 3 (19.80 -> 23.50s): VOID DARK · EDITORIAL END-CARD
+// ============================================================================
+function renderAct3(t) {
+  if (t < 19.80) return '';
+  const op = easeOut(t, 19.80, 0.25);
+  const heroP = easeOut(t, 19.88, 0.50);
+  const subP = easeOut(t, 20.22, 0.45);
+  const tagsP = easeOut(t, 20.52, 0.45);
+  const cmdP = easeOut(t, 20.82, 0.45);
+
+  const fx = 300, fy = 220, fw = 1320, fh = 600;
+
+  const modeTag = (x, label, bg, fg, border, dotCol, p) => grp(
+    rect(x, 536, 260, 44, bg, border, 'stroke-width="1"') +
+    rect(x + 16, 553, 10, 10, dotCol) +
+    txt(x + 36, 562.5, label, 11.5, fg, 600, MONO, 'letter-spacing="0.06em"'),
+    p,
+    `translate(0 ${rd(mix(8, 0, p))})`
+  );
+
+  return grp(
+    rect(0, 0, W, H, VOID) +
+    '<rect width="1920" height="1080" fill="url(#void-grid)"/>' +
+    line(0, fy, W, fy, 'rgba(255,255,255,0.06)', 1) +
+    line(0, fy + fh, W, fy + fh, 'rgba(255,255,255,0.06)', 1) +
+    line(fx, 0, fx, H - 44, 'rgba(255,255,255,0.06)', 1) +
+    line(fx + fw, 0, fx + fw, H - 44, 'rgba(255,255,255,0.06)', 1) +
+    frame4Dot(fx, fy, fw, fh, '#27272A', CYAN, 7, 'rgba(9,9,11,0.72)') +
+    txt(fx + 28, fy + 38, '[OPEN SOURCE · MIT · V2.5.0]', 11, '#71717A', 500, MONO, 'letter-spacing="0.08em"') +
+    txt(fx + fw - 28, fy + 38, '1920×1080 · 60FPS', 11, CYAN, 500, MONO, 'text-anchor="end" letter-spacing="0.08em"') +
+
+    grp(
+      `<text x="960" y="422" font-size="80" font-weight="700" text-anchor="middle" letter-spacing="-0.035em" font-family='${DISPLAY}'><tspan fill="${CYAN}">/</tspan><tspan fill="#FFFFFF">ux-redesign-video-skill</tspan></text>`,
+      heroP,
+      `translate(0 ${rd(mix(12, 0, heroP))})`
+    ) +
+    grp(
+      txt(960, 480, 'Before & after UI → deterministic 60fps redesign video.', 27, '#CBD5E1', 400, DISPLAY, 'text-anchor="middle" letter-spacing="-0.015em"'),
+      subP
+    ) +
+
+    modeTag(550, 'MINIMAL BLUEPRINT', '#111115', '#F4F4F5', '#3F3F46', CYAN, tagsP) +
+    modeTag(830, 'ANNOTATED PILLS', '#111115', '#F4F4F5', '#3F3F46', '#F4F4F5', tagsP) +
+    modeTag(1110, 'SCHEMATIC REDLINE', PAPER, INK, RED, RED, tagsP) +
+
+    grp(
+      frame4Dot(620, 628, 680, 58, '#3F3F46', CYAN, 5, '#0F1014') +
+      txt(960, 663, 'npx skills add chriszyu/ux-redesign-video-skill', 15, '#F4F4F5', 500, MONO, 'text-anchor="middle" letter-spacing="0.01em"') +
+      txt(960, 742, 'GITHUB.COM/CHRISZYU/UX-REDESIGN-VIDEO-SKILL', 13, CYAN, 600, MONO, 'text-anchor="middle" letter-spacing="0.09em"') +
+      txt(960, 774, 'CLAUDE CODE · CODEX · ANTIGRAVITY · CURSOR · GEMINI', 10.5, '#71717A', 500, MONO, 'text-anchor="middle" letter-spacing="0.08em"'),
+      cmdP
+    ),
+    op
   );
 }
 
-function renderSceneLayer(pal, suffix, cards, btnOutP, descInP, stepPs, routePs, routes, dims) {
-  return appChrome(pal, suffix, dims.header) +
-    links(cards, pal, dims.topLink, dims.forkLink) +
-    cards.map((c, i) => cardFace(c, c.p, btnOutP, descInP, pal, dims.cards[i])).join('') +
-    cards.slice(1).map((c, i) => stepBadge(i + 1, c, stepPs[i], pal, dims.badges)).join('') +
-    routes.map((r, i) => routePill(r, cards[i + 2], routePs[i], pal, dims.routes)).join('');
-}
-
-function renderAppSvg(seconds, model, theme = 'dark', mode = 'minimal') {
-  const activeMode = mode === 'annotated' || mode === 'schematic' ? mode : 'minimal';
-  const totalDur = durationForMode(activeMode);
-  const t = Math.max(0, Math.min(totalDur, seconds));
-  const routes = model.after.routes;
-
-  if (activeMode === 'schematic') {
-    const cards = model.after.cards.map((target, index) => {
-      const source = model.before.cards[index];
-      const p = easeInOutQuart(t, 3.45 + index * 0.16, 1.85);
-      return {
-        ...target,
-        action: source.action,
-        p,
-        x: mix(source.x, target.x, p),
-        y: mix(source.y, target.y, p),
-        w: mix(source.w, target.w, p),
-        h: mix(source.h, target.h, p),
-        radius: mix(source.radius, target.radius, p)
-      };
-    });
-
-    const btnOutP = easeOutCubic(t, 3.35, 0.80);
-    const descInP = easeOutCubic(t, 4.45, 0.90);
-    const stepPs = [0, 1, 2].map(i => spring(t, 7.65 + i * 0.22, 0.85, 0.04));
-    const routePs = [0, 1].map(i => spring(t, 10.95 + i * 0.24, 0.88, 0.04));
-
-    // Spotlight dimming: soften inactive linework to 0.28 while spotlighting active beat elements
-    const s1 = envelope(t, 2.95, 3.35, 6.65, 7.05);
-    const s2 = envelope(t, 7.05, 7.45, 9.95, 10.35);
-    const s3 = envelope(t, 10.35, 10.75, 13.25, 13.65);
-    const anySpot = clamp01(s1 + s2 + s3);
-    const base = 1 - 0.72 * anySpot;
-    const dimsSch = {
-      header: base,
-      topLink: clamp01(base + 0.72 * s1 + 0.35 * s2),
-      forkLink: clamp01(base + 0.72 * s1 + 0.72 * s3),
-      cards: [
-        clamp01(base + 0.72 * s1),
-        clamp01(base + 0.72 * s1 + 0.55 * s2),
-        clamp01(base + 0.72 * s1 + 0.55 * s2 + 0.65 * s3),
-        clamp01(base + 0.72 * s1 + 0.55 * s2 + 0.65 * s3)
-      ],
-      badges: clamp01(base + 0.72 * s2),
-      routes: clamp01(base + 0.72 * s3)
-    };
-    const fullDims = { header: 1, topLink: 1, forkLink: 1, cards: [1, 1, 1, 1], badges: 1, routes: 1 };
-
-    const w1 = easeInOutQuart(t, 1.60, 1.35);
-    const w2 = easeInOutQuart(t, 13.65, 1.40);
-    const schLeft = t < 13.65 ? 0 : mix(0, appWidth, w2);
-    const schRight = t < 2.95 ? mix(0, appWidth, w1) : appWidth;
-    const schW = Math.max(0, schRight - schLeft);
-
-    const palColor = paletteFor('color');
-    const palSch = paletteFor('schematic');
-    const isExactBefore = t <= 0.001;
-    const isSettledAfter = t >= 15.20;
-    const bezel = theme === 'dark' ? 'rgba(255, 255, 255, 0.14)' : 'rgba(43, 46, 53, 0.16)';
-
-    const colorMarkup = renderSceneLayer(palColor, 'col', cards, btnOutP, descInP, stepPs, routePs, routes, fullDims);
-    const schMarkup = schW > 0.5 ? renderSceneLayer(palSch, 'sch', cards, btnOutP, descInP, stepPs, routePs, routes, dimsSch) : '';
-    const hud = isExactBefore || isSettledAfter ? '' : schematicRedlineOverlay(t, cards, model.before.cards, routes, theme);
-
-    return `<svg xmlns="http://www.w3.org/2000/svg" width="${appWidth}" height="${appHeight}" viewBox="-80 -48 ${appWidth + 160} ${appHeight + 96}" overflow="visible" font-family='${sans}'>` +
-      `<defs>` +
-        `<clipPath id="sch-clip"><rect x="${rounded(schLeft)}" y="0" width="${rounded(schW)}" height="${appHeight}"/></clipPath>` +
-        `<pattern id="redHatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">` +
-          `<line x1="0" y1="0" x2="0" y2="8" stroke="rgba(200, 62, 59, 0.24)" stroke-width="1.4"/>` +
-        `</pattern>` +
-      `</defs>` +
-      `<g clip-path="url(#app-viewport-col)">` +
-        colorMarkup +
-        (schW > 0.5 ? `<g clip-path="url(#sch-clip)">${schMarkup}</g>` : '') +
-      `</g>` +
-      box(0.5, 0.5, appWidth - 1, appHeight - 1, 16, 'none', bezel, 'stroke-width="1"') +
-      hud +
-      `</svg>`;
-  }
-
-  // Modes 1 & 2: minimal & annotated (14.8s, slower 3-beat progression)
-  const palColor = paletteFor('color');
-  const cards = model.after.cards.map((target, index) => {
-    const source = model.before.cards[index];
-    const p = easeInOutQuart(t, 2.20 + index * 0.16, 1.85);
-    return {
-      ...target,
-      action: source.action,
-      p,
-      x: mix(source.x, target.x, p),
-      y: mix(source.y, target.y, p),
-      w: mix(source.w, target.w, p),
-      h: mix(source.h, target.h, p),
-      radius: mix(source.radius, target.radius, p)
-    };
-  });
-
-  const btnOutP = easeOutCubic(t, 2.15, 0.80);
-  const descInP = easeOutCubic(t, 3.30, 0.90);
-  const stepPs = [0, 1, 2].map(i => spring(t, 6.25 + i * 0.24, 0.85, 0.04));
-  const routePs = [0, 1].map(i => spring(t, 9.55 + i * 0.25, 0.88, 0.04));
-
-  const isExactBefore = t <= 0.001;
-  const isSettledAfter = t >= 12.35;
-  const fullDims = { header: 1, topLink: 1, forkLink: 1, cards: [1, 1, 1, 1], badges: 1, routes: 1 };
-
-  const interior = isExactBefore
-    ? appChrome(palColor, 'std', 1) + links(model.before.cards, palColor, 1, 1) + model.before.cards.map(c => cardFace(c, 0, 0, 0, palColor)).join('')
-    : renderSceneLayer(palColor, 'std', cards, btnOutP, descInP, stepPs, routePs, routes, fullDims);
-
-  const hud = isExactBefore || isSettledAfter ? '' : blueprintOverlay(t, cards, model.before.cards, routes, theme, activeMode);
-  const bezel = theme === 'light' ? 'rgba(15, 23, 42, 0.10)' : 'rgba(255, 255, 255, 0.13)';
-
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${appWidth}" height="${appHeight}" viewBox="-80 -48 ${appWidth + 160} ${appHeight + 96}" overflow="visible" font-family='${sans}'>` +
-    `<g clip-path="url(#app-viewport-std)">${interior}</g>` +
-    box(0.5, 0.5, appWidth - 1, appHeight - 1, 16, 'none', bezel, 'stroke-width="1"') +
-    hud +
-    `</svg>`;
-}
-
-function cameraTransformAt(seconds, mode = 'minimal') {
-  const activeMode = mode === 'annotated' || mode === 'schematic' ? mode : 'minimal';
-  const totalDur = durationForMode(activeMode);
-  const t = Math.max(0, Math.min(totalDur, seconds));
-  if (activeMode === 'schematic') {
-    const zoomIn = easeInOutCubic(t, 2.85, 1.30);
-    const zoomOut = easeInOutCubic(t, 13.65, 1.15);
-    const forkDrift = easeInOutCubic(t, 10.35, 0.90);
-    const zoom = 1 + 0.065 * zoomIn * (1 - zoomOut);
-    const shiftY = (-8 * zoomIn - 8 * forkDrift) * (1 - zoomOut);
-    return { scale: rounded(baseScale * zoom), shiftY: rounded(shiftY) };
-  }
-  const zoomIn = easeInOutCubic(t, 1.65, 1.35);
-  const zoomOut = easeInOutCubic(t, 11.45, 0.95);
-  const forkDrift = easeInOutCubic(t, 9.00, 0.90);
-  const zoom = 1 + 0.07 * zoomIn * (1 - zoomOut);
-  const shiftY = (-10 * zoomIn - 8 * forkDrift) * (1 - zoomOut);
-  return { scale: rounded(baseScale * zoom), shiftY: rounded(shiftY) };
-}
-
-function stageStyles() {
-  return `
-    :root {
-      --bg-base: #0a0f0d;
-      --bg-glow: #172721;
-      --dot-color: rgba(190, 235, 214, 0.13);
-      --win-shadow: 0 36px 96px rgba(0, 0, 0, 0.68), 0 12px 30px rgba(0, 0, 0, 0.42), 0 0 0 1px rgba(255, 255, 255, 0.05);
-      --ui-bg: rgba(14, 21, 18, 0.78);
-      --ui-border: rgba(190, 235, 214, 0.16);
-      --ui-text: #e6f2ec;
-    }
-    [data-theme="light"] {
-      --bg-base: #f2f4f2;
-      --bg-glow: #ffffff;
-      --dot-color: rgba(23, 54, 46, 0.10);
-      --win-shadow: 0 32px 84px rgba(15, 23, 42, 0.14), 0 8px 22px rgba(15, 23, 42, 0.07);
-      --ui-bg: rgba(255, 255, 255, 0.88);
-      --ui-border: rgba(23, 54, 46, 0.14);
-      --ui-text: #17362e;
-    }
-    [data-theme="paper"] {
-      --bg-base: #efece5;
-      --bg-glow: #f9f7f1;
-      --dot-color: rgba(43, 46, 53, 0.12);
-      --win-shadow: 0 28px 72px rgba(34, 32, 26, 0.14), 0 8px 20px rgba(34, 32, 26, 0.08);
-      --ui-bg: rgba(250, 248, 242, 0.90);
-      --ui-border: rgba(43, 46, 53, 0.14);
-      --ui-text: #2a2d34;
-    }
-    * { box-sizing: border-box; }
-    html, body { margin: 0; padding: 0; width: 100%; height: 100%; }
-    body {
-      background: var(--bg-base);
-      color: var(--ui-text);
-      font-family: ${sans};
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-    }
-    body.preview { padding: 20px; gap: 14px; }
-    .stage {
-      position: relative;
-      width: ${width}px;
-      height: ${height}px;
-      background: radial-gradient(ellipse 68% 64% at 50% 48%, var(--bg-glow) 0%, var(--bg-base) 78%);
-      overflow: hidden;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-    body.preview .stage {
-      width: min(100%, calc((100svh - 108px) * 16 / 9));
-      height: auto;
-      aspect-ratio: 16 / 9;
-      border-radius: 14px;
-      border: 1px solid var(--ui-border);
-    }
-    .stage::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background-image: radial-gradient(circle, var(--dot-color) 1.05px, transparent 1.05px);
-      background-size: 24px 24px;
-      mask-image: radial-gradient(ellipse 84% 82% at 50% 50%, #000 45%, transparent 100%);
-      -webkit-mask-image: radial-gradient(ellipse 84% 82% at 50% 50%, #000 45%, transparent 100%);
-      pointer-events: none;
-    }
-    .camera {
-      position: relative;
-      width: ${appWidth}px;
-      height: ${appHeight}px;
-      transform-origin: center center;
-      will-change: transform;
-    }
-    .app-shadow {
-      position: absolute;
-      inset: 0;
-      border-radius: 16px;
-      box-shadow: var(--win-shadow);
-      pointer-events: none;
-    }
-    .scene-host {
-      position: absolute;
-      left: -80px;
-      top: -48px;
-      width: ${appWidth + 160}px;
-      height: ${appHeight + 96}px;
-    }
-    .scene-host svg { display: block; width: 100%; height: 100%; overflow: visible; }
-    .controls {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      width: min(100%, calc((100svh - 108px) * 16 / 9));
-      padding: 10px 14px;
-      border-radius: 12px;
-      background: var(--ui-bg);
-      border: 1px solid var(--ui-border);
-      backdrop-filter: blur(12px);
-    }
-    body.export .controls { display: none; }
-    button {
-      appearance: none;
-      border: 1px solid var(--ui-border);
-      background: transparent;
-      color: var(--ui-text);
-      font: 600 13px/1 ${sans};
-      padding: 8px 13px;
-      border-radius: 8px;
-      cursor: pointer;
-    }
-    button:hover { background: rgba(127, 180, 155, 0.12); }
-    input[type="range"] { flex: 1; min-width: 0; accent-color: #4ea882; cursor: pointer; }
-    output { width: 64px; text-align: right; font: 500 12px/1 ${mono}; opacity: 0.85; }
-  `;
-}
-
-function sourceSvg(state, after) {
-  const pal = paletteFor('color');
-  const cards = state.cards;
-  const routes = state.routes || [];
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${appWidth}" height="${appHeight}" viewBox="0 0 ${appWidth} ${appHeight}">` +
-    `<g clip-path="url(#app-viewport-src)" font-family='${sans}'>` +
-    appChrome(pal, 'src', 1) + links(cards, pal, 1, 1) + cards.map(c => cardFace(c, +after, +after, +after, pal)).join('') +
-    (after ? cards.slice(1).map((c, i) => stepBadge(i + 1, c, 1, pal)).join('') : '') +
-    (after ? routes.map((r, i) => routePill(r, cards[i + 2], 1, pal)).join('') : '') +
-    `</g>${box(0.5, 0.5, appWidth - 1, appHeight - 1, 16, 'none', '#c7d0c2')}</svg>`;
-}
-
-const relayModel = {
-  "before": {
-    "cards": [
-      {"id":"trigger","title":"Release requested","x":424,"y":103,"w":272,"h":77,"radius":7},
-      {"id":"review","title":"Review release","action":"Configure","x":424,"y":235,"w":272,"h":90,"radius":7},
-      {"id":"ship","title":"Deploy release","action":"Edit","x":150,"y":410,"w":272,"h":90,"radius":7},
-      {"id":"revise","title":"Return to author","action":"Edit","x":698,"y":410,"w":272,"h":90,"radius":7}
-    ],
-    "routes": []
-  },
-  "after": {
-    "cards": [
-      {"id":"trigger","title":"Release requested","description":"Start when a release is submitted","x":387,"y":99,"w":346,"h":61,"radius":12},
-      {"id":"review","title":"Review release","description":"Check scope and release readiness","x":387,"y":206,"w":346,"h":61,"radius":12},
-      {"id":"ship","title":"Deploy release","description":"Send the release to production","x":113,"y":381,"w":346,"h":61,"radius":12},
-      {"id":"revise","title":"Return to author","description":"Request changes before deployment","x":661,"y":381,"w":346,"h":61,"radius":12}
-    ],
-    "routes": [
-      {"title":"Approved","w":92},
-      {"title":"Changes needed","w":126}
-    ]
-  }
-};
-const TRAILER_DUR = 23.5;
-
-const tClamp = (v, lo = 0, hi = 1) => Math.max(lo, Math.min(hi, v));
-const tMix = (a, b, p) => a + (b - a) * p;
-const tEaseOut = (t, s, d) => {
-  const x = tClamp((t - s) / d);
-  return 1 - Math.pow(1 - x, 3);
-};
-const tEaseIO = (t, s, d) => {
-  const x = tClamp((t - s) / d);
-  return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
-};
-const tQuart = (t, s, d) => {
-  const x = tClamp((t - s) / d);
-  return x < 0.5 ? 8 * x * x * x * x : 1 - Math.pow(-2 * x + 2, 4) / 2;
-};
-const tEnv = (t, i0, i1, o0, o1) => tEaseOut(t, i0, i1 - i0) * (1 - tEaseIO(t, o0, o1 - o0));
-const tSpring = (t, s, d = 0.72, over = 0.05) => {
-  const x = tClamp((t - s) / d);
-  if (x === 0 || x === 1) return x;
-  return 1 - Math.exp(-7 * x) * (1 + (1 - x) * over * 3) * Math.cos(x * Math.PI * 2);
-};
-
-// Namespace SVG IDs per embedded live card so 3 Relay instances never collide
-function scopeSvgIds(svgMarkup, prefix) {
-  return svgMarkup
-    .replace(/\bid="([^"]+)"/g, (_, id) => `id="${prefix}${id}"`)
-    .replace(/url\(#([^)]+)\)/g, (_, id) => `url(#${prefix}${id})`)
-    .replace(/href="#([^"]+)"/g, (_, id) => `href="#${prefix}${id}"`);
-}
-
-function renderPromptBox({
-  eyebrow = '',
-  cmd = '/ux-redesign-video-skill',
-  body = '',
-  chips = [],
-  cmdP = 1,
-  bodyP = 1,
-  cursorAt = null,
-  clickP = 0,
-  rippleP = 0,
-  caretOn = true
-}) {
-  const bx = -540, by = -112, bw = 1080, bh = 224;
-  const typedCmd = cmd.slice(0, Math.floor(cmd.length * cmdP));
-  const typedBody = body.slice(0, Math.floor(body.length * bodyP));
-  const showCaret = caretOn && ((Math.floor(performance.now() * 0.002) % 2 === 0) || bodyP < 1);
-  const caretText = bodyP >= 1 ? (typedBody.length ? '' : '') : '|';
-  const btnScale = 1 - 0.14 * clickP;
-  const btnCx = 468, btnCy = 4;
-
-  const chipsMarkup = chips.map((ch, idx) => {
-    const p = tClamp((bodyP - 0.65 - idx * 0.12) * 3.5);
-    if (p <= 0.01) return '';
-    const cx = bx + 38 + idx * 142;
-    const cy = by + 162;
-    return `<g opacity="${rounded(p)}" transform="translate(0 ${rounded(mix(6, 0, p))})">` +
-      `<rect x="${cx}" y="${cy}" width="128" height="32" rx="8" fill="#1C2029" stroke="rgba(94,234,212,0.28)" stroke-width="1"/>` +
-      `<rect x="${cx + 11}" y="${cy + 9}" width="12" height="14" rx="2" fill="none" stroke="#5EEAD4" stroke-width="1.3"/>` +
-      `<text x="${cx + 31}" y="${cy + 20.5}" fill="#CBD5E1" font-size="13" font-weight="500" font-family='${mono}'>${escape(ch)}</text>` +
-    `</g>`;
-  }).join('');
-
-  const eyeMarkup = eyebrow
-    ? `<text x="${bx + 8}" y="${by - 22}" fill="#94A3B8" font-size="22" font-weight="500" letter-spacing="-0.01em">${escape(eyebrow)}</text>`
-    : '';
-
-  const btnRipple = rippleP > 0.01 && rippleP < 0.99
-    ? `<circle cx="${btnCx}" cy="${btnCy}" r="${rounded(mix(36, 78, rippleP))}" fill="none" stroke="#5EEAD4" stroke-width="2.2" opacity="${rounded((1 - rippleP) * 0.75)}"/>`
-    : '';
-
-  const cursorMarkup = cursorAt ? `<g transform="translate(${rounded(cursorAt.x)} ${rounded(cursorAt.y)}) scale(${rounded(1 - 0.16 * clickP)})">` +
-    `<path d="M0 0 L0 38 L10 29 L19 46 L25 43 L16 26 L29 26 Z" fill="#FFFFFF" stroke="#090A0D" stroke-width="2.5" stroke-linejoin="round"/>` +
-  `</g>` : '';
-
-  return eyeMarkup +
-    `<rect x="${bx}" y="${by}" width="${bw}" height="${bh}" rx="26" fill="#13151B" stroke="rgba(255,255,255,0.14)" stroke-width="1.5"/>` +
-    `<text x="${bx + 38}" y="${by + 74}" fill="#5EEAD4" font-size="38" font-weight="600" letter-spacing="-0.02em">${escape(typedCmd)}${cmdP < 1 ? '|' : ''}</text>` +
-    `<text x="${bx + 38}" y="${by + 128}" fill="#F8FAFC" font-size="38" font-weight="500" letter-spacing="-0.02em">${escape(typedBody)}${cmdP >= 1 && bodyP < 1 ? '<tspan fill="#5EEAD4">|</tspan>' : ''}</text>` +
-    chipsMarkup +
-    btnRipple +
-    `<g transform="translate(${rounded(btnCx * (1 - btnScale))} ${rounded(btnCy * (1 - btnScale))}) scale(${rounded(btnScale)})">` +
-      `<circle cx="${btnCx}" cy="${btnCy}" r="36" fill="#F8FAFC"/>` +
-      `<path d="M${btnCx} ${btnCy + 12} V${btnCy - 12} M${btnCx - 11} ${btnCy - 2} L${btnCx} ${btnCy - 13} L${btnCx + 11} ${btnCy - 2}" fill="none" stroke="#090A0D" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>` +
-    `</g>` +
-    cursorMarkup;
-}
-
-// Act 1 (0.00 -> 3.20s): Prompt Hook + Vector Cursor Click
-function renderAct1(t) {
-  const op = 1 - tEaseIO(t, 2.86, 0.34);
-  if (op <= 0.005) return '';
-  const enterP = tSpring(t, 0.0, 0.55, 0.03);
-  const exitY = tMix(0, -780, tEaseIO(t, 2.82, 0.38));
-  const cmdP = tClamp((t - 0.18) / 0.68);
-  const bodyP = tClamp((t - 0.92) / 1.05);
-  const curMove = tEaseIO(t, 2.02, 0.58);
-  const curX = tMix(720, 476, curMove);
-  const curY = tMix(430, 12, curMove);
-  const clickP = tEnv(t, 2.60, 2.70, 2.74, 2.86);
-  const rippleP = tClamp((t - 2.66) / 0.42);
-  const scale = tMix(0.95, 1, enterP);
-
-  return `<g opacity="${rounded(op)}" transform="translate(960 ${rounded(540 + exitY)}) scale(${rounded(scale)})">` +
-    renderPromptBox({
-      eyebrow: 'Any before & after SVG, PNG, or screenshot',
-      cmd: '/ux-redesign-video-skill',
-      body: 'animate our workflow redesign',
-      chips: ['before.png', 'after.png'],
-      cmdP,
-      bodyP,
-      cursorAt: t >= 1.98 ? { x: curX, y: curY } : null,
-      clickP,
-      rippleP
-    }) +
-  `</g>`;
-}
-
-// Wrap a live Relay mode card inside a 540x304 16:9 viewport
-function renderRelayCard(x, y, w, h, label, mode, theme, localT, prefix, labelOp) {
-  const rawSvg = renderAppSvg(localT, relayModel, theme, mode);
-  const cam = cameraTransformAt(localT, mode);
-  const scoped = scopeSvgIds(rawSvg, prefix);
-  // Extract inner content & viewBox so we place it neatly inside a 1920x1080 mini-stage
-  const isPaper = theme === 'paper';
-  const stageBg = isPaper ? '#F9F7F1' : '#172721';
-  const stageBase = isPaper ? '#EFECE5' : '#0A0F0D';
-  const dotCol = isPaper ? 'rgba(43,46,53,0.12)' : 'rgba(190,235,214,0.13)';
-  const clipId = `${prefix}card-clip`;
-  const gradId = `${prefix}card-grad`;
-  const dotId = `${prefix}card-dots`;
-  const frameX = (1920 - appWidth) / 2;
-  const frameY = (1080 - appHeight) / 2;
-
-  return `<g>` +
-    `<defs>` +
-      `<clipPath id="${clipId}"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="18"/></clipPath>` +
-      `<radialGradient id="${gradId}" cx="50%" cy="48%" r="65%"><stop offset="0%" stop-color="${stageBg}"/><stop offset="100%" stop-color="${stageBase}"/></radialGradient>` +
-      `<pattern id="${dotId}" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="12" cy="12" r="1.2" fill="${dotCol}"/></pattern>` +
-    `</defs>` +
-    `<g clip-path="url(#${clipId})">` +
-      `<svg x="${x}" y="${y}" width="${w}" height="${h}" viewBox="0 0 1920 1080">` +
-        `<rect width="1920" height="1080" fill="url(#${gradId})"/>` +
-        `<rect width="1920" height="1080" fill="url(#${dotId})"/>` +
-        `<g transform="translate(960 540) translate(0 ${rounded(cam.shiftY)}) scale(${rounded(cam.scale)}) translate(${-appWidth / 2} ${-appHeight / 2})">` +
-          `<svg x="-80" y="-48" width="${appWidth + 160}" height="${appHeight + 96}" viewBox="-80 -48 ${appWidth + 160} ${appHeight + 96}" overflow="visible">` +
-            scoped.replace(/^<svg[^>]*>/, '').replace(/<\/svg>$/, '') +
-          `</svg>` +
-        `</g>` +
-      `</svg>` +
-    `</g>` +
-    `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="18" fill="none" stroke="rgba(255,255,255,0.14)" stroke-width="1.5"/>` +
-    (labelOp > 0.01 ? `<text x="${x + w / 2}" y="${y + h + 46}" fill="#F8FAFC" font-size="30" font-weight="600" text-anchor="middle" opacity="${rounded(labelOp)}">${escape(label)}</text>` : '') +
-  `</g>`;
-}
-
-// Act 2 (3.20 -> 11.40s): "One prompt. Three modes." (3-Up Reveal -> Zoom Pan Sweep)
-function renderAct2(t) {
-  if (t < 3.10 || t > 11.55) return '';
-  const actOp = tEaseOut(t, 3.15, 0.35) * (1 - tEaseIO(t, 11.15, 0.28));
-  if (actOp <= 0.005) return '';
-
-  const headlineOp = tEnv(t, 3.22, 3.60, 4.65, 5.05);
-  const headlineY = mix(22, 0, tEaseOut(t, 3.22, 0.42));
-  const cardIn = tSpring(t, 3.32, 0.72, 0.04);
-
-  // Track geometry: 3 cards at centers x = 372 (Minimal), 960 (Annotated), 1548 (Schematic)
-  const cw = 540, ch = 304, cy = 410;
-  // Camera pan & zoom keyframes
-  const zIn = tEaseIO(t, 4.70, 0.65);
-  const pan12 = tEaseIO(t, 6.70, 0.72);
-  const pan23 = tEaseIO(t, 8.80, 0.72);
-  const zDeep = tEaseIO(t, 10.75, 0.62);
-
-  const zoom = 1 + 0.84 * zIn + 1.55 * zDeep;
-  const focusX = 960 * (1 - zIn) + (372 + 588 * pan12 + 588 * pan23) * zIn;
-  const focusY = 540 * (1 - zIn) + (cy + ch / 2 + 12) * zIn;
-
-  // Driven local timestamps per live card so each plays its highlight beat while in spotlight!
-  const tMin = t < 4.70 ? 2.20 : 2.20 + tClamp((t - 4.70) / 2.20) * 5.20;
-  const tAnn = t < 6.60 ? 2.75 : 2.75 + tClamp((t - 6.60) / 2.40) * 8.15;
-  const tSch = t < 8.70 ? 2.15 : 2.15 + tClamp((t - 8.70) / 2.65) * 12.90;
-
-  const lblOp = 1 - 0.15 * zDeep;
-  const track =
-    renderRelayCard(102, cy, cw, ch, 'Minimal Blueprint', 'minimal', 'dark', tMin, 'm-', lblOp * cardIn) +
-    renderRelayCard(690, cy, cw, ch, 'Annotated Callouts', 'annotated', 'dark', tAnn, 'a-', lblOp * cardIn) +
-    renderRelayCard(1278, cy, cw, ch, 'Architectural Schematic', 'schematic', 'paper', tSch, 's-', lblOp * cardIn);
-
-  const camTransform = `translate(960 540) scale(${rounded(zoom)}) translate(${rounded(-focusX)} ${rounded(-focusY)})`;
-
-  return `<g opacity="${rounded(actOp)}">` +
-    `<g transform="${camTransform}">${track}</g>` +
-    (headlineOp > 0.005 ? `<text x="960" y="${rounded(242 + headlineY)}" font-size="68" font-weight="700" text-anchor="middle" letter-spacing="-0.03em" opacity="${rounded(headlineOp)}">` +
-      `<tspan fill="#FFFFFF">One prompt. </tspan><tspan fill="#5EEAD4">Three modes.</tspan>` +
-    `</text>` : '') +
-  `</g>`;
-}
-
-// Act 3 (11.40 -> 15.20s): Use Case 2 - Fictional Dark Ops Dashboard IA Overhaul (SENTINEL, Schematic)
-function renderAct3(t) {
-  if (t < 11.35 || t > 15.30) return '';
-  const promptWin = t >= 11.35 && t <= 12.68;
-  let markup = '';
-
-  if (promptWin) {
-    const op = tEaseOut(t, 11.40, 0.22) * (1 - tEaseIO(t, 12.42, 0.24));
-    const slideY = tMix(160, 0, tEaseOut(t, 11.40, 0.30)) - tMix(0, 620, tEaseIO(t, 12.42, 0.26));
-    const bodyP = tClamp((t - 11.55) / 0.82);
-    markup += `<g opacity="${rounded(op)}" transform="translate(960 ${rounded(540 + slideY)})">` +
-      renderPromptBox({
-        eyebrow: 'Complex nav & layout restructures',
-        cmd: '/ux-redesign-video-skill',
-        body: 'turn dashboard IA overhaul into schematic',
-        chips: ['sentinel-v1.png', 'sentinel-v2.png'],
-        cmdP: 1,
-        bodyP,
-        cursorAt: null
-      }) +
-    `</g>`;
-  }
-
-  if (t >= 12.50 && t <= 15.28) {
-    const demoOp = tEaseOut(t, 12.54, 0.24) * (1 - tEaseIO(t, 15.02, 0.22));
-    const st = t - 12.55; // local 0..2.65s
-    const w1 = tQuart(st, 0.25, 0.55); // color -> monochrome paper wipe
-    const navP = tQuart(st, 0.80, 0.65); // expand rail 52 -> 176px
-    const sideCollapseP = tQuart(st, 1.05, 0.72); // remove 230px dashboard panel
-    const w2 = tQuart(st, 1.98, 0.52); // monochrome paper -> semantic dark wipe
-
-    const appW = 1440, appH = 720;
-    const railW = mix(52, 176, navP);
-    const sideW = mix(232, 0, sideCollapseP);
-    const mainX = railW + sideW;
-    const schLeft = st < 1.98 ? 0 : mix(0, appW, w2);
-    const schRight = st < 0.80 ? mix(0, appW, w1) : appW;
-    const schW = Math.max(0, schRight - schLeft);
-
-    const spotlight = tEnv(st, 0.80, 1.00, 1.85, 2.02);
-    const dimRest = 1 - 0.74 * spotlight;
-
-    const dashLayer = (isSch, dims) => {
-      const bg = isSch ? '#FAF7F0' : '#0B0F17';
-      const surf = isSch ? '#FAF7F0' : '#121824';
-      const topBg = isSch ? '#FAF7F0' : '#0E141F';
-      const stroke = isSch ? '#52504A' : '#1E293B';
-      const fg = isSch ? '#2A2D34' : '#F1F5F9';
-      const mute = isSch ? '#78736A' : '#64748B';
-      const acc = isSch ? '#2A2D34' : '#38BDF8';
-      const barCol = isSch ? 'none' : '#0EA5E9';
-      const wTotal = appW - mainX - 32;
-      const cw = (wTotal - 18) / 2;
-
-      const topBar = `<g opacity="${rounded(dims.top)}">` +
-        box(0, 0, appW, 52, 0, topBg, stroke, 'stroke-width="1"') +
-        box(16, 13, 26, 26, 7, isSch ? 'none' : '#0EA5E9', isSch ? fg : 'none', 'stroke-width="1.2"') +
-        text(52, 31, 'SENTINEL OPS', 14, fg, 700, 'letter-spacing="0.06em"') +
-        box(210, 11, 260, 30, 6, isSch ? 'none' : '#1E293B', stroke, 'stroke-width="1"') +
-        text(226, 30, 'Search nodes, alerts, queries...', 12, mute, 500) +
-        box(appW - 140, 11, 116, 30, 6, isSch ? 'none' : '#0EA5E9', isSch ? fg : 'none', 'stroke-width="1.1"') +
-        text(appW - 82, 30, 'Run Query', 12, isSch ? fg : '#082F49', 700, 'text-anchor="middle"') +
-      `</g>`;
-
-      const groups = [
-        ['Monitor', ['Live Posture', 'Risk Overview']],
-        ['Investigate', ['Alert Queue', 'Host Timeline', 'Domain Graph']],
-        ['Configure', ['Detection Rules', 'Sensors']]
-      ];
-      const leftNav = `<g opacity="${rounded(dims.nav)}">` +
-        box(0, 52, railW, appH - 52, 0, topBg, stroke, 'stroke-width="1"') +
-        groups.map((grp, gi) => {
-          const gy = 74 + gi * (navP > 0.3 ? 132 : 60);
-          const hdr = box(14, gy, 18, 18, 4, isSch ? 'none' : (gi === 0 ? '#0EA5E9' : '#1E293B'), fg, 'stroke-width="1"') +
-            (navP > 0.25 ? text(42, gy + 13.5, grp[0], 13, fg, 700, `opacity="${rounded(clamp01((navP - 0.25) * 2))}"`) : '');
-          const items = navP > 0.45 ? grp[1].map((item, ii) =>
-            text(42, gy + 38 + ii * 24, item, 11.5, gi === 0 && ii === 0 ? acc : mute, 500, `opacity="${rounded(clamp01((navP - 0.45) * 2.2))}"`)
-          ).join('') : '';
-          return hdr + items;
-        }).join('') +
-      `</g>`;
-
-      const sidePanel = sideW > 6 ? `<g opacity="${rounded(clamp01(1 - sideCollapseP * 1.4) * dims.side)}">` +
-        box(railW, 52, sideW, appH - 52, 0, surf, stroke, 'stroke-width="1"') +
-        text(railW + 18, 84, 'Pinned Views', 14, fg, 600) +
-        box(railW + 16, 104, sideW - 32, 160, 8, bg, stroke, 'stroke-width="1"') +
-        text(railW + 30, 134, 'Cluster Health · 98%', 12, acc, 600) +
-        box(railW + 16, 282, sideW - 32, 160, 8, bg, stroke, 'stroke-width="1"') +
-        text(railW + 30, 312, 'Throughput · 4.2 Gbps', 12, fg, 600) +
-      `</g>` : '';
-
-      const cards = [
-        [mainX + 16, 70, cw, 304, 'Devices by Severity'],
-        [mainX + 34 + cw, 70, cw, 304, 'Detections Over Time'],
-        [mainX + 16, 392, cw, 310, 'Service Topology'],
-        [mainX + 34 + cw, 392, cw, 310, 'Top Anomalous Hosts']
-      ].map(([cx, cy, w, h, title], idx) => {
-        let innerChart = '';
-        if (idx === 0) {
-          innerChart = `<circle cx="${cx + w / 2}" cy="${cy + 168}" r="72" fill="none" stroke="${stroke}" stroke-width="22"/>` +
-            `<circle cx="${cx + w / 2}" cy="${cy + 168}" r="72" fill="none" stroke="${acc}" stroke-width="22" stroke-dasharray="270 185" transform="rotate(-90 ${cx + w / 2} ${cy + 168})"/>`;
-        } else if (idx === 1) {
-          innerChart = [140, 168, 125, 188, 162, 195, 150].map((bh, bi) =>
-            box(cx + 38 + bi * ((w - 86) / 6.5), cy + 258 - bh, 26, bh, 3, barCol, isSch ? fg : 'none', 'stroke-width="1"')
-          ).join('');
-        } else {
-          innerChart = [0, 1, 2, 3].map(ri =>
-            box(cx + 20, cy + 64 + ri * 54, w - 40, 40, 8, bg, stroke, 'stroke-width="1"')
-          ).join('');
-        }
-        return box(cx, cy, w, h, 10, surf, stroke, 'stroke-width="1"') +
-          text(cx + 20, cy + 32, title, 14, fg, 600) +
-          innerChart;
-      }).join('');
-
-      return box(0, 0, appW, appH, 14, bg) + topBar + sidePanel +
-        `<g opacity="${rounded(dims.main)}">${cards}</g>` + leftNav;
-    };
-
-    const camZoom = 1.13 + 0.045 * spotlight;
-    const redHatchOp = tEnv(st, 0.85, 1.05, 1.68, 1.88);
-    const wipeLineX = st >= 0.25 && st <= 0.82 ? mix(0, appW, w1) : (st >= 1.98 && st <= 2.52 ? mix(0, appW, w2) : null);
-    const pillFlip = st >= 1.30;
-
-    markup += `<g opacity="${rounded(demoOp)}">` +
-      `<rect width="1920" height="1080" fill="#EFECE5"/>` +
-      `<g transform="translate(960 548) scale(${rounded(camZoom)}) translate(${-appW / 2} ${-appH / 2})">` +
-        `<defs>` +
-          `<clipPath id="act3-app"><rect width="${appW}" height="${appH}" rx="14"/></clipPath>` +
-          `<clipPath id="act3-sch"><rect x="${rounded(schLeft)}" y="0" width="${rounded(schW)}" height="${appH}"/></clipPath>` +
-          `<pattern id="act3-hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="8" stroke="rgba(200,62,59,0.28)" stroke-width="1.5"/></pattern>` +
-        `</defs>` +
-        `<g clip-path="url(#act3-app)">` +
-          dashLayer(false, { top: 1, nav: 1, side: 1, main: 1 }) +
-          (schW > 0.5 ? `<g clip-path="url(#act3-sch)">${dashLayer(true, { top: dimRest, nav: 1, side: 1, main: dimRest })}</g>` : '') +
-        `</g>` +
-        box(0.5, 0.5, appW - 1, appH - 1, 14, 'none', 'rgba(43,46,53,0.18)', 'stroke-width="1"') +
-        (redHatchOp > 0.01 ? `<g opacity="${rounded(redHatchOp)}">` +
-          box(railW, 52, Math.max(sideW, 232), appH - 52, 0, 'url(#act3-hatch)', red, 'stroke-width="1.2" stroke-dasharray="3 3"') +
-          cornerDots(railW, 52, Math.max(sideW, 232), appH - 52, red, 4.5) +
-          box(0, 52, railW, appH - 52, 0, 'none', red, 'stroke-width="1.2" stroke-dasharray="3 3"') +
-          cornerDots(0, 52, railW, appH - 52, red, 4.5) +
-          box(railW + 32, 466, 168, 28, 6, '#FAF7F0', red, 'stroke-width="1"') +
-          text(railW + 116, 484, '+232px workspace', 12, red, 700, `text-anchor="middle" font-family="${mono}"`) +
-          statusPill(720, -40, pillFlip, 'Nested sidebar crowds canvas', 'Grouped nav + 232px workspace', st >= 2.0 ? ['#0B0F17', '#121824', '#38BDF8'] : null, 'paper', null, null) +
-        `</g>` : '') +
-        (wipeLineX !== null ? grpWipe(wipeLineX, 1).replace(String(appHeight + 14), String(appH + 14)) : '') +
-      `</g>` +
-    `</g>`;
-  }
-  return markup;
-}
-
-// Act 4 (15.20 -> 19.00s): Use Case 3 - Mismatched PNGs -> Normalized Morph (Pulse Plan Picker)
-function renderAct4(t) {
-  if (t < 15.15 || t > 19.10) return '';
-  let markup = '';
-
-  if (t >= 15.15 && t <= 16.48) {
-    const op = tEaseOut(t, 15.20, 0.22) * (1 - tEaseIO(t, 16.22, 0.24));
-    const slideY = tMix(160, 0, tEaseOut(t, 15.20, 0.30)) - tMix(0, 620, tEaseIO(t, 16.22, 0.26));
-    const bodyP = tClamp((t - 15.35) / 0.82);
-    markup += `<g opacity="${rounded(op)}" transform="translate(960 ${rounded(540 + slideY)})">` +
-      renderPromptBox({
-        eyebrow: 'Mismatched screen sizes or 1× vs 2× PNGs',
-        cmd: '/ux-redesign-video-skill',
-        body: 'morph mismatched PNGs into one sequence',
-        chips: ['mobile-1x.png', 'desktop-2x.png'],
-        cmdP: 1,
-        bodyP,
-        cursorAt: null
-      }) +
-    `</g>`;
-  }
-
-  if (t >= 16.32 && t <= 19.05) {
-    const demoOp = tEaseOut(t, 16.36, 0.24) * (1 - tEaseIO(t, 18.78, 0.22));
-    const st = t - 16.36; // local 0..2.65s
-    const normP = tEaseIO(st, 0.15, 0.50);
-    const morphP = tQuart(st, 0.72, 1.05);
-    const hudFade = 1 - tEaseIO(st, 2.02, 0.32);
-
-    const w = 1140, h = 610;
-    const plans = [
-      { name: 'Starter', price: '$18', desc: 'Core telemetry & alerts', rec: false, bx: 64, by: 196, bw: 270, bh: 236, ax: 64, ay: 158, aw: 316, ah: 376 },
-      { name: 'Pulse Pro', price: '$49', desc: 'Unlimited seats & SSO', rec: true, bx: 354, by: 120, bw: 360, bh: 224, ax: 412, ay: 138, aw: 316, ah: 416 },
-      { name: 'Enterprise', price: '$149', desc: 'Dedicated VPC & SLA', rec: false, bx: 734, by: 214, bw: 342, bh: 320, ax: 760, ay: 158, aw: 316, ah: 376 }
-    ];
-
-    const cards = plans.map(pl => {
-      const cx = mix(pl.bx, pl.ax, morphP);
-      const cy = mix(pl.by, pl.ay, morphP);
-      const cw = mix(pl.bw, pl.aw, morphP);
-      const ch = mix(pl.bh, pl.ah, morphP);
-      const fill = pl.rec ? '#11221D' : '#13171F';
-      const stroke = pl.rec ? '#5EEAD4' : 'rgba(255,255,255,0.14)';
-      const recBadge = pl.rec && morphP > 0.35
-        ? box(cx + cw / 2 - 58, cy - 14, 116, 26, 13, '#5EEAD4') +
-          text(cx + cw / 2, cy + 3, 'RECOMMENDED', 10, '#090A0D', 700, `text-anchor="middle" font-family="${mono}"`)
-        : '';
-      const ghost = morphP > 0.05 && morphP < 0.98 && hudFade > 0.05
-        ? box(pl.bx, pl.by, pl.bw, pl.bh, 14, 'none', 'rgba(94,234,212,0.22)', `stroke-width="1" stroke-dasharray="4 4" opacity="${rounded(hudFade)}"`)
-        : '';
-
-      return ghost + box(cx, cy, cw, ch, 16, fill, stroke, `stroke-width="${pl.rec ? 1.8 : 1.1}"`) +
-        text(cx + 28, cy + 44, pl.name, 20, '#F8FAFC', 700) +
-        text(cx + 28, cy + 78, pl.price, 32, '#5EEAD4', 700) +
-        text(cx + 28, cy + (morphP > 0.4 ? 116 : 100), pl.desc, 13.5, '#94A3B8', 400) +
-        (morphP > 0.35 ? box(cx + 28, cy + ch - 64, cw - 56, 38, 9, pl.rec ? '#5EEAD4' : '#1E293B', 'none', `opacity="${rounded(clamp01((morphP - 0.35) * 2))}"`) +
-          text(cx + cw / 2, cy + ch - 40, pl.rec ? 'Start Pro' : 'Choose Plan', 13, pl.rec ? '#090A0D' : '#F8FAFC', 700, `text-anchor="middle" opacity="${rounded(clamp01((morphP - 0.35) * 2))}"`) : '') +
-        recBadge;
-    }).join('');
-
-    const scaleCue = hudFade > 0.01 ? `<g opacity="${rounded(hudFade)}">` +
-      box(0, 0, w, h, 18, 'none', 'rgba(94,234,212,0.45)', 'stroke-width="1.2" stroke-dasharray="4 4"') +
-      cornerBrackets(0, 0, w, h, '#5EEAD4', 6, 10, 1.4) +
-      hGapTick(380, 412, 540, '32px', '#5EEAD4') +
-      statusPill(w / 2, -42, morphP > 0.45, '1× vs 2× captures normalized to 1140×610', '3-column pricing grid with balanced rhythm', null, 'dark', null, '#5EEAD4') +
-      calloutBubble(760, 14, 336, 62, '01 · OPTICAL NORMALIZATION', 'Unified 1×/2× screenshot scale', 'Equalize grid without stretching', 704, 138, 760, 45, 'dark', tEnv(st, 0.20, 0.50, 1.80, 2.15)) +
-    `</g>` : '';
-
-    const scale = 1.24 * tMix(0.92, 1.04, normP);
-    markup += `<g opacity="${rounded(demoOp)}">` +
-      `<defs><pattern id="act4-dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="12" cy="12" r="1.2" fill="rgba(94,234,212,0.14)"/></pattern></defs>` +
-      `<rect width="1920" height="1080" fill="#0A0F0D"/>` +
-      `<rect width="1920" height="1080" fill="url(#act4-dots)"/>` +
-      `<g transform="translate(960 552) scale(${rounded(scale)}) translate(${-w / 2} ${-h / 2})">` +
-        box(0, 0, w, h, 18, '#0D1017', 'rgba(255,255,255,0.12)', 'stroke-width="1.2"') +
-        box(0, 0, w, 64, 0, '#11151E') +
-        text(32, 40, 'Pulse Billing', 20, '#F8FAFC', 700) +
-        text(176, 39, 'Choose your plan', 14, '#64748B', 500) +
-        cards +
-        scaleCue +
-      `</g>` +
-    `</g>`;
-  }
-  return markup;
-}
-
-// Act 5 (19.00 -> 23.50s): Hero End-Card
-function renderAct5(t) {
-  if (t < 18.92) return '';
-  const op = tEaseOut(t, 18.95, 0.45);
-  const heroScale = tMix(0.92, 1.0, tSpring(t, 19.00, 0.72, 0.03));
-  const subP1 = tEaseOut(t, 19.35, 0.35);
-  const subP2 = tEaseOut(t, 19.60, 0.35);
-  const capOp = tEaseOut(t, 19.95, 0.40);
-  const pillOp = tEaseOut(t, 20.15, 0.45);
-  const urlOp = tEaseOut(t, 20.50, 0.45);
-
-  return `<g opacity="${rounded(op)}">` +
-    `<defs><radialGradient id="end-glow" cx="50%" cy="44%" r="62%"><stop offset="0%" stop-color="#0E221D"/><stop offset="65%" stop-color="#090A0D"/><stop offset="100%" stop-color="#090A0D"/></radialGradient></defs>` +
-    `<rect width="1920" height="1080" fill="url(#end-glow)"/>` +
-    `<g transform="translate(960 390) scale(${rounded(heroScale)})">` +
-      `<text x="0" y="0" font-size="86" font-weight="800" text-anchor="middle" letter-spacing="-0.035em">` +
-        `<tspan fill="#5EEAD4">/</tspan><tspan fill="#FFFFFF">ux-redesign-video-skill</tspan>` +
-      `</text>` +
-      `<text x="0" y="64" font-size="30" font-weight="500" text-anchor="middle" letter-spacing="-0.01em">` +
-        `<tspan fill="#CBD5E1" opacity="${rounded(subP1)}">Before &amp; after UI → </tspan>` +
-        `<tspan fill="#F8FAFC" opacity="${rounded(subP2)}">a 60fps redesign video</tspan>` +
-      `</text>` +
-    `</g>` +
-    `<g opacity="${rounded(capOp)}" transform="translate(960 554)">` +
-      `<text x="0" y="0" fill="#64748B" font-size="19" font-weight="500" text-anchor="middle">Paste into Claude Code, Codex, Antigravity, or any agent</text>` +
-    `</g>` +
-    `<g opacity="${rounded(pillOp)}" transform="translate(960 ${rounded(612 + tMix(12, 0, pillOp))})">` +
-      `<rect x="-490" y="-32" width="980" height="64" rx="16" fill="#13151B" stroke="rgba(94,234,212,0.28)" stroke-width="1.3"/>` +
-      `<text x="0" y="7" fill="#E2E8F0" font-size="19.5" font-weight="500" text-anchor="middle" font-family='${mono}'>Install ux-redesign-video-skill from github.com/chriszyu/ux-redesign-video-skill</text>` +
-    `</g>` +
-    `<text x="960" y="720" fill="#5EEAD4" font-size="24" font-weight="600" text-anchor="middle" opacity="${rounded(urlOp)}">github.com/chriszyu/ux-redesign-video-skill</text>` +
-  `</g>`;
-}
-
 function renderTrailer(t) {
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080" font-family='${sans}'>` +
-    `<rect width="1920" height="1080" fill="#090A0D"/>` +
+  const w1 = quart(t, 5.40, 1.40);
+  const w2 = quart(t, 17.70, 1.15);
+  const schLeft = t < 17.70 ? 0 : mix(0, APP_W, w2);
+  const schRight = t < 6.80 ? mix(0, APP_W, w1) : APP_W;
+  const schW = Math.max(0, schRight - schLeft);
+  const isDark = t < 3.90 || t >= 19.80;
+
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">` +
+    `<defs>` +
+      `<pattern id="void-grid" width="48" height="48" patternUnits="userSpaceOnUse">` +
+        `<path d="M48 0 H0 V48" fill="none" stroke="rgba(255,255,255,0.045)" stroke-width="1"/>` +
+      `</pattern>` +
+      `<pattern id="paper-grid" width="48" height="48" patternUnits="userSpaceOnUse">` +
+        `<path d="M48 0 H0 V48" fill="none" stroke="rgba(17,17,17,0.05)" stroke-width="1"/>` +
+      `</pattern>` +
+      `<pattern id="cad-hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">` +
+        `<line x1="0" y1="0" x2="0" y2="8" stroke="rgba(200,62,59,0.28)" stroke-width="1.4"/>` +
+      `</pattern>` +
+      `<clipPath id="app-clip"><rect x="0" y="0" width="${APP_W}" height="${APP_H}"/></clipPath>` +
+      `<clipPath id="sch-clip"><rect x="${rd(schLeft)}" y="0" width="${rd(schW)}" height="${APP_H}"/></clipPath>` +
+    `</defs>` +
     renderAct1(t) +
     renderAct2(t) +
     renderAct3(t) +
-    renderAct4(t) +
-    renderAct5(t) +
+    renderTelemetryBar(t, isDark) +
   `</svg>`;
 }
 
@@ -1450,7 +830,7 @@ const playBtn = document.getElementById('playBtn');
 const scrubber = document.getElementById('scrubber');
 const timeOut = document.getElementById('timeOut');
 const params = new URLSearchParams(location.search);
-let currentTime = Math.max(0, Math.min(TRAILER_DUR, Number(params.get('t') || 0)));
+let currentTime = Math.max(0, Math.min(DUR, Number(params.get('t') || 0)));
 if (params.get('export') === '1') {
   document.body.classList.remove('preview');
   document.body.classList.add('export');
@@ -1458,10 +838,10 @@ if (params.get('export') === '1') {
 let rafId = null, startMs = null;
 
 function draw(seconds) {
-  currentTime = Math.max(0, Math.min(TRAILER_DUR, seconds));
+  currentTime = Math.max(0, Math.min(DUR, seconds));
   stageEl.innerHTML = renderTrailer(currentTime);
   scrubber.value = currentTime;
-  timeOut.value = currentTime.toFixed(2) + ' s';
+  timeOut.value = currentTime.toFixed(2).padStart(5, '0') + ' s';
 }
 
 window.__setTime = (seconds) => {
@@ -1472,19 +852,19 @@ window.__setTime = (seconds) => {
 function stop() {
   if (rafId !== null) cancelAnimationFrame(rafId);
   rafId = startMs = null;
-  playBtn.textContent = currentTime >= TRAILER_DUR ? 'Replay' : 'Play';
+  playBtn.textContent = currentTime >= DUR ? 'Replay' : 'Play';
 }
 
 function tick(now) {
   if (startMs === null) startMs = now - currentTime * 1000;
   draw((now - startMs) / 1000);
-  if (currentTime < TRAILER_DUR) rafId = requestAnimationFrame(tick);
+  if (currentTime < DUR) rafId = requestAnimationFrame(tick);
   else stop();
 }
 
 playBtn.addEventListener('click', () => {
   if (rafId !== null) { stop(); return; }
-  if (currentTime >= TRAILER_DUR) draw(0);
+  if (currentTime >= DUR) draw(0);
   playBtn.textContent = 'Pause';
   rafId = requestAnimationFrame(tick);
 });
